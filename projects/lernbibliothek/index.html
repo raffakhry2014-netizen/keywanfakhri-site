@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeyOne — Keywan Fakhri">
+<meta property="og:title" content="Lernbibliothek Logistik – Kennzahlen & Lagerprozesse (DE · EN · FA) | KeyOne">
+<meta property="og:description" content="Praxisnahe Fachartikel zu Lager-KPIs und Prozessen, je 10–15 Minuten, auf Deutsch, Englisch und Persisch.">
+<meta property="og:url" content="https://keywanfakhri.com/projects/lernbibliothek/">
+<meta property="og:image" content="https://keywanfakhri.com/projects/lernbibliothek/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Praxisnahe Fachartikel zu Lager-KPIs und Prozessen, je 10–15 Minuten, auf Deutsch, Englisch und Persisch.">
+<link rel="canonical" href="https://keywanfakhri.com/projects/lernbibliothek/">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernbibliothek Logistik</title>
+<style>
+:root{--bg:#f3f6f9;--card:#fff;--ink:#16263a;--mut:#5b6b7d;--line:#dbe3ea;--teal:#0f8f8c;--teal2:#e3f4f3;--navy:#12304f;--warn:#b8432f;--warnb:#fbebe7;--fx:#fff5d6;--ok:#1f8a4c}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151c;--card:#18212b;--ink:#e4ebf2;--mut:#9aa8b8;--line:#2c3a48;--teal:#4cc4bb;--teal2:#143331;--navy:#9cc3ff;--warn:#f08a76;--warnb:#3a1d18;--fx:#352c10;--ok:#5ed08d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 Tahoma,"Segoe UI",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+nav{background:var(--card);border-inline-end:1px solid var(--line);padding:16px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:17px;margin:0 0 2px;color:var(--navy)}
+nav .sub{font-size:12px;color:var(--mut);margin-bottom:10px}
+.prog{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--teal)}
+.ch{margin-top:14px}
+.ch h2{font-size:13.5px;margin:0 0 4px;color:var(--navy);display:flex;justify-content:space-between;gap:6px}
+.ch h2 small{color:var(--mut);font-weight:400;white-space:nowrap}
+.it{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:8px;cursor:pointer;font-size:13.5px;line-height:1.5}
+.it:hover{background:var(--teal2)}
+.it.on{background:var(--teal2);font-weight:600}
+.it.soon{opacity:.45;cursor:default}
+.it .c{flex:none;width:16px;height:16px;border:2px solid var(--line);border-radius:4px;margin-top:2px;display:grid;place-items:center;font-size:11px;color:#fff}
+.it .c.d{background:var(--ok);border-color:var(--ok)}
+.it .m{margin-inline-start:auto;color:var(--mut);font-size:11.5px;white-space:nowrap}
+main{padding:22px clamp(16px,4vw,48px) 60px;max-width:880px}
+.tag{display:inline-block;background:var(--teal2);color:var(--teal);border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:600}
+main h1{font-size:25px;line-height:1.5;margin:8px 0 6px;color:var(--navy)}
+.de{direction:ltr;text-align:right;color:var(--mut);font-size:13.5px}
+.lead{font-size:17px;border-inline-start:4px solid var(--teal);padding:4px 14px;margin:16px 0;background:var(--card);border-radius:0 10px 10px 0}
+main h3{font-size:18.5px;margin:28px 0 8px;color:var(--navy)}
+t{font-weight:600;color:var(--teal)}
+t::after{font-weight:400;font-size:12.5px;color:var(--mut);direction:ltr;unicode-bidi:isolate}
+body.L-fa t::after{content:" (" attr(de) " · " attr(en) ")"}
+body.L-de t::after{content:" (" attr(en) ")"}
+body.L-en t::after{content:" (" attr(de) ")"}
+body:not(.L-fa){font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.7}
+.lsw{display:flex;gap:4px;margin:4px 0 10px}.lsw button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px;font:inherit;font-weight:700;cursor:pointer}.lsw button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+body:not(.L-fa) ul.warn{padding:10px 14px 10px 32px}
+body:not(.L-fa) .de{text-align:left}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden;margin:8px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--teal2);font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.7}
+.formula{background:var(--fx);border-radius:10px;padding:10px 14px;font-weight:600;margin:10px 0}
+.note{background:var(--teal2);border-radius:10px;padding:10px 14px;font-size:14.5px}
+ul.warn{background:var(--warnb);border-radius:10px;padding:10px 32px 10px 14px}
+ul.warn li::marker{color:var(--warn)}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0}
+.pyr div{background:var(--navy);color:var(--card);border-radius:8px;padding:6px 12px;font-size:13.5px;text-align:center}
+.pyr div:nth-child(1){width:55%}.pyr div:nth-child(2){width:75%;opacity:.85}.pyr div:nth-child(3){width:95%;opacity:.7}
+.gl{direction:ltr}
+.gl td:last-child{direction:rtl;text-align:right}
+.src{font-size:13px;color:var(--mut)}
+.src li{direction:ltr;text-align:left}
+.done{margin:30px 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--teal);color:#fff}
+.btn.g{background:var(--line);color:var(--ink)}
+.nx{color:var(--mut);font-size:13.5px}
+.home .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+input.q{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;margin:6px 0 10px}
+@media (max-width:820px){.app{grid-template-columns:1fr}nav{position:static;height:auto}.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app"><nav id="nav"></nav><main id="main"></main></div>
+<script>/* Articles batch 1 – content as HTML (Persian, RTL). Terms: <t de="" en="">fa</t> */
+window.ART = window.ART || {};
+
+ART['kpi-1'] = {
+min: 12,
+lead: 'کسی که انبار را با عدد بفهمد، در هر جلسه حرف آخر را می‌زند. این مقاله ۱۲ شاخص اصلی انبار را با تعریف دقیق، فرمول، دام‌های رایج و کاربرد عملی توضیح می‌دهد.',
+html: `
+<h3>چرا شاخص؟</h3>
+<p>در انبار همه «حس» دارند: «امروز شلوغ بود»، «ورودی‌ها دیر شد». <t de="Kennzahl / KPI" en="Key Performance Indicator">شاخص کلیدی عملکرد</t> این حس را به عدد تبدیل می‌کند تا بشود مقایسه کرد، هدف گذاشت و بهبود را ثابت کرد. قانون طلایی: <b>فقط چیزی را اندازه بگیر که کسی بر اساسش تصمیم بگیرد.</b> داشبوردی با ۴۰ عدد که هیچ‌کس به آن عمل نمی‌کند، فقط هزینه است.</p>
+
+<h3>سه خانواده‌ی شاخص</h3>
+<div class="grid3">
+<div class="box"><b>۱. کیفیت</b><br>آیا درست کار می‌کنیم؟<br><small>دقت موجودی، دقت برداشت، آسیب</small></div>
+<div class="box"><b>۲. زمان</b><br>آیا سریع کار می‌کنیم؟<br><small>Dock-to-Stock، زمان چرخه‌ی سفارش، انتظار کامیون</small></div>
+<div class="box"><b>۳. بهره‌وری و هزینه</b><br>آیا با منابع کم کار می‌کنیم؟<br><small>برداشت در ساعت، اشغال جا، هزینه هر پالت</small></div>
+</div>
+
+<h3>۱۲ شاخص اصلی</h3>
+<table>
+<tr><th>شاخص</th><th>فرمول</th><th>نکته‌ی عملی</th></tr>
+<tr><td><t de="Bestandsgenauigkeit" en="Inventory accuracy">دقت موجودی</t></td><td>تعداد جاهای درست ÷ تعداد جاهای شمارش‌شده</td><td>در سطح «جا» بسنج، نه فقط سطح کالا. هدف رایج در لجستیک قراردادی: ۹۹٪ به بالا.</td></tr>
+<tr><td><t de="Kommissioniergenauigkeit / Pickfehlerquote" en="Picking accuracy / error rate">دقت برداشت</t></td><td>خط‌های سفارش بدون خطا ÷ کل خط‌ها</td><td>خطا را بر اساس «خط سفارش» بشمار؛ بر اساس سفارش، خطاها پنهان می‌شوند.</td></tr>
+<tr><td><t de="Dock-to-Stock-Zeit" en="Dock-to-stock time">زمان از تخلیه تا آزاد شدن</t></td><td>زمان آزاد شدن موجودی − زمان تخلیه</td><td>میانگین گمراه می‌کند؛ صدک ۹۰ (P90) را هم ببین.</td></tr>
+<tr><td><t de="Durchlaufzeit Auftrag" en="Order cycle time">زمان چرخه‌ی سفارش</t></td><td>زمان آماده‌ی بارگیری − زمان ورود سفارش</td><td>با زمان‌های بسته شدن (Cut-off) بسنج.</td></tr>
+<tr><td><t de="Termintreue / OTIF" en="On time in full">تحویل کامل و به‌موقع</t></td><td>سفارش‌های به‌موقع و کامل ÷ کل سفارش‌ها</td><td>مشتری بیشتر از هر عدد دیگری به این نگاه می‌کند.</td></tr>
+<tr><td><t de="Pickleistung" en="Picks per hour">برداشت در ساعت</t></td><td>تعداد خط‌ها (یا کارتن) ÷ ساعت کار مستقیم</td><td>فقط ساعت <b>مستقیم</b> را حساب کن؛ وقت استراحت و انتظار را جدا ثبت کن.</td></tr>
+<tr><td><t de="Lagerauslastung / Belegungsgrad" en="Storage utilisation">درجه‌ی اشغال انبار</t></td><td>جاهای پر ÷ جاهای قابل‌استفاده</td><td>بالای ۸۵ تا ۹۰٪ انبار «قفل» می‌شود: جابه‌جایی و جست‌وجو زیاد می‌شود.</td></tr>
+<tr><td><t de="Umschlagshäufigkeit" en="Inventory turnover">گردش موجودی</t></td><td>خروجی سالانه ÷ موجودی میانگین</td><td>پایه‌ی دسته‌بندی ABC و جای کالا.</td></tr>
+<tr><td><t de="Reichweite" en="Days of supply">پوشش موجودی (روز)</t></td><td>موجودی ÷ مصرف روزانه</td><td>برای مشتری‌هایی که مدیریت موجودی را به ما سپرده‌اند.</td></tr>
+<tr><td><t de="Schadensquote" en="Damage rate">نرخ آسیب</t></td><td>واحدهای آسیب‌دیده ÷ واحدهای جابه‌جاشده</td><td>علت را دسته‌بندی کن: لیفتراک، بسته‌بندی، چیدمان.</td></tr>
+<tr><td><t de="Standzeit LKW" en="Truck dwell time">زمان توقف کامیون</t></td><td>خروج از محوطه − ورود به محوطه</td><td>مستقیم به هزینه‌ی توقف و رضایت حمل‌کننده وصل است.</td></tr>
+<tr><td><t de="Kosten je Palette / je Pick" en="Cost per pallet / per pick">هزینه‌ی هر پالت یا هر برداشت</t></td><td>هزینه‌ی کل بخش ÷ تعداد واحد</td><td>پایه‌ی قیمت‌گذاری در لجستیک قراردادی (مقاله‌ی بعد).</td></tr>
+</table>
+
+<h3>هرم شاخص‌ها</h3>
+<p>هر سطح مدیریتی عدد خودش را لازم دارد:</p>
+<div class="pyr"><div>مدیر شعبه: OTIF، هزینه هر واحد، رضایت مشتری</div><div>مدیر انبار: Dock-to-Stock، دقت موجودی، اشغال، ساعت کار</div><div>سرپرست شیفت: برداشت در ساعت، صف‌ها، خطاهای امروز</div></div>
+<p>یک داشبورد خوب از بالا شروع می‌شود و با یک کلیک تا جزئیات پایین می‌رود (<t de="Drill-down" en="drill-down">ریز شدن</t>).</p>
+
+<h3>دام‌های رایج</h3>
+<ul class="warn">
+<li><b>تعریف مبهم:</b> «برداشت» یعنی خط سفارش؟ کارتن؟ پالت؟ اول تعریف را کتبی کن، بعد عدد بساز.</li>
+<li><b>فقط میانگین:</b> سه کامیون با ۳ ساعت انتظار در میانگین روز گم می‌شوند.</li>
+<li><b>شاخص بدون صاحب:</b> هر شاخص باید یک مسئول و یک هدف داشته باشد.</li>
+<li><b>تشویق رفتار غلط:</b> اگر فقط سرعت برداشت را تشویق کنی، خطا بالا می‌رود. همیشه یک شاخص کیفیت کنار شاخص سرعت بگذار.</li>
+<li><b>داده‌ی کثیف:</b> اسکن‌نشده‌ها، رزروهای قدیمی و جاهای «ناشناخته» عدد را خراب می‌کنند (مقاله‌ی کیفیت داده).</li>
+</ul>
+
+<h3>تمرین برای انبار تو</h3>
+<ol>
+<li>برای ۵ روز، زمان تخلیه و زمان «اسکن جای پالت» را برای ۲۰ پالت یادداشت کن ← Dock-to-Stock واقعی.</li>
+<li>بپرس کدام سه عدد را مدیرت هر هفته لازم دارد. همان سه تا اولین داشبورد تو هستند.</li>
+<li>تعریف دقیق هر شاخص را در یک صفحه بنویس (<t de="KPI-Steckbrief" en="KPI definition sheet">شناسنامه‌ی شاخص</t>): نام، فرمول، منبع داده، تناوب، مسئول، هدف.</li>
+</ol>
+`,
+terms: [['Kennzahl','KPI','شاخص'],['Bestandsgenauigkeit','Inventory accuracy','دقت موجودی'],['Pickfehlerquote','Picking error rate','نرخ خطای برداشت'],['Dock-to-Stock','Dock-to-stock time','زمان تخلیه تا آزاد شدن'],['Termintreue','On-time delivery','به‌موقع بودن'],['Lagerauslastung','Storage utilisation','اشغال انبار'],['Umschlagshäufigkeit','Inventory turnover','گردش موجودی'],['Reichweite','Days of supply','پوشش موجودی'],['Standzeit','Dwell time','زمان توقف'],['KPI-Steckbrief','KPI definition sheet','شناسنامه‌ی شاخص']],
+src: ['Bartholdi, J. & Hackman, S.: Warehouse & Distribution Science (Georgia Tech, رایگان آنلاین) – فصل‌های عملیات و اندازه‌گیری','Frazelle, E.: World-Class Warehousing and Material Handling, 2nd ed., McGraw-Hill 2016 – فصل Warehouse Performance Measurement','ten Hompel, M. & Schmidt, T.: Warehouse Management, Springer – فصل Kennzahlen']
+};
+
+ART['kpi-2'] = {
+min: 10,
+lead: 'در لجستیک قراردادی، انبار «مال مشتری» نیست اما هزینه‌اش مال ماست. کسی که بداند هر پالت و هر برداشت چقدر تمام می‌شود، می‌فهمد کدام بهبود واقعاً پول می‌سازد.',
+html: `
+<h3>مدل درآمد در لجستیک قراردادی</h3>
+<p>در <t de="Kontraktlogistik" en="Contract logistics">لجستیک قراردادی</t>، مشتری معمولاً برای هر فعالیت جداگانه پول می‌دهد (<t de="Leistungsverzeichnis / Preisblatt" en="Rate card">جدول قیمت</t>):</p>
+<table>
+<tr><th>فعالیت</th><th>واحد قیمت معمول</th></tr>
+<tr><td><t de="Einlagerung" en="Inbound / put-away">ورود و جاگذاری</t></td><td>هر پالت</td></tr>
+<tr><td><t de="Lagergeld" en="Storage fee">انبارداری</t></td><td>هر جای پالت در هفته یا ماه</td></tr>
+<tr><td><t de="Kommissionierung" en="Picking">برداشت</t></td><td>هر خط سفارش، هر کارتن یا هر پالت</td></tr>
+<tr><td><t de="Auslagerung / Verladung" en="Outbound / loading">خروج و بارگیری</t></td><td>هر پالت یا هر محموله</td></tr>
+<tr><td><t de="Value Added Services (VAS)" en="Value added services">خدمات ارزش‌افزوده</t></td><td>هر عملیات: برچسب، بسته‌بندی، کیت‌سازی</td></tr>
+</table>
+<p>مدل دیگر <t de="Open Book" en="Open book / cost plus">کتاب باز</t> است: مشتری هزینه‌ی واقعی را می‌بیند و یک درصد سود ثابت می‌پردازد. در هر دو مدل، دانستن <b>هزینه‌ی واقعی هر واحد</b> حیاتی است.</p>
+
+<h3>هزینه از کجا می‌آید؟</h3>
+<div class="grid3">
+<div class="box"><b>نیروی کار</b><br>معمولاً بزرگ‌ترین بخش هزینه‌ی عملیات انبار</div>
+<div class="box"><b>فضا و قفسه</b><br>اجاره یا استهلاک ساختمان، انرژی</div>
+<div class="box"><b>تجهیزات و IT</b><br>لیفتراک، اسکنر، WMS، باتری</div>
+</div>
+<p>چون نیروی کار سهم بزرگی دارد، هر دقیقه‌ای که در جست‌وجو، انتظار یا مسیر اضافه از دست می‌رود، مستقیم از سود کم می‌شود.</p>
+
+<h3>محاسبه‌ی ساده: هزینه‌ی هر برداشت</h3>
+<div class="formula">هزینه‌ی هر خط برداشت = (ساعت‌های کمیسیون × نرخ ساعتی کامل) ÷ تعداد خط‌های برداشت‌شده</div>
+<p><b>مثال فرضی:</b> ۸۰ ساعت در هفته کار کمیسیون، نرخ ساعتی کامل (حقوق + بیمه + سربار) ۳۵ یورو، ۹٬۶۰۰ خط در هفته:<br>
+۸۰ × ۳۵ = ۲٬۸۰۰ یورو ← ۲٬۸۰۰ ÷ ۹٬۶۰۰ ≈ <b>۰٫۲۹ یورو برای هر خط</b>.</p>
+<p>اگر با جاگذاری بهتر (مقاله‌ی Slotting) مسیر ۱۵٪ کوتاه شود و راه رفتن نیمی از زمان کمیسیون باشد، حدود ۷٫۵٪ ساعت کمیسیون آزاد می‌شود. یعنی حدود ۶ ساعت در هفته، یا تقریباً ۲۱۰ یورو در هفته فقط در یک سالن. این‌طور است که یک ایده به زبان مدیر ترجمه می‌شود.</p>
+
+<h3><t de="Prozesskostenrechnung" en="Activity-based costing">هزینه‌یابی بر مبنای فعالیت</t></h3>
+<p>به‌جای تقسیم کل هزینه بر تعداد پالت، هزینه را به فعالیت‌ها تقسیم کن (تخلیه، کنترل، جاگذاری، برداشت، بسته‌بندی، بارگیری) و برای هر فعالیت یک «عامل هزینه» تعریف کن (پالت، خط، کارتن). نتیجه: می‌بینی کدام مشتری یا کدام نوع سفارش واقعاً سودآور است. مثلاً سفارش‌های ۱ تا ۵ کارتنی معمولاً برای هر کارتن هزینه‌ی بیشتری از سفارش‌های پالتی دارند.</p>
+
+<h3>سه سؤالی که مدیر همیشه می‌پرسد</h3>
+<ol>
+<li><b>چقدر پول صرفه‌جویی می‌شود؟</b> با ساعت × نرخ جواب بده.</li>
+<li><b>چقدر هزینه دارد؟</b> زمان خودت، نرم‌افزار، آموزش، جابه‌جایی کالا.</li>
+<li><b>کی برمی‌گردد؟</b> <t de="Amortisationszeit" en="Payback period">دوره‌ی بازگشت سرمایه</t> = هزینه ÷ صرفه‌جویی ماهانه.</li>
+</ol>
+
+<h3>دام‌ها</h3>
+<ul class="warn">
+<li>نرخ ساعتی = فقط حقوق ناخالص نیست؛ سهم کارفرما در بیمه و سربار را هم اضافه کن.</li>
+<li>صرفه‌جویی ساعتی فقط وقتی پول واقعی است که آن ساعت‌ها واقعاً برای کار دیگری استفاده شوند یا اضافه‌کاری کم شود.</li>
+<li>اعداد واقعی قیمت مشتری محرمانه‌اند؛ در ارائه‌ها با درصد و نمونه‌ی فرضی کار کن.</li>
+</ul>
+
+<h3>تمرین</h3>
+<p>با عددهای فرضی (یا عددهایی که مجاز به دیدنشان هستی) یک جدول ساده بساز: ساعت هر فعالیت در هفته، تعداد واحد، هزینه هر واحد. ببین کدام فعالیت گران‌ترین است؛ معمولاً همان‌جا اولین پروژه‌ی بهبود است.</p>
+`,
+terms: [['Kontraktlogistik','Contract logistics','لجستیک قراردادی'],['Preisblatt','Rate card','جدول قیمت'],['Lagergeld','Storage fee','هزینه‌ی انبارداری'],['Open Book','Open book','کتاب باز'],['Prozesskostenrechnung','Activity-based costing','هزینه‌یابی فعالیت‌محور'],['Kostentreiber','Cost driver','عامل هزینه'],['Stundensatz (Vollkosten)','Fully loaded hourly rate','نرخ ساعتی کامل'],['Amortisationszeit','Payback period','دوره‌ی بازگشت سرمایه'],['Gemeinkosten','Overhead','سربار']],
+src: ['Frazelle, E.: World-Class Warehousing and Material Handling – فصل هزینه‌ها و Activity-Based Costing','Gudehus, T. & Kotzab, H.: Comprehensive Logistics, Springer – فصل هزینه‌ها و قیمت‌گذاری خدمات لجستیک','Bartholdi & Hackman: Warehouse & Distribution Science – بخش هزینه‌ی کار و راه رفتن در کمیسیون']
+};
+
+ART['sto-2'] = {
+min: 12,
+lead: 'جاگذاری درست کالا ارزان‌ترین بهبود انبار است: نه ماشین می‌خواهد نه ساختمان. فقط داده و یک قانون خوب. این مقاله Slotting و Re-Slotting را از تئوری تا اجرای عملی توضیح می‌دهد.',
+html: `
+<h3>دو فلسفه‌ی جاگذاری</h3>
+<table>
+<tr><th></th><th><t de="Festplatzlagerung" en="Dedicated storage">جای ثابت</t></th><th><t de="chaotische Lagerung" en="Random storage">جای آزاد (آشوبی)</t></th></tr>
+<tr><td>ایده</td><td>هر کالا جای همیشگی دارد</td><td>هر پالت در اولین جای خالی مناسب</td></tr>
+<tr><td>مزیت</td><td>کارگر جا را بلد است، بدون سیستم هم کار می‌کند</td><td>استفاده‌ی بهتر از فضا، چون جای خالی برای کالای غایب نگه داشته نمی‌شود</td></tr>
+<tr><td>عیب</td><td>جای خالی هدر می‌رود</td><td>بدون WMS و اسکن کار نمی‌کند</td></tr>
+</table>
+<p>در عمل بیشتر انبارها <t de="klassenbasierte Lagerung" en="Class-based storage">جاگذاری کلاس‌محور</t> دارند: انبار به چند منطقه تقسیم می‌شود (A نزدیک، C دور) و داخل هر منطقه جای آزاد است. این ایده از مقاله‌ی کلاسیک Hausman و همکاران (۱۹۷۶) می‌آید و هنوز پایه‌ی بیشتر WMSهاست.</p>
+
+<h3>ABC و XYZ</h3>
+<div class="grid3">
+<div class="box"><b>ABC</b> = چقدر برداشت می‌شود؟<br><small>A: حدود ۲۰٪ کالاها، حدود ۸۰٪ برداشت‌ها (قانون پارتو)</small></div>
+<div class="box"><b>XYZ</b> = تقاضا چقدر ثابت است؟<br><small>X: ثابت · Y: نوسانی · Z: نامنظم</small></div>
+<div class="box"><b>ترکیب</b><br><small>AX = بهترین جا، نزدیک خروج، طبقه‌ی ۱<br>CZ = دور، طبقات بالا</small></div>
+</div>
+<p class="note">نکته‌ی مهم: ABC را بر اساس <b>تعداد دفعات برداشت</b> (Zugriffe) بساز، نه بر اساس ارزش یا مقدار. کالایی که ۱۰۰ بار در روز یک کارتن از آن برمی‌دارند مهم‌تر از کالایی است که یک بار در هفته یک پالت کامل از آن می‌رود.</p>
+
+<h3><t de="Slotting" en="Slotting">جاگذاری بهینه</t>: پنج قانون عملی</h3>
+<ol>
+<li><b>پرگردش‌ها نزدیک نقطه‌ی خروج و در ارتفاع «طلایی»</b> (کمر تا شانه برای برداشت دستی، طبقه‌ی ۱ برای پالت). در سالن ما: طبقه‌ی ۱ یعنی آمایزه به‌جای لیفتراک قفسه‌ی بلند، یعنی سریع‌تر و ارزان‌تر.</li>
+<li><b>کالاهایی که با هم سفارش داده می‌شوند، کنار هم</b> (<t de="Affinität" en="Order affinity / correlation">هم‌سفارشی</t>). پژوهش Kalkha و همکاران (۲۰۲۴) با گروه‌بندی بر اساس الگوی تقاضا در شبیه‌سازی تا ۶۱ تا ۶۹٪ مسیر کوتاه‌تر گزارش کرده است.</li>
+<li><b>سنگین پایین، سبک بالا</b>: هم ایمنی، هم ترتیب درست روی پالت.</li>
+<li><b>ابعاد جا با ابعاد پالت جور باشد</b>: پالت کوتاه در جای بلند یعنی هوا انبار کرده‌ای (ارتباط با کلاس ارتفاع پالت‌ها).</li>
+<li><b>ظرفیت جای برداشت = تقاضای چند روز</b>: جای کوچک یعنی تأمین مجدد زیاد، جای بزرگ یعنی مسیر طولانی.</li>
+</ol>
+
+<h3><t de="Re-Slotting / Umlagerung" en="Re-slotting">جاگذاری مجدد</t>: کی و چقدر؟</h3>
+<p>تقاضا عوض می‌شود: فصل، مشتری جدید، محصول جدید. چیدمانی که امروز بهینه است، سه ماه بعد نیست. اما جابه‌جایی هم هزینه دارد: لیفتراک، نیرو، خطر خطا. پژوهش Görbe و همکاران (۲۰۲۵) دقیقاً همین تعادل را بررسی می‌کند و پیشنهاد می‌کند سیستم <b>فقط جابه‌جایی‌هایی را پیشنهاد دهد که بیشترین اثر را دارند.</b></p>
+<div class="formula">ارزش جابه‌جایی = (زمان صرفه‌جویی‌شده در هر برداشت × تعداد برداشت در دوره) − هزینه‌ی خود جابه‌جایی</div>
+<p><b>روش عملی:</b> به‌جای جابه‌جایی بزرگ، هر هفته ۱۰ تا ۲۰ جابه‌جایی با بیشترین ارزش را در زمان‌های کم‌کار انجام بده (<t de="kontinuierliches Re-Slotting" en="Continuous re-slotting">جاگذاری مجدد پیوسته</t>). از فرصت‌های طبیعی هم استفاده کن: وقتی یک جا به‌طور طبیعی خالی شد، پالت پرگردش بعدی را آن‌جا بگذار.</p>
+
+<h3>ارتباط با کار عملی</h3>
+<p>در خیلی از انبارها دیده می‌شود که دفتر انبار گاهی جای برداشت را دستی انتخاب می‌کند تا جاهای نیمه‌پر خالی شوند. این در واقع یک «جاگذاری مجدد دستی» است. یک قانون ساده در سیستم (اول جاهای نیمه‌پر، اول کمترین مقدار) همین کار را خودکار و پیوسته انجام می‌دهد.</p>
+
+<h3>داده‌ی لازم</h3>
+<ul>
+<li>تاریخچه‌ی برداشت هر کالا (حداقل ۳ ماه، بهتر ۱۲ ماه)</li>
+<li>ابعاد و وزن کالا و پالت (داده‌ی پایه)</li>
+<li>نقشه‌ی جاها با فاصله تا نقطه‌ی خروج و طبقه</li>
+<li>موجودی فعلی هر جا</li>
+</ul>
+
+<h3>دام‌ها</h3>
+<ul class="warn">
+<li>ABC یک بار ساختن و فراموش کردن.</li>
+<li>همه‌ی A ها در یک راهرو ← ترافیک و انتظار (<t de="Gangblockade / Congestion" en="Congestion">ازدحام</t>). A ها را در چند راهرو پخش کن.</li>
+<li>جابه‌جایی در اوج کار.</li>
+<li>داده‌ی پایه‌ی غلط (ارتفاع، وزن) ← پالت در جا جا نمی‌شود.</li>
+</ul>
+
+<h3>تمرین</h3>
+<ol>
+<li>از ۲۰ کالای پرتکرار سالن فهرست بساز و ببین الان در کدام طبقه‌اند.</li>
+<li>چند تا از آن‌ها در طبقه‌ی ۲ به بالا هستند؟ هر کدام یعنی لیفتراک مخصوص به‌جای آمایزه.</li>
+<li>برای ۳ مورد، ارزش جابه‌جایی را با فرمول بالا تخمین بزن.</li>
+</ol>
+`,
+terms: [['Festplatzlagerung','Dedicated storage','جای ثابت'],['chaotische Lagerung','Random storage','جای آزاد'],['klassenbasierte Lagerung','Class-based storage','جاگذاری کلاس‌محور'],['ABC-/XYZ-Analyse','ABC/XYZ analysis','تحلیل ABC/XYZ'],['Zugriffshäufigkeit','Pick frequency','تعداد دفعات برداشت'],['Slotting','Slotting','جاگذاری بهینه'],['Umlagerung / Re-Slotting','Re-slotting','جاگذاری مجدد'],['Schnelldreher / Langsamdreher','Fast / slow movers','پرگردش / کم‌گردش'],['Nachschub','Replenishment','تأمین مجدد']],
+src: ['Hausman, Schwarz & Graves (1976): Optimal Storage Assignment in Automatic Warehousing Systems. Management Science 22(6). doi:10.1287/mnsc.22.6.629','Kalkha et al. (2024): Enhancing Warehouse Efficiency With Time Series Clustering. IEEE Access 12. doi:10.1109/ACCESS.2024.3386887','Görbe, Bódis & Földesi (2025): Trade-offs in warehousing storage location reassignment. IJLSM 51(4). doi:10.1504/IJLSM.2025.148067','Bartholdi & Hackman: Warehouse & Distribution Science – فصل Slotting']
+};
+
+ART['dig-2'] = {
+min: 10,
+lead: 'هیچ داشبورد، هوش مصنوعی یا مدل سه‌بعدی از داده‌ی بدش بهتر نمی‌شود. این مقاله نشان می‌دهد کیفیت داده در انبار یعنی چه، خطاها از کجا می‌آیند و چطور قدم‌به‌قدم تمیزشان کنیم.',
+html: `
+<h3>دو نوع داده</h3>
+<div class="grid3">
+<div class="box"><b><t de="Stammdaten" en="Master data">داده‌ی پایه</t></b><br><small>کمتر عوض می‌شود: کالا، ابعاد، وزن، واحد بسته‌بندی، جاها، مشتری‌ها</small></div>
+<div class="box"><b><t de="Bewegungsdaten" en="Transaction data">داده‌ی حرکتی</t></b><br><small>هر لحظه ساخته می‌شود: ورود، جاگذاری، برداشت، شمارش، خروج</small></div>
+<div class="box"><b><t de="Bestandsdaten" en="Inventory data">داده‌ی موجودی</t></b><br><small>نتیجه‌ی دو تای قبلی: چه چیزی، کجا، چقدر، با چه وضعیتی</small></div>
+</div>
+<p>بیشتر مشکلات «سیستم دروغ می‌گوید» از داده‌ی پایه‌ی غلط یا حرکت ثبت‌نشده می‌آید، نه از خود نرم‌افزار.</p>
+
+<h3>شش بُعد کیفیت داده</h3>
+<table>
+<tr><th>بُعد</th><th>سؤال</th><th>مثال در انبار</th></tr>
+<tr><td><t de="Vollständigkeit" en="Completeness">کامل بودن</t></td><td>همه‌ی فیلدها پر است؟</td><td>کالا بدون ارتفاع ثبت شده</td></tr>
+<tr><td><t de="Korrektheit" en="Accuracy">درستی</t></td><td>با واقعیت یکی است؟</td><td>وزن کارتن ۵ کیلو ثبت شده، واقعاً ۱۲ کیلوست</td></tr>
+<tr><td><t de="Konsistenz" en="Consistency">سازگاری</t></td><td>در همه‌ی سیستم‌ها یکی است؟</td><td>تعداد کارتن در پالت در WMS با برچسب فرق دارد</td></tr>
+<tr><td><t de="Aktualität" en="Timeliness">به‌روز بودن</t></td><td>همین الان درست است؟</td><td>جاگذاری انجام شده ولی یک ساعت بعد اسکن شده</td></tr>
+<tr><td><t de="Eindeutigkeit" en="Uniqueness">یکتایی</t></td><td>تکراری ندارد؟</td><td>یک کالا با دو شماره</td></tr>
+<tr><td><t de="Gültigkeit" en="Validity">اعتبار</t></td><td>در محدوده‌ی مجاز است؟</td><td>ارتفاع پالت ۴۵۰ سانتی‌متر</td></tr>
+</table>
+
+<h3>خطاها از کجا می‌آیند؟</h3>
+<ul>
+<li><b>ورود دستی:</b> تایپ، واحد اشتباه (سانتی‌متر یا میلی‌متر)</li>
+<li><b>میان‌بُر در عمل:</b> پالت جابه‌جا شد ولی اسکن نشد</li>
+<li><b>EDI ناقص از مشتری:</b> Avis بدون بچ یا تاریخ انقضا</li>
+<li><b>داده‌ی قدیمی:</b> بسته‌بندی کالا عوض شده، داده‌ی پایه نه</li>
+<li><b>وضعیت‌های فراموش‌شده:</b> موجودی مسدود که هیچ‌وقت آزاد نشد</li>
+</ul>
+
+<h3>روش تمیز کردن در ۵ قدم</h3>
+<ol>
+<li><b>اندازه بگیر:</b> برای هر جدول، درصد فیلدهای خالی، مقدارهای غیرممکن و تکراری‌ها را بشمار (<t de="Data Profiling" en="Data profiling">پروفایل داده</t>).</li>
+<li><b>اولویت بده:</b> اول داده‌ای که بیشترین ضرر را می‌زند؛ مثلاً ارتفاع و وزن برای جاگذاری.</li>
+<li><b>قانون بنویس:</b> مثلاً «ارتفاع پالت بین ۱۰ و ۲۲۰ سانتی‌متر»، «هر کالا باید وزن داشته باشد» (<t de="Plausibilitätsregeln" en="Validation rules">قانون‌های اعتبارسنجی</t>).</li>
+<li><b>علت را درست کن، نه فقط عدد را:</b> اگر خطا از ورود دستی است، فیلد را اجباری کن یا اسکن را جایگزین کن.</li>
+<li><b>پایش کن:</b> یک گزارش هفتگی کوچک: چند خطای جدید؟ چند مورد اصلاح شد؟</li>
+</ol>
+
+<h3><t de="Permanente Inventur / Cycle Counting" en="Cycle counting">شمارش دوره‌ای</t></h3>
+<p>به‌جای یک شمارش بزرگ سالانه، هر روز چند جا شمرده می‌شود: A ها بیشتر، C ها کمتر. فایده: خطاها زود پیدا می‌شوند و علتشان هنوز معلوم است. در آلمان، شمارش دائمی تحت شرایطی (§ 241 HGB) جایگزین شمارش سالانه هم می‌شود؛ این را با مسئول مالی چک کن.</p>
+
+<h3>قانون حفاظت از داده و محرمانگی</h3>
+<ul class="warn">
+<li>داده‌ی مشتری و داده‌ی کارکنان (مثلاً عملکرد فردی کمیسیونرها) حساس است. در آلمان، ارزیابی عملکرد فردی معمولاً به موافقت <t de="Betriebsrat" en="Works council">شورای کارکنان</t> نیاز دارد.</li>
+<li>با داده‌ی واقعی فقط روی سیستم و حساب شرکت کار کن؛ برای نمایش بیرونی، داده‌ی ساختگی یا ناشناس.</li>
+</ul>
+
+<h3>تمرین</h3>
+<ol>
+<li>از فهرست کالاها (اگر دسترسی داری) ۵۰ کالا را بردار و شش بُعد بالا را چک کن. درصد خطا چقدر است؟</li>
+<li>سه قانون اعتبارسنجی بنویس که اگر از اول وجود داشت، بیشترین خطا را جلوگیری می‌کرد.</li>
+</ol>
+`,
+terms: [['Stammdaten','Master data','داده‌ی پایه'],['Bewegungsdaten','Transaction data','داده‌ی حرکتی'],['Datenqualität','Data quality','کیفیت داده'],['Vollständigkeit','Completeness','کامل بودن'],['Plausibilitätsprüfung','Validation / plausibility check','بررسی منطقی بودن'],['Data Profiling','Data profiling','پروفایل داده'],['permanente Inventur','Cycle counting','شمارش دائمی'],['Betriebsrat','Works council','شورای کارکنان'],['Datenbereinigung','Data cleansing','پاک‌سازی داده']],
+src: ['Wang, R. & Strong, D. (1996): Beyond Accuracy: What Data Quality Means to Data Consumers. Journal of Management Information Systems 12(4). doi:10.1080/07421222.1996.11518099','ten Hompel & Schmidt: Warehouse Management, Springer – فصل داده‌ها و WMS','§ 241 HGB (Inventurvereinfachungsverfahren) – متن قانون: gesetze-im-internet.de']
+};
+
+/* Deepening sections – appended to batch-1 articles */
+ART['kpi-1'].html += `
+<h3>عمق بیشتر: هر شاخص را درست بساز</h3>
+<p><b>۱. دقت موجودی، سه سطح دارد.</b> می‌شود دقت را در سطح «کالا» سنجید (کل موجودی کالای X در سیستم با واقعیت یکی است؟) یا در سطح «جا» (در جای ۱۲-۰۴-۳ همان چیزی هست که سیستم می‌گوید؟). عدد سطح کالا همیشه قشنگ‌تر است، چون خطای دو جا همدیگر را خنثی می‌کنند: ۱۰ کارتن کم در یک جا و ۱۰ کارتن اضافه در جای دیگر یعنی «دقت ۱۰۰٪» در سطح کالا، ولی کمیسیونر در جای اول دست خالی می‌ماند. برای کار روزانه، <b>دقت در سطح جا</b> مهم‌تر است. سطح سوم «ارزش» است که برای حسابداری و مشتری مهم است.</p>
+<p><b>۲. زمان تخلیه تا آزاد شدن را به مراحل بشکن.</b> یک عدد کلی مثل «میانگین ۵ ساعت» نمی‌گوید مشکل کجاست. آن را به چهار بخش تقسیم کن:</p>
+<table>
+<tr><th>بخش</th><th>از</th><th>تا</th><th>علت معمول تأخیر</th></tr>
+<tr><td>تخلیه</td><td>پهلوگیری کامیون</td><td>آخرین پالت در محوطه</td><td>کمبود آمایزه، بار نامرتب</td></tr>
+<tr><td>کنترل</td><td>آخرین پالت</td><td>ثبت ورود در سیستم</td><td>اختلاف با Avis، برچسب ناخوانا</td></tr>
+<tr><td>انتظار</td><td>ثبت ورود</td><td>شروع جاگذاری</td><td>لیفتراک مشغول برداشت است</td></tr>
+<tr><td>جاگذاری</td><td>شروع</td><td>اسکن جا و آزاد شدن</td><td>جای مناسب پیدا نمی‌شود، مسیر طولانی</td></tr>
+</table>
+<p>در بیشتر انبارها بزرگ‌ترین بخش «انتظار» است، نه خود کار. این همان مشکل «پالت‌ها در محوطه‌ی ورود می‌مانند» است که در خیلی از انبارها دیده می‌شود.</p>
+<p><b>۳. برداشت در ساعت را منصفانه مقایسه کن.</b> برداشت یک کارتن ۲ کیلویی از طبقه‌ی ۱ با برداشت یک کارتن ۲۵ کیلویی از طبقه‌ی ۳ یکی نیست. برای مقایسه‌ی منصفانه یا گروه‌های مشابه را با هم مقایسه کن (فقط سفارش‌های UPS با هم)، یا به هر نوع کار یک «زمان استاندارد» بده و عملکرد را نسبت به آن بسنج (<t de="Vorgabezeit / Leistungsgrad" en="Standard time / performance level">زمان استاندارد و درجه‌ی عملکرد</t>). این همان منطق روش‌های <t de="REFA / MTM" en="Time study methods">زمان‌سنجی</t> است که در آلمان رایج‌اند.</p>
+<p><b>۴. اشغال انبار را درست بخوان.</b> ۹۵٪ اشغال یعنی خوب؟ نه لزوماً. وقتی انبار خیلی پر است، پالت‌ها به جاهای نامناسب می‌روند (پالت کوتاه در جای بلند)، جابه‌جایی زیاد می‌شود و محوطه‌ی ورود پر می‌ماند. برای همین برنامه‌ریزها معمولاً یک «ذخیره‌ی عملیاتی» حدود ۱۰ تا ۱۵٪ خالی در نظر می‌گیرند. اشغال را هم جدا برای هر کلاس ارتفاع پالت بسنج: ممکن است جاهای بلند ۱۰۰٪ پر باشند و جاهای کوتاه نیمه‌خالی.</p>
+
+<h3>از عدد تا تصمیم: یک مثال کامل</h3>
+<p><b>وضعیت فرضی:</b> مشتری از تأخیر ارسال شکایت دارد. OTIF از ۹۸٪ به ۹۴٪ رسیده.</p>
+<ol>
+<li><b>ریز شدن در OTIF:</b> مشکل «کامل نبودن» است یا «به‌موقع نبودن»؟ فرض کن بیشتر «کامل نبودن» است.</li>
+<li><b>کامل نبودن از کجا؟</b> بررسی سفارش‌های ناقص نشان می‌دهد بیشترشان کالاهایی هستند که در سیستم موجودند ولی کمیسیونر پیدایشان نمی‌کند.</li>
+<li><b>ریشه:</b> دقت موجودی در سطح جا برای این کالاها پایین است؛ پالت‌ها جاگذاری شده‌اند ولی اسکن نشده‌اند.</li>
+<li><b>اقدام:</b> اسکن جا اجباری، شمارش دوره‌ای برای کالاهای A، گزارش روزانه‌ی پالت‌های «بدون جا».</li>
+<li><b>پیگیری:</b> هر هفته دقت سطح جا و OTIF را کنار هم نشان بده تا ارتباط دیده شود.</li>
+</ol>
+<p>این زنجیره (شاخص نتیجه ← شاخص فرایند ← ریشه ← اقدام ← پیگیری) چیزی است که یک «برنامه‌ریز لجستیک» را از یک «گزارش‌ساز» جدا می‌کند. در ادبیات به این <t de="Ursache-Wirkungs-Kette / Treiberbaum" en="KPI driver tree">درخت عوامل شاخص</t> می‌گویند.</p>
+
+<h3>شاخص‌های پیش‌رو و پس‌رو</h3>
+<p><t de="Spätindikator" en="Lagging indicator">شاخص پس‌رو</t> نتیجه را بعد از وقوع نشان می‌دهد: OTIF دیروز، هزینه‌ی ماه قبل. <t de="Frühindikator" en="Leading indicator">شاخص پیش‌رو</t> مشکل را قبل از وقوع خبر می‌دهد: تعداد پالت‌های مانده در محوطه‌ی ورود ساعت ۱۴، سفارش‌های باز یک ساعت قبل از زمان بسته شدن، صف کامیون‌ها. داشبورد عملیاتی روزانه باید بیشتر شاخص پیش‌رو داشته باشد، چون فقط با آن‌ها هنوز می‌شود کاری کرد.</p>
+
+<h3>چک‌لیست قبل از ساختن هر داشبورد</h3>
+<ul>
+<li>چه کسی تصمیم می‌گیرد؟ چه تصمیمی؟ هر چند وقت یک بار؟</li>
+<li>تعریف هر عدد کتبی و تأییدشده است؟</li>
+<li>داده از کجا می‌آید و چقدر قابل‌اعتماد است؟</li>
+<li>هدف و آستانه‌ی هشدار (سبز، زرد، قرمز) چیست؟</li>
+<li>کنار هر شاخص سرعت، یک شاخص کیفیت هست؟</li>
+</ul>
+`;
+
+ART['kpi-2'].html += `
+<h3>عمق بیشتر: هزینه‌ی هر فعالیت را قدم‌به‌قدم بساز</h3>
+<p>فرض کن می‌خواهی بدانی ورود و جاگذاری یک پالت واقعاً چقدر تمام می‌شود. مراحل:</p>
+<ol>
+<li><b>فعالیت‌ها را تعریف کن:</b> تخلیه، کنترل و شمارش، برچسب NVE، ثبت ورود، جاگذاری.</li>
+<li><b>زمان هر فعالیت را اندازه بگیر:</b> با کرونومتر برای ۲۰ تا ۳۰ نمونه، یا از زمان‌های ثبت‌شده در سیستم (بین اسکن‌ها). مثال فرضی: تخلیه ۱٫۵ دقیقه، کنترل ۲ دقیقه، برچسب ۱ دقیقه، جاگذاری ۴ دقیقه = ۸٫۵ دقیقه برای هر پالت.</li>
+<li><b>نرخ منابع را حساب کن:</b> نیرو با نرخ ساعتی کامل، و تجهیزات با نرخ ساعتی خودشان. مثلاً لیفتراک قفسه‌ی بلند (استهلاک، باتری، نگهداری) گران‌تر از آمایزه است.</li>
+<li><b>ضرب کن:</b> ۸٫۵ دقیقه × (نرخ نیرو + نرخ تجهیزات) ÷ ۶۰.</li>
+<li><b>سربار را اضافه کن:</b> سرپرستی، دفتر، IT، فضا، به نسبت توزیع کن.</li>
+</ol>
+<p>نتیجه یک «هزینه‌ی واحد» است که می‌شود با قیمت قرارداد مقایسه کرد. اگر هزینه نزدیک یا بالاتر از قیمت باشد، آن فعالیت زیان‌ده است و اولویت بهبود دارد.</p>
+
+<h3>چرا طبقه‌ی ۱ ارزان‌تر است: یک مقایسه</h3>
+<table>
+<tr><th></th><th>طبقه‌ی ۱ با آمایزه</th><th>طبقه‌ی ۲+ با لیفتراک قفسه‌ی بلند</th></tr>
+<tr><td>زمان بالا بردن یا پایین آوردن</td><td>تقریباً صفر</td><td>بسته به ارتفاع، ده‌ها ثانیه</td></tr>
+<tr><td>هزینه‌ی ساعتی وسیله</td><td>پایین</td><td>بالا</td></tr>
+<tr><td>نیروی آموزش‌دیده</td><td>بیشتر کارکنان</td><td>فقط راننده‌های مجاز</td></tr>
+<tr><td>ریسک ایمنی</td><td>کمتر</td><td>بیشتر</td></tr>
+</table>
+<p>پس هر کالای پرگردش که از طبقه‌ی بالا به طبقه‌ی ۱ برود، در هر برداشت پول صرفه‌جویی می‌کند. این پیوند بین «جاگذاری» و «هزینه» است.</p>
+
+<h3>مذاکره و قیمت‌گذاری: دید مدیر</h3>
+<p>وقتی شرکت برای یک مشتری جدید پیشنهاد قیمت می‌دهد (<t de="Angebotskalkulation" en="Tender costing">محاسبه‌ی پیشنهاد</t>)، معمولاً این سؤال‌ها مطرح است:</p>
+<ul>
+<li><b>پروفایل سفارش:</b> چند سفارش در روز؟ چند خط در هر سفارش؟ پالت کامل یا کارتن؟ این‌ها بیشترین اثر را روی هزینه دارند.</li>
+<li><b>نوسان:</b> اوج فصلی چقدر است؟ (نیروی موقت گران‌تر است)</li>
+<li><b>داده:</b> Avis و EDI می‌دهد یا همه‌چیز دستی است؟</li>
+<li><b>خدمات ویژه:</b> برچسب، کنترل کیفیت، بسته‌بندی دوباره.</li>
+</ul>
+<p>کسی که بتواند از داده‌ی تاریخی یک مشتری مشابه، این پروفایل را بسازد و ساعت کار را تخمین بزند، برای بخش فروش و قیمت‌گذاری بسیار ارزشمند است. این هم یکی از مسیرهای رشد نقش «برنامه‌ریز لجستیک» است.</p>
+
+<h3>شاخص‌های مالی که باید بشناسی</h3>
+<table>
+<tr><th>اصطلاح</th><th>معنی</th></tr>
+<tr><td><t de="Deckungsbeitrag" en="Contribution margin">حاشیه‌ی سهم</t></td><td>درآمد منهای هزینه‌های متغیر؛ نشان می‌دهد یک مشتری یا فعالیت چقدر به پوشش هزینه‌های ثابت کمک می‌کند.</td></tr>
+<tr><td><t de="Fixkosten / variable Kosten" en="Fixed / variable cost">هزینه‌ی ثابت و متغیر</t></td><td>اجاره ثابت است؛ ساعت کار کمیسیون متغیر (با حجم بالا و پایین می‌رود).</td></tr>
+<tr><td><t de="Produktivität" en="Productivity">بهره‌وری</t></td><td>خروجی ÷ ورودی (مثلاً پالت در ساعت).</td></tr>
+<tr><td><t de="Budget / Forecast" en="Budget / forecast">بودجه و پیش‌بینی</t></td><td>برنامه‌ی سالانه در مقابل پیش‌بینی به‌روز؛ اختلاف آن‌ها را <t de="Abweichungsanalyse" en="Variance analysis">تحلیل انحراف</t> می‌گویند.</td></tr>
+</table>
+<p class="note">نکته‌ی فرهنگی: در شرکت‌های آلمانی، پیشنهادی که با «X ساعت در ماه صرفه‌جویی» و یک محاسبه‌ی ساده و محافظه‌کارانه همراه باشد، خیلی جدی‌تر گرفته می‌شود تا پیشنهادی با کلمه‌های بزرگ. همیشه فرض‌هایت را بنویس و کمی محافظه‌کارانه حساب کن.</p>
+`;
+
+ART['sto-2'].html += `
+<h3>عمق بیشتر: یک پروژه‌ی جاگذاری از صفر تا اجرا</h3>
+<p><b>قدم ۱ – داده جمع کن.</b> برای هر کالا: تعداد دفعات برداشت در ۱۲ هفته‌ی اخیر، تعداد پالت در انبار، ارتفاع و وزن پالت، جای فعلی (راهرو، ستون، طبقه).</p>
+<p><b>قدم ۲ – کلاس‌بندی.</b> کالاها را بر اساس تعداد برداشت مرتب کن و درصد تجمعی را حساب کن. مرز معمول: A تا ۸۰٪ برداشت‌ها، B تا ۹۵٪، C بقیه. مرزها را با داده‌ی خودت تنظیم کن؛ قانون ۸۰/۲۰ فقط یک تقریب است. پژوهش‌های کلاسیک (مثل Rosenblatt و Eynan، ۱۹۸۹) نشان داده‌اند که تعداد کلاس‌ها و مرزهایشان را می‌شود بهینه کرد و معمولاً بیشتر از ۳ تا ۴ کلاس فایده‌ی زیادی اضافه نمی‌کند.</p>
+<p><b>قدم ۳ – منطقه‌بندی جاها.</b> جاها را بر اساس «هزینه‌ی دسترسی» مرتب کن: فاصله تا نقطه‌ی خروج + زمان بالا بردن (طبقه). بهترین جاها برای A.</p>
+<p><b>قدم ۴ – مقایسه‌ی وضعیت فعلی و هدف.</b> چند درصد A ها الان در منطقه‌ی A هستند؟ اگر کمتر از ۶۰ تا ۷۰٪ است، جای بهبود زیادی هست.</p>
+<p><b>قدم ۵ – برنامه‌ی جابه‌جایی.</b> فهرست جابه‌جایی‌ها را بر اساس «ارزش» مرتب کن و هر روز چند مورد را در زمان کم‌کار اجرا کن.</p>
+<p><b>قدم ۶ – قانون برای آینده.</b> مهم‌تر از جابه‌جایی یک‌باره این است که جاگذاری پالت‌های جدید از همان اول درست باشد: قانون WMS برای پیشنهاد جا باید کلاس کالا را بداند.</p>
+
+<h3>محاسبه‌ی ساده‌ی اثر</h3>
+<div class="formula">صرفه‌جویی هفتگی ≈ تعداد برداشت‌های جابه‌جاشده × (زمان دسترسی قبل − زمان دسترسی بعد)</div>
+<p><b>مثال فرضی:</b> ۱۵ کالای A که الان در طبقه‌ی ۳ هستند، روی هم ۶۰۰ برداشت پالت یا کارتن در هفته دارند. اگر انتقال به طبقه‌ی ۱ برای هر برداشت ۴۰ ثانیه صرفه‌جویی کند: ۶۰۰ × ۴۰ = ۲۴٬۰۰۰ ثانیه، یعنی حدود ۶٫۷ ساعت در هفته. اگر هر جابه‌جایی ۶ دقیقه طول بکشد (۱۵ × ۶ = ۹۰ دقیقه)، هزینه در کمتر از یک روز برمی‌گردد. این‌طور محاسبه‌ها همان چیزی است که مدیر می‌خواهد ببیند.</p>
+
+<h3>انبار پالتی در مقابل انبار کارتنی</h3>
+<p>در انبار پالتی (مثل سالن ما)، «راه رفتن» با لیفتراک است و زمان بالا بردن و پایین آوردن سهم بزرگی دارد؛ پس <b>طبقه</b> مهم‌تر از فاصله‌ی افقی است. در برداشت کارتنی دستی، «راه رفتن» کمیسیونر بیشترین سهم را دارد (در ادبیات معمولاً حدود نیمی از زمان کمیسیون؛ de Koster و همکاران، ۲۰۰۷)؛ پس <b>فاصله و ترتیب مسیر</b> مهم‌تر است. قانون جاگذاری باید به نوع برداشت بخورد.</p>
+
+<h3>نقش WMS و قانون‌های جاگذاری</h3>
+<p>بیشتر WMSها قانون‌هایی برای <t de="Einlagerstrategie" en="Put-away strategy">استراتژی جاگذاری</t> و <t de="Auslagerstrategie" en="Picking / removal strategy">استراتژی برداشت</t> دارند، مثلاً:</p>
+<ul>
+<li><b>جاگذاری:</b> نزدیک‌ترین جای خالی، جای هم‌اندازه، منطقه‌ی کلاس، کنار همان کالا</li>
+<li><b>برداشت:</b> FIFO، FEFO (اول تاریخ انقضای نزدیک)، اول جاهای نیمه‌پر (<t de="Anbruch zuerst" en="Partial first">نیمه‌پر اول</t>)، کمترین مقدار اول</li>
+</ul>
+<p>قانون «نیمه‌پر اول» یا «کمترین مقدار اول» همان کاری را می‌کند که دفتر انبار معمولاً دستی انجام می‌دهد: جاها سریع‌تر خالی می‌شوند و جای خالی بیشتری برای جاگذاری درست می‌ماند. پیش از تغییر قانون، اثرش را روی FIFO و قرارداد مشتری چک کن؛ برخی مشتری‌ها FIFO سخت‌گیرانه می‌خواهند.</p>
+
+<h3>چک‌لیست</h3>
+<ul>
+<li>ABC بر اساس دفعات برداشت، هر ماه به‌روز می‌شود؟</li>
+<li>کلاس کالا در WMS ثبت است و قانون جاگذاری از آن استفاده می‌کند؟</li>
+<li>A ها در چند راهرو پخش شده‌اند تا ازدحام نشود؟</li>
+<li>ارتفاع پالت و ارتفاع جا با هم جورند؟</li>
+<li>جابه‌جایی‌ها برنامه، صاحب و زمان مشخص دارند؟</li>
+</ul>
+`;
+
+ART['dig-2'].html += `
+<h3>عمق بیشتر: داده‌ی پایه‌ای که انبار را می‌سازد یا خراب می‌کند</h3>
+<table>
+<tr><th>فیلد</th><th>اگر غلط باشد چه می‌شود؟</th></tr>
+<tr><td>ابعاد و وزن کارتن</td><td>پالت‌سازی غلط، پر شدن بیش از حد قفسه، خطر ایمنی</td></tr>
+<tr><td>تعداد کارتن در هر لایه و هر پالت (<t de="Packschema" en="Pallet pattern">الگوی پالت</t>)</td><td>شمارش اشتباه در ورود، سفارش ناقص</td></tr>
+<tr><td>ارتفاع پالت کامل</td><td>جای نامناسب، پالت در قفسه جا نمی‌شود</td></tr>
+<tr><td>واحدهای بسته‌بندی (عدد، کارتن، پالت)</td><td>برداشت ۱۰ کارتن به‌جای ۱۰ عدد</td></tr>
+<tr><td>نیاز به بچ یا تاریخ انقضا</td><td>FEFO کار نمی‌کند، کالای منقضی ارسال می‌شود</td></tr>
+<tr><td>کالای خطرناک (<t de="Gefahrgut" en="Dangerous goods">کالای خطرناک</t>)</td><td>نگهداری در جای غیرمجاز، ریسک قانونی</td></tr>
+</table>
+
+<h3>یک جلسه‌ی پروفایل داده به زبان ساده</h3>
+<p>فرض کن فایل خروجی داده‌ی پایه‌ی کالاها را داری (مثلاً CSV). این ۸ سؤال را با اکسل یا پایتون جواب بده:</p>
+<ol>
+<li>چند ردیف داریم؟ چند شماره کالای تکراری؟</li>
+<li>هر ستون چند درصد خالی است؟</li>
+<li>کمترین و بیشترین مقدار هر ستون عددی چیست؟ (وزن ۰؟ ارتفاع ۹۹۹۹؟)</li>
+<li>واحدها یکسان‌اند؟ (بعضی میلی‌متر، بعضی سانتی‌متر؟)</li>
+<li>آیا وزن پالت ≈ وزن کارتن × تعداد کارتن است؟ (بررسی سازگاری)</li>
+<li>آیا ارتفاع پالت ≈ ارتفاع کارتن × تعداد لایه + ارتفاع خود پالت (حدود ۱۴٫۴ سانتی‌متر برای پالت EPAL) است؟</li>
+<li>آخرین تغییر داده‌ی هر کالا کی بوده؟</li>
+<li>کدام کالاها حرکت داشته‌اند ولی داده‌ی پایه‌ی ناقص دارند؟ (اولویت اول)</li>
+</ol>
+<p>خروجی این جلسه یک جدول ساده است: «۱۲٪ کالاهای فعال وزن ندارند، ۴٪ ارتفاع غیرممکن دارند…». همین جدول برای شروع گفت‌وگو با مدیر و IT کافی است.</p>
+
+<h3>چه کسی صاحب داده است؟</h3>
+<p>مشکل اصلی داده‌ی پایه معمولاً فنی نیست، سازمانی است: هیچ‌کس مسئول نیست. سه نقش رایج:</p>
+<ul>
+<li><t de="Data Owner" en="Data owner">صاحب داده</t>: تصمیم می‌گیرد داده چه باید باشد (مثلاً مدیر انبار یا مسئول مشتری).</li>
+<li><t de="Data Steward" en="Data steward">نگهبان داده</t>: کیفیت را پایش و اصلاح می‌کند. این نقش به‌خوبی به یک برنامه‌ریز لجستیک می‌خورد.</li>
+<li>کاربر: داده را وارد یا استفاده می‌کند و خطا را گزارش می‌دهد.</li>
+</ul>
+
+<h3>کیفیت داده و هوش مصنوعی</h3>
+<p>هر مدل پیش‌بینی یا بهینه‌سازی (جاگذاری، برنامه‌ریزی نیرو، پیش‌بینی حجم) فقط به اندازه‌ی داده‌اش خوب است (<t de="Garbage in, garbage out" en="Garbage in, garbage out">داده‌ی بد، نتیجه‌ی بد</t>). برای همین در پروژه‌های جدی معمولاً بخش بزرگی از زمان صرف آماده‌سازی و تمیز کردن داده می‌شود. اگر در اولین ماه‌های نقش جدید، داده را تمیز و قابل‌اعتماد کنی، هر پروژه‌ی بعدی (داشبورد، مدل سه‌بعدی با داده‌ی واقعی، جاگذاری بهینه) سریع‌تر و قابل‌اعتمادتر پیش می‌رود.</p>
+
+<h3>برنامه‌ی ۴ هفته‌ای پیشنهادی</h3>
+<table>
+<tr><th>هفته</th><th>کار</th><th>خروجی</th></tr>
+<tr><td>۱</td><td>پروفایل داده‌ی پایه‌ی کالاها و جاها</td><td>جدول خطاها</td></tr>
+<tr><td>۲</td><td>اولویت‌بندی با مدیر، تعریف قانون‌های اعتبارسنجی</td><td>۵ تا ۱۰ قانون</td></tr>
+<tr><td>۳</td><td>اصلاح کالاهای A (با اندازه‌گیری واقعی نمونه‌ها)</td><td>داده‌ی پایه‌ی تمیز برای پرگردش‌ها</td></tr>
+<tr><td>۴</td><td>گزارش هفتگی کیفیت داده</td><td>عدد قبل و بعد</td></tr>
+</table>
+`;
+ART['sto-2'].src.push('de Koster, Le-Duc & Roodbergen (2007): Design and control of warehouse order picking: A literature review. EJOR 182(2). doi:10.1016/j.ejor.2006.07.009','Rosenblatt & Eynan (1989): Deriving the Optimal Boundaries for Class-Based Automatic Storage/Retrieval Systems. Management Science 35(12). doi:10.1287/mnsc.35.12.1519');
+
+/* German versions */
+window.ARTL = window.ARTL || {de:{},en:{}};
+
+ARTL.de['kpi-1'] = {
+lead: 'Wer das Lager in Zahlen versteht, hat in jeder Besprechung das letzte Wort. Dieser Artikel erklärt die 12 wichtigsten Lagerkennzahlen mit genauer Definition, Formel, typischen Fallen und praktischem Nutzen.',
+html: `
+<h3>Warum Kennzahlen?</h3>
+<p>Im Lager hat jeder ein „Gefühl“: „Heute war viel los“, „Der Wareneingang war spät“. Eine <t en="Key Performance Indicator">Kennzahl (KPI)</t> macht daraus eine Zahl – damit kann man vergleichen, Ziele setzen und Verbesserungen belegen. Goldene Regel: <b>Miss nur, worauf jemand eine Entscheidung stützt.</b> Ein Dashboard mit 40 Zahlen, nach dem niemand handelt, kostet nur Geld.</p>
+<h3>Drei Familien von Kennzahlen</h3>
+<div class="grid3">
+<div class="box"><b>1. Qualität</b><br>Arbeiten wir richtig?<br><small>Bestandsgenauigkeit, Pickgenauigkeit, Schäden</small></div>
+<div class="box"><b>2. Zeit</b><br>Arbeiten wir schnell?<br><small>Dock-to-Stock, Auftragsdurchlaufzeit, LKW-Wartezeit</small></div>
+<div class="box"><b>3. Produktivität & Kosten</b><br>Arbeiten wir ressourcenschonend?<br><small>Picks pro Stunde, Belegungsgrad, Kosten je Palette</small></div>
+</div>
+<h3>Die 12 wichtigsten Kennzahlen</h3>
+<table>
+<tr><th>Kennzahl</th><th>Formel</th><th>Praxistipp</th></tr>
+<tr><td><t en="Inventory accuracy">Bestandsgenauigkeit</t></td><td>korrekte Plätze ÷ gezählte Plätze</td><td>Auf Platzebene messen, nicht nur auf Artikelebene. Üblicher Zielwert in der Kontraktlogistik: 99 % und mehr.</td></tr>
+<tr><td><t en="Picking accuracy">Pickgenauigkeit</t></td><td>fehlerfreie Auftragspositionen ÷ alle Positionen</td><td>Fehler je Position zählen – je Auftrag verstecken sie sich.</td></tr>
+<tr><td><t en="Dock-to-stock time">Dock-to-Stock-Zeit</t></td><td>Zeitpunkt Bestandsfreigabe − Zeitpunkt Entladung</td><td>Der Mittelwert täuscht – auch das 90. Perzentil (P90) ansehen.</td></tr>
+<tr><td><t en="Order cycle time">Auftragsdurchlaufzeit</t></td><td>versandbereit − Auftragseingang</td><td>Gegen die Cut-off-Zeiten messen.</td></tr>
+<tr><td><t en="On time in full">OTIF / Termintreue</t></td><td>pünktliche und vollständige Aufträge ÷ alle Aufträge</td><td>Darauf schaut der Kunde mehr als auf jede andere Zahl.</td></tr>
+<tr><td><t en="Picks per hour">Pickleistung</t></td><td>Positionen (oder Kartons) ÷ direkte Arbeitsstunden</td><td>Nur <b>direkte</b> Stunden rechnen; Pausen und Wartezeiten getrennt erfassen.</td></tr>
+<tr><td><t en="Storage utilisation">Belegungsgrad</t></td><td>belegte Plätze ÷ nutzbare Plätze</td><td>Über 85–90 % „verstopft“ das Lager: mehr Umlagerung und Suchen.</td></tr>
+<tr><td><t en="Inventory turnover">Umschlagshäufigkeit</t></td><td>Jahresabgang ÷ Durchschnittsbestand</td><td>Basis für ABC-Einteilung und Platzvergabe.</td></tr>
+<tr><td><t en="Days of supply">Reichweite</t></td><td>Bestand ÷ Tagesverbrauch</td><td>Für Kunden, die uns das Bestandsmanagement übertragen.</td></tr>
+<tr><td><t en="Damage rate">Schadensquote</t></td><td>beschädigte Einheiten ÷ bewegte Einheiten</td><td>Ursachen gruppieren: Stapler, Verpackung, Stapelung.</td></tr>
+<tr><td><t en="Truck dwell time">Standzeit LKW</t></td><td>Ausfahrt − Einfahrt Hof</td><td>Direkt verbunden mit Standgeld und Zufriedenheit der Spediteure.</td></tr>
+<tr><td><t en="Cost per pallet / pick">Kosten je Palette / je Pick</t></td><td>Gesamtkosten des Bereichs ÷ Menge</td><td>Grundlage der Preisbildung in der Kontraktlogistik (nächster Artikel).</td></tr>
+</table>
+<h3>Kennzahlenpyramide</h3>
+<p>Jede Führungsebene braucht ihre eigenen Zahlen:</p>
+<div class="pyr"><div>Niederlassungsleitung: OTIF, Kosten je Einheit, Kundenzufriedenheit</div><div>Lagerleitung: Dock-to-Stock, Bestandsgenauigkeit, Belegung, Stunden</div><div>Schichtleitung: Picks pro Stunde, Rückstände, heutige Fehler</div></div>
+<p>Ein gutes Dashboard beginnt oben und führt mit einem Klick bis ins Detail (<t en="drill-down">Drill-down</t>).</p>
+<h3>Typische Fallen</h3>
+<ul class="warn">
+<li><b>Unklare Definition:</b> Ist ein „Pick“ eine Position, ein Karton oder eine Palette? Erst die Definition schriftlich festlegen, dann rechnen.</li>
+<li><b>Nur Mittelwerte:</b> Drei LKW mit 3 Stunden Wartezeit verschwinden im Tagesdurchschnitt.</li>
+<li><b>Kennzahl ohne Verantwortlichen:</b> Jede Kennzahl braucht einen Owner und ein Ziel.</li>
+<li><b>Falsche Anreize:</b> Wer nur Pickgeschwindigkeit belohnt, erhöht die Fehler. Neben jede Tempo-Kennzahl gehört eine Qualitäts-Kennzahl.</li>
+<li><b>Schmutzige Daten:</b> Nicht gescannte Bewegungen, alte Reservierungen und „unbekannte“ Plätze verfälschen alles (Artikel Datenqualität).</li>
+</ul>
+<h3>Übung für dein Lager</h3>
+<ol>
+<li>Notiere 5 Tage lang für 20 Paletten Entladezeit und Zeit des Platzscans → echte Dock-to-Stock-Zeit.</li>
+<li>Frag, welche drei Zahlen deine Führungskraft jede Woche braucht. Das sind die ersten drei Kacheln deines Dashboards.</li>
+<li>Schreib für jede Kennzahl einen <t en="KPI definition sheet">KPI-Steckbrief</t>: Name, Formel, Datenquelle, Rhythmus, Verantwortlicher, Ziel.</li>
+</ol>
+<h3>Vertiefung: Jede Kennzahl richtig bauen</h3>
+<p><b>1. Bestandsgenauigkeit hat drei Ebenen.</b> Auf Artikelebene (stimmt der Gesamtbestand von Artikel X?) oder auf Platzebene (liegt auf Platz 12-04-3 das, was das System sagt?). Die Artikelebene sieht immer besser aus, weil sich Fehler ausgleichen: 10 Kartons zu wenig an einem Platz und 10 zu viel an einem anderen ergeben „100 %“ – aber der Kommissionierer steht am ersten Platz mit leeren Händen. Für den Tagesbetrieb zählt die <b>Platzebene</b>. Die dritte Ebene ist der Wert – wichtig für Buchhaltung und Kunden.</p>
+<p><b>2. Dock-to-Stock in Abschnitte zerlegen.</b> „Durchschnittlich 5 Stunden“ sagt nicht, wo das Problem liegt:</p>
+<table>
+<tr><th>Abschnitt</th><th>von</th><th>bis</th><th>typische Ursache für Verzug</th></tr>
+<tr><td>Entladung</td><td>LKW angedockt</td><td>letzte Palette in der Zone</td><td>zu wenige Ameisen, ungeordnete Ladung</td></tr>
+<tr><td>Prüfung</td><td>letzte Palette</td><td>WE-Buchung</td><td>Abweichung zum Avis, unlesbares Etikett</td></tr>
+<tr><td>Warten</td><td>WE-Buchung</td><td>Beginn Einlagerung</td><td>Stapler ist mit Kommissionierung beschäftigt</td></tr>
+<tr><td>Einlagerung</td><td>Beginn</td><td>Platzscan & Freigabe</td><td>kein passender Platz, lange Wege</td></tr>
+</table>
+<p>In den meisten Lagern ist „Warten“ der größte Block – nicht die Arbeit selbst. Genau das Problem „Paletten bleiben in der WE-Zone“, das in vielen Lagern auftritt.</p>
+<p><b>3. Pickleistung fair vergleichen.</b> Ein 2-kg-Karton aus Ebene 1 ist nicht dasselbe wie ein 25-kg-Karton aus Ebene 3. Entweder vergleichbare Gruppen vergleichen (nur UPS-Aufträge untereinander) oder jeder Tätigkeit eine <t en="standard time / performance level">Vorgabezeit</t> geben und die Leistung daran messen – die Logik von <t en="time study methods">REFA / MTM</t>.</p>
+<p><b>4. Belegungsgrad richtig lesen.</b> Sind 95 % gut? Nicht unbedingt. In einem sehr vollen Lager landen Paletten auf unpassenden Plätzen (niedrige Palette auf hohem Platz), Umlagerungen nehmen zu, die WE-Zone bleibt voll. Planer rechnen deshalb meist mit einer Betriebsreserve von etwa 10–15 % freien Plätzen. Belegung außerdem je Höhenklasse messen: Hohe Plätze können zu 100 % voll sein, niedrige halb leer.</p>
+<h3>Von der Zahl zur Entscheidung: ein komplettes Beispiel</h3>
+<p><b>Fiktive Lage:</b> Der Kunde beschwert sich über Lieferverzug. OTIF ist von 98 % auf 94 % gefallen.</p>
+<ol>
+<li><b>Drill-down in OTIF:</b> Problem „nicht vollständig“ oder „nicht pünktlich“? Angenommen meist „nicht vollständig“.</li>
+<li><b>Woher?</b> Die unvollständigen Aufträge betreffen vor allem Artikel, die im System vorhanden sind, die der Kommissionierer aber nicht findet.</li>
+<li><b>Ursache:</b> Geringe Bestandsgenauigkeit auf Platzebene; Paletten wurden eingelagert, aber nicht gescannt.</li>
+<li><b>Maßnahme:</b> Pflicht-Platzscan, Cycle Counting für A-Artikel, täglicher Bericht „Paletten ohne Platz“.</li>
+<li><b>Nachverfolgung:</b> Wöchentlich Platzgenauigkeit und OTIF nebeneinander zeigen, damit der Zusammenhang sichtbar wird.</li>
+</ol>
+<p>Diese Kette (Ergebnis-KPI → Prozess-KPI → Ursache → Maßnahme → Nachverfolgung) unterscheidet einen Logistikplaner von einem Berichtersteller. In der Literatur heißt das <t en="KPI driver tree">Treiberbaum</t>.</p>
+<h3>Früh- und Spätindikatoren</h3>
+<p>Ein <t en="lagging indicator">Spätindikator</t> zeigt das Ergebnis im Nachhinein: OTIF von gestern, Kosten des Vormonats. Ein <t en="leading indicator">Frühindikator</t> warnt vorher: Paletten in der WE-Zone um 14 Uhr, offene Aufträge eine Stunde vor Cut-off, LKW-Schlange. Ein operatives Tages-Dashboard braucht vor allem Frühindikatoren – nur bei ihnen kann man noch handeln.</p>
+<h3>Checkliste vor jedem Dashboard</h3>
+<ul>
+<li>Wer entscheidet? Was? Wie oft?</li>
+<li>Ist jede Zahl schriftlich definiert und abgestimmt?</li>
+<li>Woher kommen die Daten und wie verlässlich sind sie?</li>
+<li>Welches Ziel und welche Ampelgrenzen (grün, gelb, rot)?</li>
+<li>Steht neben jeder Tempo-Kennzahl eine Qualitäts-Kennzahl?</li>
+</ul>`};
+
+ARTL.de['kpi-2'] = {
+lead: 'In der Kontraktlogistik gehört die Ware dem Kunden – die Kosten aber uns. Wer weiß, was eine Palette und ein Pick wirklich kosten, erkennt, welche Verbesserung echtes Geld bringt.',
+html: `
+<h3>Erlösmodell der Kontraktlogistik</h3>
+<p>In der <t en="Contract logistics">Kontraktlogistik</t> zahlt der Kunde meist jede Tätigkeit einzeln (<t en="rate card">Preisblatt</t>):</p>
+<table>
+<tr><th>Tätigkeit</th><th>übliche Preiseinheit</th></tr>
+<tr><td><t en="Inbound / put-away">Einlagerung</t></td><td>je Palette</td></tr>
+<tr><td><t en="Storage fee">Lagergeld</t></td><td>je Palettenplatz und Woche oder Monat</td></tr>
+<tr><td><t en="Picking">Kommissionierung</t></td><td>je Position, Karton oder Palette</td></tr>
+<tr><td><t en="Outbound / loading">Auslagerung / Verladung</t></td><td>je Palette oder Sendung</td></tr>
+<tr><td><t en="Value added services">Value Added Services (VAS)</t></td><td>je Vorgang: Etikett, Verpackung, Kitting</td></tr>
+</table>
+<p>Ein anderes Modell ist <t en="open book / cost plus">Open Book</t>: Der Kunde sieht die echten Kosten und zahlt einen festen Gewinnaufschlag. In beiden Fällen ist das Wissen über die <b>echten Stückkosten</b> entscheidend.</p>
+<h3>Woher kommen die Kosten?</h3>
+<div class="grid3">
+<div class="box"><b>Personal</b><br>meist der größte Block der Lagerbetriebskosten</div>
+<div class="box"><b>Fläche & Regale</b><br>Miete oder Abschreibung, Energie</div>
+<div class="box"><b>Technik & IT</b><br>Stapler, Scanner, WMS, Batterien</div>
+</div>
+<p>Weil Personal so viel ausmacht, geht jede Minute Suchen, Warten oder Umweg direkt vom Ergebnis ab.</p>
+<h3>Einfache Rechnung: Kosten je Pick</h3>
+<div class="formula">Kosten je Pickposition = (Kommissionierstunden × Vollkosten-Stundensatz) ÷ gepickte Positionen</div>
+<p><b>Fiktives Beispiel:</b> 80 Kommissionierstunden pro Woche, Vollkosten-Stundensatz (Lohn + Sozialabgaben + Gemeinkosten) 35 €, 9.600 Positionen pro Woche:<br>80 × 35 = 2.800 € → 2.800 ÷ 9.600 ≈ <b>0,29 € je Position</b>.</p>
+<p>Wenn bessere Platzvergabe (Artikel Slotting) die Wege um 15 % verkürzt und Wegezeit die Hälfte der Kommissionierzeit ausmacht, werden etwa 7,5 % der Kommissionierstunden frei – rund 6 Stunden oder etwa 210 € pro Woche, nur in einer Halle. So übersetzt man eine Idee in die Sprache der Leitung.</p>
+<h3><t en="Activity-based costing">Prozesskostenrechnung</t></h3>
+<p>Statt Gesamtkosten durch Paletten zu teilen, die Kosten auf Tätigkeiten verteilen (Entladen, Prüfen, Einlagern, Kommissionieren, Verpacken, Verladen) und je Tätigkeit einen <t en="cost driver">Kostentreiber</t> festlegen (Palette, Position, Karton). Ergebnis: Man sieht, welcher Kunde oder welche Auftragsart wirklich profitabel ist. Kleinaufträge mit 1–5 Kartons kosten je Karton meist mehr als Palettenaufträge.</p>
+<h3>Drei Fragen, die die Leitung immer stellt</h3>
+<ol>
+<li><b>Wie viel spart es?</b> Mit Stunden × Satz antworten.</li>
+<li><b>Was kostet es?</b> Eigene Zeit, Software, Schulung, Umlagerungen.</li>
+<li><b>Wann rechnet es sich?</b> <t en="payback period">Amortisationszeit</t> = Kosten ÷ monatliche Einsparung.</li>
+</ol>
+<h3>Fallen</h3>
+<ul class="warn">
+<li>Stundensatz ist nicht nur Bruttolohn – Arbeitgeberanteile und Gemeinkosten dazurechnen.</li>
+<li>Eingesparte Stunden sind nur echtes Geld, wenn sie wirklich anders genutzt werden oder Überstunden sinken.</li>
+<li>Echte Kundenpreise sind vertraulich – in Präsentationen mit Prozenten und fiktiven Beispielen arbeiten.</li>
+</ul>
+<h3>Übung</h3>
+<p>Mit fiktiven (oder freigegebenen) Zahlen eine Tabelle bauen: Stunden je Tätigkeit pro Woche, Mengen, Kosten je Einheit. Die teuerste Tätigkeit ist meist das erste Verbesserungsprojekt.</p>
+<h3>Vertiefung: Kosten je Tätigkeit Schritt für Schritt</h3>
+<ol>
+<li><b>Tätigkeiten definieren:</b> Entladen, Prüfen & Zählen, NVE-Etikett, WE-Buchung, Einlagern.</li>
+<li><b>Zeiten messen:</b> mit Stoppuhr für 20–30 Stichproben oder aus Systemzeitstempeln (zwischen Scans). Fiktiv: Entladen 1,5 min, Prüfen 2 min, Etikett 1 min, Einlagern 4 min = 8,5 min je Palette.</li>
+<li><b>Ressourcensätze ermitteln:</b> Personal mit Vollkostensatz, Technik mit eigenem Stundensatz – ein Hochregalstapler (Abschreibung, Batterie, Wartung) ist teurer als eine Ameise.</li>
+<li><b>Multiplizieren:</b> 8,5 min × (Personalsatz + Techniksatz) ÷ 60.</li>
+<li><b>Gemeinkosten zuschlagen:</b> Schichtleitung, Büro, IT, Fläche anteilig verteilen.</li>
+</ol>
+<p>Das Ergebnis sind Stückkosten, die man mit dem Vertragspreis vergleichen kann. Liegen sie nahe am Preis oder darüber, ist die Tätigkeit defizitär und hat Priorität.</p>
+<h3>Warum Ebene 1 günstiger ist</h3>
+<table>
+<tr><th></th><th>Ebene 1 mit Ameise</th><th>Ebene 2+ mit Hochregalstapler</th></tr>
+<tr><td>Heben / Senken</td><td>fast null</td><td>je nach Höhe Dutzende Sekunden</td></tr>
+<tr><td>Stundensatz Gerät</td><td>niedrig</td><td>hoch</td></tr>
+<tr><td>qualifiziertes Personal</td><td>die meisten Mitarbeitenden</td><td>nur berechtigte Fahrer</td></tr>
+<tr><td>Sicherheitsrisiko</td><td>geringer</td><td>höher</td></tr>
+</table>
+<p>Jeder Schnelldreher, der von oben auf Ebene 1 wandert, spart bei jedem Zugriff Geld – die Verbindung zwischen Platzvergabe und Kosten.</p>
+<h3>Angebot und Preis: die Sicht der Leitung</h3>
+<p>Bei einer <t en="tender costing">Angebotskalkulation</t> für einen Neukunden geht es meist um:</p>
+<ul>
+<li><b>Auftragsprofil:</b> Aufträge pro Tag, Positionen pro Auftrag, Palette oder Karton – das wirkt am stärksten auf die Kosten.</li>
+<li><b>Schwankung:</b> Wie stark ist die Saisonspitze? (Leihpersonal ist teurer)</li>
+<li><b>Daten:</b> Liefert der Kunde Avis/EDI oder läuft alles manuell?</li>
+<li><b>Sonderleistungen:</b> Etiketten, Qualitätsprüfung, Umpacken.</li>
+</ul>
+<p>Wer aus historischen Daten eines ähnlichen Kunden dieses Profil bauen und Stunden schätzen kann, ist für Vertrieb und Kalkulation sehr wertvoll – ein Entwicklungspfad für die Rolle „Logistikplaner“.</p>
+<h3>Finanzbegriffe, die man kennen sollte</h3>
+<table>
+<tr><th>Begriff</th><th>Bedeutung</th></tr>
+<tr><td><t en="contribution margin">Deckungsbeitrag</t></td><td>Erlös minus variable Kosten; zeigt, wie viel ein Kunde zur Deckung der Fixkosten beiträgt.</td></tr>
+<tr><td><t en="fixed / variable cost">Fixkosten / variable Kosten</t></td><td>Miete ist fix; Kommissionierstunden sind variabel.</td></tr>
+<tr><td><t en="productivity">Produktivität</t></td><td>Output ÷ Input (z. B. Paletten pro Stunde).</td></tr>
+<tr><td><t en="budget / forecast">Budget / Forecast</t></td><td>Jahresplan gegen aktuelle Prognose; die Differenz untersucht die <t en="variance analysis">Abweichungsanalyse</t>.</td></tr>
+</table>
+<p class="note">Kultureller Hinweis: In deutschen Unternehmen wird ein Vorschlag mit „X Stunden pro Monat gespart“ und einer einfachen, vorsichtigen Rechnung viel ernster genommen als einer mit großen Worten. Annahmen immer aufschreiben und eher konservativ rechnen.</p>`};
+
+ARTL.de['sto-2'] = {
+lead: 'Die richtige Platzvergabe ist die günstigste Verbesserung im Lager: Sie braucht weder Maschinen noch Gebäude – nur Daten und eine gute Regel. Dieser Artikel erklärt Slotting und Re-Slotting von der Theorie bis zur Umsetzung.',
+html: `
+<h3>Zwei Philosophien der Platzvergabe</h3>
+<table>
+<tr><th></th><th><t en="Dedicated storage">Festplatzlagerung</t></th><th><t en="Random storage">chaotische Lagerung</t></th></tr>
+<tr><td>Idee</td><td>jeder Artikel hat einen festen Platz</td><td>jede Palette auf den ersten passenden freien Platz</td></tr>
+<tr><td>Vorteil</td><td>Mitarbeitende kennen die Plätze, funktioniert auch ohne System</td><td>bessere Flächennutzung, weil kein Platz für abwesende Ware reserviert wird</td></tr>
+<tr><td>Nachteil</td><td>freie Plätze bleiben ungenutzt</td><td>funktioniert nicht ohne WMS und Scan</td></tr>
+</table>
+<p>In der Praxis haben die meisten Lager eine <t en="class-based storage">klassenbasierte Lagerung</t>: Zonen (A nah, C weit), innerhalb der Zone frei. Die Idee stammt aus dem Klassiker von Hausman u. a. (1976) und ist bis heute Grundlage der meisten WMS.</p>
+<h3>ABC und XYZ</h3>
+<div class="grid3">
+<div class="box"><b>ABC</b> = Wie oft wird zugegriffen?<br><small>A: ca. 20 % der Artikel, ca. 80 % der Zugriffe (Pareto)</small></div>
+<div class="box"><b>XYZ</b> = Wie gleichmäßig ist die Nachfrage?<br><small>X: konstant · Y: schwankend · Z: unregelmäßig</small></div>
+<div class="box"><b>Kombination</b><br><small>AX = bester Platz, nah am WA, Ebene 1<br>CZ = weit weg, obere Ebenen</small></div>
+</div>
+<p class="note">Wichtig: ABC nach <b>Zugriffshäufigkeit</b> bilden, nicht nach Wert oder Menge. Ein Artikel mit 100 Karton-Zugriffen am Tag ist wichtiger als einer, von dem einmal pro Woche eine ganze Palette geht.</p>
+<h3><t en="Slotting">Slotting</t>: fünf Praxisregeln</h3>
+<ol>
+<li><b>Schnelldreher nah am Ausgang und in „goldener“ Höhe</b> (Hüfte bis Schulter beim manuellen Pick, Ebene 1 bei Paletten). Bei uns: Ebene 1 heißt Ameise statt Hochregalstapler – schneller und günstiger.</li>
+<li><b>Was zusammen bestellt wird, liegt zusammen</b> (<t en="order affinity">Affinität</t>). Kalkha u. a. (2024) berichten in der Simulation bis zu 61–69 % effizientere Wege durch Gruppierung nach Nachfragemuster.</li>
+<li><b>Schwer unten, leicht oben:</b> Sicherheit und richtige Reihenfolge auf der Palette.</li>
+<li><b>Platzmaße passend zur Palette:</b> Eine niedrige Palette auf einem hohen Platz lagert Luft (Bezug zu Palettenhöhenklassen).</li>
+<li><b>Kapazität des Pickplatzes = Bedarf einiger Tage:</b> zu klein → viel Nachschub, zu groß → lange Wege.</li>
+</ol>
+<h3><t en="Re-slotting">Re-Slotting / Umlagerung</t>: wann und wie viel?</h3>
+<p>Die Nachfrage ändert sich: Saison, Neukunde, neues Produkt. Was heute optimal ist, ist es in drei Monaten nicht mehr. Umlagern kostet aber: Stapler, Personal, Fehlerrisiko. Görbe u. a. (2025) untersuchen genau diesen Zielkonflikt und schlagen vor, dass ein System <b>nur die Umlagerungen mit der größten Wirkung</b> vorschlägt.</p>
+<div class="formula">Wert einer Umlagerung = (gesparte Zeit je Zugriff × Zugriffe im Zeitraum) − Kosten der Umlagerung selbst</div>
+<p><b>Praxis:</b> Statt einer großen Aktion jede Woche 10–20 Umlagerungen mit dem höchsten Wert in ruhigen Zeiten (<t en="continuous re-slotting">kontinuierliches Re-Slotting</t>). Natürliche Gelegenheiten nutzen: Wird ein guter Platz frei, kommt die nächste Schnelldreher-Palette dorthin.</p>
+<h3>Bezug zur Praxis</h3>
+<p>In vielen Lagern sieht man, dass das Lagerbüro Entnahmeplätze teilweise manuell wählt, um angebrochene Plätze zu leeren – ein „manuelles Re-Slotting“. Eine einfache Systemregel (Anbruch zuerst, kleinste Menge zuerst) erledigt das automatisch und laufend.</p>
+<h3>Benötigte Daten</h3>
+<ul>
+<li>Zugriffshistorie je Artikel (mind. 3, besser 12 Monate)</li>
+<li>Maße und Gewicht von Artikel und Palette (Stammdaten)</li>
+<li>Platzliste mit Entfernung zum Ausgang und Ebene</li>
+<li>aktueller Bestand je Platz</li>
+</ul>
+<h3>Fallen</h3>
+<ul class="warn">
+<li>ABC einmal bilden und vergessen.</li>
+<li>Alle A-Artikel in einem Gang → Stau (<t en="congestion">Gangblockade</t>). A-Artikel auf mehrere Gänge verteilen.</li>
+<li>Umlagern in der Spitzenzeit.</li>
+<li>Falsche Stammdaten (Höhe, Gewicht) → Palette passt nicht.</li>
+</ul>
+<h3>Übung</h3>
+<ol>
+<li>Liste die 20 häufigsten Artikel der Halle und notiere ihre Ebene.</li>
+<li>Wie viele liegen auf Ebene 2 oder höher? Jeder davon heißt Hochregalstapler statt Ameise.</li>
+<li>Schätze für 3 davon den Wert einer Umlagerung mit der Formel oben.</li>
+</ol>
+<h3>Vertiefung: ein Slotting-Projekt von null bis zur Umsetzung</h3>
+<p><b>Schritt 1 – Daten sammeln:</b> je Artikel Zugriffe der letzten 12 Wochen, Paletten im Lager, Höhe und Gewicht, aktueller Platz (Gang, Feld, Ebene).</p>
+<p><b>Schritt 2 – Klassenbildung:</b> nach Zugriffen sortieren, kumulierten Anteil rechnen. Übliche Grenzen: A bis 80 %, B bis 95 %, C Rest – mit eigenen Daten anpassen; 80/20 ist nur eine Näherung. Klassische Arbeiten (Rosenblatt & Eynan, 1989) zeigen, dass Anzahl und Grenzen der Klassen optimiert werden können und mehr als 3–4 Klassen meist wenig Zusatznutzen bringen.</p>
+<p><b>Schritt 3 – Platzzonen:</b> Plätze nach „Zugriffskosten“ ordnen: Entfernung zum Ausgang + Hubzeit (Ebene). Die besten Plätze für A.</p>
+<p><b>Schritt 4 – Ist gegen Soll:</b> Wie viel Prozent der A-Artikel liegen in der A-Zone? Unter 60–70 % gibt es viel Potenzial.</p>
+<p><b>Schritt 5 – Umlagerungsplan:</b> Liste nach Wert sortieren, täglich einige in ruhigen Zeiten umsetzen.</p>
+<p><b>Schritt 6 – Regel für die Zukunft:</b> Wichtiger als die einmalige Aktion: Neue Paletten von Anfang an richtig einlagern – die WMS-Platzvorschlagsregel muss die Artikelklasse kennen.</p>
+<h3>Einfache Wirkungsrechnung</h3>
+<div class="formula">Einsparung pro Woche ≈ Zugriffe der umgelagerten Artikel × (Zugriffszeit vorher − nachher)</div>
+<p><b>Fiktives Beispiel:</b> 15 A-Artikel auf Ebene 3 haben zusammen 600 Zugriffe pro Woche. Spart der Wechsel auf Ebene 1 je Zugriff 40 Sekunden: 600 × 40 = 24.000 s ≈ 6,7 Stunden pro Woche. Dauert jede Umlagerung 6 Minuten (15 × 6 = 90 min), hat sich das in weniger als einem Tag amortisiert.</p>
+<h3>Palettenlager und Kartonlager</h3>
+<p>Im Palettenlager (wie bei uns) fährt der Stapler, und Heben/Senken macht viel aus – die <b>Ebene</b> zählt mehr als die horizontale Entfernung. Bei manueller Kartonkommissionierung ist die Wegezeit des Kommissionierers der größte Anteil (in der Literatur oft rund die Hälfte der Kommissionierzeit; de Koster u. a., 2007) – dort zählen <b>Entfernung und Wegfolge</b> mehr. Die Regel muss zur Kommissionierart passen.</p>
+<h3>WMS-Regeln</h3>
+<p>Die meisten WMS haben Regeln für <t en="put-away strategy">Einlagerstrategie</t> und <t en="removal strategy">Auslagerstrategie</t>:</p>
+<ul>
+<li><b>Einlagern:</b> nächster freier Platz, passende Platzgröße, Klassenzone, neben gleichem Artikel</li>
+<li><b>Auslagern:</b> FIFO, FEFO, <t en="partial first">Anbruch zuerst</t>, kleinste Menge zuerst</li>
+</ul>
+<p>„Anbruch zuerst“ oder „kleinste Menge zuerst“ macht genau das, was ein Lagerbüro sonst manuell tut. Vor einer Änderung die Wirkung auf FIFO und den Kundenvertrag prüfen; manche Kunden verlangen striktes FIFO.</p>
+<h3>Checkliste</h3>
+<ul>
+<li>ABC nach Zugriffshäufigkeit, monatlich aktualisiert?</li>
+<li>Artikelklasse im WMS hinterlegt und von der Platzvorschlagsregel genutzt?</li>
+<li>A-Artikel auf mehrere Gänge verteilt?</li>
+<li>Palettenhöhe und Platzhöhe passen zusammen?</li>
+<li>Umlagerungen mit Plan, Verantwortlichem und Termin?</li>
+</ul>`};
+
+ARTL.de['dig-2'] = {
+lead: 'Kein Dashboard, keine KI und kein 3D-Modell ist besser als seine Daten. Dieser Artikel zeigt, was Datenqualität im Lager bedeutet, woher Fehler kommen und wie man sie Schritt für Schritt bereinigt.',
+html: `
+<h3>Zwei Arten von Daten</h3>
+<div class="grid3">
+<div class="box"><b><t en="Master data">Stammdaten</t></b><br><small>ändern sich selten: Artikel, Maße, Gewicht, Verpackungseinheiten, Plätze, Kunden</small></div>
+<div class="box"><b><t en="Transaction data">Bewegungsdaten</t></b><br><small>entstehen laufend: WE, Einlagerung, Pick, Zählung, WA</small></div>
+<div class="box"><b><t en="Inventory data">Bestandsdaten</t></b><br><small>Ergebnis beider: was, wo, wie viel, welcher Status</small></div>
+</div>
+<p>Die meisten „Das System lügt“-Probleme kommen aus falschen Stammdaten oder nicht gebuchten Bewegungen – nicht aus der Software.</p>
+<h3>Sechs Dimensionen der Datenqualität</h3>
+<table>
+<tr><th>Dimension</th><th>Frage</th><th>Beispiel im Lager</th></tr>
+<tr><td><t en="Completeness">Vollständigkeit</t></td><td>Sind alle Felder gefüllt?</td><td>Artikel ohne Höhe</td></tr>
+<tr><td><t en="Accuracy">Korrektheit</t></td><td>Stimmt es mit der Realität?</td><td>Karton mit 5 kg erfasst, wiegt aber 12 kg</td></tr>
+<tr><td><t en="Consistency">Konsistenz</t></td><td>In allen Systemen gleich?</td><td>Kartons je Palette im WMS ≠ Etikett</td></tr>
+<tr><td><t en="Timeliness">Aktualität</t></td><td>Stimmt es jetzt?</td><td>eingelagert, aber erst eine Stunde später gescannt</td></tr>
+<tr><td><t en="Uniqueness">Eindeutigkeit</t></td><td>Keine Dubletten?</td><td>ein Artikel mit zwei Nummern</td></tr>
+<tr><td><t en="Validity">Gültigkeit</t></td><td>Im erlaubten Bereich?</td><td>Palettenhöhe 450 cm</td></tr>
+</table>
+<h3>Woher kommen Fehler?</h3>
+<ul>
+<li><b>Manuelle Eingabe:</b> Tippfehler, falsche Einheit (cm statt mm)</li>
+<li><b>Abkürzungen in der Praxis:</b> Palette bewegt, aber nicht gescannt</li>
+<li><b>Unvollständiges EDI vom Kunden:</b> Avis ohne Charge oder MHD</li>
+<li><b>Veraltete Daten:</b> Verpackung geändert, Stammdaten nicht</li>
+<li><b>Vergessene Status:</b> Sperrbestand, der nie freigegeben wurde</li>
+</ul>
+<h3>Bereinigung in 5 Schritten</h3>
+<ol>
+<li><b>Messen:</b> je Tabelle Anteil leerer Felder, unmöglicher Werte und Dubletten (<t en="data profiling">Data Profiling</t>).</li>
+<li><b>Priorisieren:</b> zuerst die Daten mit dem größten Schaden, z. B. Höhe und Gewicht für die Platzvergabe.</li>
+<li><b>Regeln schreiben:</b> „Palettenhöhe zwischen 10 und 220 cm“, „jeder Artikel braucht ein Gewicht“ (<t en="validation rules">Plausibilitätsregeln</t>).</li>
+<li><b>Ursache beheben, nicht nur die Zahl:</b> Kommt der Fehler aus manueller Eingabe, Feld zur Pflicht machen oder durch Scan ersetzen.</li>
+<li><b>Überwachen:</b> kleiner Wochenbericht: wie viele neue Fehler, wie viele behoben?</li>
+</ol>
+<h3><t en="cycle counting">Permanente Inventur / Cycle Counting</t></h3>
+<p>Statt einer großen Jahresinventur täglich einige Plätze zählen: A öfter, C seltener. Vorteil: Fehler werden früh gefunden, solange die Ursache noch bekannt ist. In Deutschland kann eine permanente Inventur unter Bedingungen (§ 241 HGB) die Stichtagsinventur ersetzen – mit der Finanzabteilung klären.</p>
+<h3>Datenschutz und Vertraulichkeit</h3>
+<ul class="warn">
+<li>Kundendaten und Mitarbeiterdaten (z. B. individuelle Leistung von Kommissionierern) sind sensibel. Individuelle Leistungsauswertungen brauchen in Deutschland meist die Zustimmung des <t en="works council">Betriebsrats</t>.</li>
+<li>Mit echten Daten nur auf Firmensystemen arbeiten; nach außen fiktive oder anonymisierte Daten.</li>
+</ul>
+<h3>Übung</h3>
+<ol>
+<li>Nimm (falls Zugriff besteht) 50 Artikel aus den Stammdaten und prüfe die sechs Dimensionen. Wie hoch ist die Fehlerquote?</li>
+<li>Schreibe drei Plausibilitätsregeln, die die meisten Fehler verhindert hätten.</li>
+</ol>
+<h3>Vertiefung: Stammdaten, die das Lager machen oder zerstören</h3>
+<table>
+<tr><th>Feld</th><th>Folge, wenn falsch</th></tr>
+<tr><td>Kartonmaße und -gewicht</td><td>falsche Palettenbildung, Regalüberlast, Sicherheitsrisiko</td></tr>
+<tr><td>Kartons je Lage und je Palette (<t en="pallet pattern">Packschema</t>)</td><td>falsche Zählung im WE, unvollständige Aufträge</td></tr>
+<tr><td>Höhe der vollen Palette</td><td>falscher Platz, Palette passt nicht ins Regal</td></tr>
+<tr><td>Verpackungseinheiten (Stück, Karton, Palette)</td><td>10 Kartons statt 10 Stück gepickt</td></tr>
+<tr><td>Charge / MHD-Pflicht</td><td>FEFO funktioniert nicht, abgelaufene Ware geht raus</td></tr>
+<tr><td><t en="dangerous goods">Gefahrgut</t></td><td>Lagerung am unzulässigen Ort, rechtliches Risiko</td></tr>
+</table>
+<h3>Ein Data-Profiling-Termin, ganz einfach</h3>
+<p>Mit einem Stammdatenexport (z. B. CSV) diese 8 Fragen in Excel oder Python beantworten:</p>
+<ol>
+<li>Wie viele Zeilen? Wie viele doppelte Artikelnummern?</li>
+<li>Wie viel Prozent jeder Spalte ist leer?</li>
+<li>Minimum und Maximum jeder Zahlenspalte? (Gewicht 0? Höhe 9999?)</li>
+<li>Einheitliche Einheiten? (teils mm, teils cm?)</li>
+<li>Palettengewicht ≈ Kartongewicht × Kartonanzahl? (Konsistenz)</li>
+<li>Palettenhöhe ≈ Kartonhöhe × Lagen + Ladungsträger (ca. 14,4 cm bei EPAL)?</li>
+<li>Wann wurde jeder Artikel zuletzt geändert?</li>
+<li>Welche Artikel hatten Bewegungen, aber unvollständige Stammdaten? (Priorität 1)</li>
+</ol>
+<p>Ergebnis ist eine einfache Tabelle: „12 % der aktiven Artikel ohne Gewicht, 4 % mit unmöglicher Höhe …“ – genug, um das Gespräch mit Leitung und IT zu beginnen.</p>
+<h3>Wem gehören die Daten?</h3>
+<p>Das Hauptproblem bei Stammdaten ist selten technisch, sondern organisatorisch: Niemand ist zuständig. Drei übliche Rollen:</p>
+<ul>
+<li><t en="data owner">Data Owner</t>: entscheidet, wie die Daten sein sollen (z. B. Lagerleitung oder Kundenverantwortliche).</li>
+<li><t en="data steward">Data Steward</t>: überwacht und korrigiert die Qualität – passt sehr gut zur Rolle eines Logistikplaners.</li>
+<li>Anwender: erfassen oder nutzen Daten und melden Fehler.</li>
+</ul>
+<h3>Datenqualität und KI</h3>
+<p>Jedes Prognose- oder Optimierungsmodell (Platzvergabe, Personalplanung, Mengenprognose) ist nur so gut wie seine Daten (<t en="garbage in, garbage out">Garbage in, garbage out</t>). In ernsthaften Projekten fließt deshalb ein großer Teil der Zeit in Aufbereitung und Bereinigung. Wer in den ersten Monaten der neuen Rolle die Daten sauber und verlässlich macht, beschleunigt jedes Folgeprojekt (Dashboard, 3D-Modell mit Echtdaten, Slotting).</p>
+<h3>Vorgeschlagener 4-Wochen-Plan</h3>
+<table>
+<tr><th>Woche</th><th>Aufgabe</th><th>Ergebnis</th></tr>
+<tr><td>1</td><td>Profiling der Artikel- und Platzstammdaten</td><td>Fehlertabelle</td></tr>
+<tr><td>2</td><td>Priorisierung mit der Leitung, Plausibilitätsregeln definieren</td><td>5–10 Regeln</td></tr>
+<tr><td>3</td><td>A-Artikel korrigieren (mit echter Nachmessung von Mustern)</td><td>saubere Stammdaten für Schnelldreher</td></tr>
+<tr><td>4</td><td>wöchentlicher Datenqualitätsbericht</td><td>Vorher-Nachher-Zahl</td></tr>
+</table>`};
+
+/* English versions */
+window.ARTL = window.ARTL || {de:{},en:{}};
+
+ARTL.en['kpi-1'] = {
+lead: 'Whoever understands the warehouse in numbers has the last word in every meeting. This article explains the 12 key warehouse KPIs with exact definitions, formulas, common traps and practical use.',
+html: `
+<h3>Why KPIs?</h3>
+<p>In a warehouse everybody has a “feeling”: “today was busy”, “inbound was late”. A <t de="Kennzahl">key performance indicator (KPI)</t> turns that feeling into a number you can compare, target and use to prove improvement. Golden rule: <b>only measure what someone bases a decision on.</b> A dashboard with 40 numbers that nobody acts on is just cost.</p>
+<h3>Three KPI families</h3>
+<div class="grid3">
+<div class="box"><b>1. Quality</b><br>Are we doing it right?<br><small>inventory accuracy, picking accuracy, damage</small></div>
+<div class="box"><b>2. Time</b><br>Are we fast?<br><small>dock-to-stock, order cycle time, truck waiting</small></div>
+<div class="box"><b>3. Productivity & cost</b><br>Are we lean on resources?<br><small>picks per hour, utilisation, cost per pallet</small></div>
+</div>
+<h3>The 12 key KPIs</h3>
+<table>
+<tr><th>KPI</th><th>Formula</th><th>Practical tip</th></tr>
+<tr><td><t de="Bestandsgenauigkeit">Inventory accuracy</t></td><td>correct locations ÷ counted locations</td><td>Measure at location level, not only item level. Typical contract-logistics target: 99 % or more.</td></tr>
+<tr><td><t de="Pickgenauigkeit">Picking accuracy</t></td><td>error-free order lines ÷ all lines</td><td>Count errors per line – per order they hide.</td></tr>
+<tr><td><t de="Dock-to-Stock-Zeit">Dock-to-stock time</t></td><td>stock release time − unloading time</td><td>The average misleads – also look at the 90th percentile (P90).</td></tr>
+<tr><td><t de="Auftragsdurchlaufzeit">Order cycle time</t></td><td>ready to ship − order received</td><td>Measure against cut-off times.</td></tr>
+<tr><td><t de="Termintreue">OTIF – on time in full</t></td><td>on-time & complete orders ÷ all orders</td><td>The customer watches this more than any other number.</td></tr>
+<tr><td><t de="Pickleistung">Picks per hour</t></td><td>lines (or cartons) ÷ direct labour hours</td><td>Count only <b>direct</b> hours; record breaks and waiting separately.</td></tr>
+<tr><td><t de="Belegungsgrad">Storage utilisation</t></td><td>occupied locations ÷ usable locations</td><td>Above 85–90 % the warehouse “clogs”: more relocation and searching.</td></tr>
+<tr><td><t de="Umschlagshäufigkeit">Inventory turnover</t></td><td>annual outflow ÷ average stock</td><td>Basis for ABC classes and slotting.</td></tr>
+<tr><td><t de="Reichweite">Days of supply</t></td><td>stock ÷ daily usage</td><td>For customers who hand us inventory management.</td></tr>
+<tr><td><t de="Schadensquote">Damage rate</t></td><td>damaged units ÷ handled units</td><td>Group causes: forklift, packaging, stacking.</td></tr>
+<tr><td><t de="Standzeit LKW">Truck dwell time</t></td><td>yard exit − yard entry</td><td>Directly linked to demurrage and carrier satisfaction.</td></tr>
+<tr><td><t de="Kosten je Palette / Pick">Cost per pallet / per pick</t></td><td>total area cost ÷ volume</td><td>Basis of pricing in contract logistics (next article).</td></tr>
+</table>
+<h3>KPI pyramid</h3>
+<p>Each management level needs its own numbers:</p>
+<div class="pyr"><div>Branch manager: OTIF, cost per unit, customer satisfaction</div><div>Warehouse manager: dock-to-stock, inventory accuracy, utilisation, hours</div><div>Shift lead: picks per hour, backlogs, today's errors</div></div>
+<p>A good dashboard starts at the top and reaches the detail with one click (<t de="Drill-down">drill-down</t>).</p>
+<h3>Common traps</h3>
+<ul class="warn">
+<li><b>Vague definition:</b> Is a “pick” a line, a carton or a pallet? Write the definition down first, then calculate.</li>
+<li><b>Averages only:</b> Three trucks waiting 3 hours disappear in the daily average.</li>
+<li><b>KPI without owner:</b> every KPI needs an owner and a target.</li>
+<li><b>Wrong incentives:</b> rewarding only pick speed raises errors. Pair every speed KPI with a quality KPI.</li>
+<li><b>Dirty data:</b> unscanned moves, old reservations and “unknown” locations distort everything (see the data-quality article).</li>
+</ul>
+<h3>Exercise for your warehouse</h3>
+<ol>
+<li>For 5 days, note unloading time and location-scan time for 20 pallets → real dock-to-stock.</li>
+<li>Ask which three numbers your manager needs every week. Those are the first three tiles of your dashboard.</li>
+<li>Write a <t de="KPI-Steckbrief">KPI definition sheet</t> for each KPI: name, formula, data source, frequency, owner, target.</li>
+</ol>
+<h3>Going deeper: build each KPI properly</h3>
+<p><b>1. Inventory accuracy has three levels.</b> Item level (is total stock of item X right?) or location level (is on location 12-04-3 what the system says?). Item level always looks better because errors cancel out: 10 cartons short in one place and 10 extra in another give “100 %” – but the picker stands at the first location empty-handed. For daily operations, <b>location level</b> matters. The third level is value – relevant for accounting and customers.</p>
+<p><b>2. Split dock-to-stock into stages.</b> “5 hours on average” doesn't tell you where the problem is:</p>
+<table>
+<tr><th>Stage</th><th>from</th><th>to</th><th>typical cause of delay</th></tr>
+<tr><td>Unloading</td><td>truck docked</td><td>last pallet in the zone</td><td>too few pallet trucks, messy load</td></tr>
+<tr><td>Check</td><td>last pallet</td><td>goods-receipt posting</td><td>ASN discrepancy, unreadable label</td></tr>
+<tr><td>Waiting</td><td>posting</td><td>start of put-away</td><td>forklift busy with picking</td></tr>
+<tr><td>Put-away</td><td>start</td><td>location scan & release</td><td>no suitable location, long routes</td></tr>
+</table>
+<p>In most warehouses “waiting” is the biggest block – not the work itself. That's exactly the “pallets stay in the receiving zone” problem that many warehouses know.</p>
+<p><b>3. Compare picks per hour fairly.</b> A 2 kg carton from level 1 is not a 25 kg carton from level 3. Either compare similar groups (UPS orders with each other) or give each task a <t de="Vorgabezeit">standard time</t> and measure performance against it – the logic of <t de="REFA / MTM">time-study methods</t>.</p>
+<p><b>4. Read utilisation correctly.</b> Is 95 % good? Not necessarily. In a very full warehouse pallets end up on unsuitable locations (low pallet in a high slot), relocations rise, the receiving zone stays full. Planners therefore usually keep an operational reserve of about 10–15 % free locations. Also measure utilisation per height class: high slots may be 100 % full while low ones are half empty.</p>
+<h3>From number to decision: a complete example</h3>
+<p><b>Fictional situation:</b> the customer complains about late deliveries; OTIF dropped from 98 % to 94 %.</p>
+<ol>
+<li><b>Drill into OTIF:</b> “not complete” or “not on time”? Assume mostly “not complete”.</li>
+<li><b>Why?</b> Incomplete orders mostly involve items that exist in the system but the picker can't find.</li>
+<li><b>Root cause:</b> low location-level accuracy; pallets were put away but not scanned.</li>
+<li><b>Action:</b> mandatory location scan, cycle counting for A items, daily “pallets without location” report.</li>
+<li><b>Follow-up:</b> show location accuracy and OTIF side by side every week so the link is visible.</li>
+</ol>
+<p>This chain (outcome KPI → process KPI → root cause → action → follow-up) separates a logistics planner from a report builder. In the literature it's called a <t de="Treiberbaum">KPI driver tree</t>.</p>
+<h3>Leading and lagging indicators</h3>
+<p>A <t de="Spätindikator">lagging indicator</t> shows the result afterwards: yesterday's OTIF, last month's cost. A <t de="Frühindikator">leading indicator</t> warns in advance: pallets in the receiving zone at 2 pm, open orders one hour before cut-off, truck queue. A daily operational dashboard needs mostly leading indicators – only they still allow action.</p>
+<h3>Checklist before any dashboard</h3>
+<ul>
+<li>Who decides? What? How often?</li>
+<li>Is every number defined in writing and agreed?</li>
+<li>Where does the data come from, how reliable is it?</li>
+<li>What target and what traffic-light thresholds?</li>
+<li>Is every speed KPI paired with a quality KPI?</li>
+</ul>`};
+
+ARTL.en['kpi-2'] = {
+lead: 'In contract logistics the goods belong to the customer – but the costs are ours. Whoever knows what a pallet and a pick really cost can see which improvement makes real money.',
+html: `
+<h3>Revenue model of contract logistics</h3>
+<p>In <t de="Kontraktlogistik">contract logistics</t> the customer usually pays per activity (<t de="Preisblatt">rate card</t>):</p>
+<table>
+<tr><th>Activity</th><th>typical price unit</th></tr>
+<tr><td><t de="Einlagerung">Inbound / put-away</t></td><td>per pallet</td></tr>
+<tr><td><t de="Lagergeld">Storage fee</t></td><td>per pallet location per week or month</td></tr>
+<tr><td><t de="Kommissionierung">Picking</t></td><td>per line, carton or pallet</td></tr>
+<tr><td><t de="Auslagerung / Verladung">Outbound / loading</t></td><td>per pallet or shipment</td></tr>
+<tr><td><t de="Value Added Services">Value added services (VAS)</t></td><td>per operation: labelling, packing, kitting</td></tr>
+</table>
+<p>Another model is <t de="Open Book">open book / cost plus</t>: the customer sees actual cost and pays a fixed margin. Either way, knowing the <b>real unit cost</b> is essential.</p>
+<h3>Where do costs come from?</h3>
+<div class="grid3">
+<div class="box"><b>Labour</b><br>usually the largest block of warehouse operating cost</div>
+<div class="box"><b>Space & racking</b><br>rent or depreciation, energy</div>
+<div class="box"><b>Equipment & IT</b><br>forklifts, scanners, WMS, batteries</div>
+</div>
+<p>Because labour weighs so much, every minute of searching, waiting or detours comes straight off the margin.</p>
+<h3>Simple calculation: cost per pick</h3>
+<div class="formula">Cost per pick line = (picking hours × fully loaded hourly rate) ÷ lines picked</div>
+<p><b>Fictional example:</b> 80 picking hours per week, fully loaded rate (wage + social contributions + overhead) €35, 9,600 lines per week:<br>80 × 35 = €2,800 → 2,800 ÷ 9,600 ≈ <b>€0.29 per line</b>.</p>
+<p>If better slotting shortens travel by 15 % and travel is half of picking time, about 7.5 % of picking hours are freed – around 6 hours or roughly €210 per week in one hall. That's how an idea is translated into management language.</p>
+<h3><t de="Prozesskostenrechnung">Activity-based costing</t></h3>
+<p>Instead of dividing total cost by pallets, assign cost to activities (unloading, checking, put-away, picking, packing, loading) with a <t de="Kostentreiber">cost driver</t> each (pallet, line, carton). Result: you see which customer or order type is really profitable. Small orders of 1–5 cartons usually cost more per carton than pallet orders.</p>
+<h3>Three questions management always asks</h3>
+<ol>
+<li><b>How much does it save?</b> Answer with hours × rate.</li>
+<li><b>What does it cost?</b> Your time, software, training, relocations.</li>
+<li><b>When does it pay back?</b> <t de="Amortisationszeit">Payback period</t> = cost ÷ monthly saving.</li>
+</ol>
+<h3>Traps</h3>
+<ul class="warn">
+<li>The hourly rate is not just gross wage – add employer contributions and overhead.</li>
+<li>Saved hours are only real money if they are actually used elsewhere or overtime falls.</li>
+<li>Real customer prices are confidential – use percentages and fictional examples in presentations.</li>
+</ul>
+<h3>Exercise</h3>
+<p>With fictional (or approved) numbers build a table: hours per activity per week, volumes, cost per unit. The most expensive activity is usually the first improvement project.</p>
+<h3>Going deeper: cost per activity step by step</h3>
+<ol>
+<li><b>Define activities:</b> unloading, checking & counting, SSCC label, receipt posting, put-away.</li>
+<li><b>Measure times:</b> stopwatch for 20–30 samples, or system timestamps between scans. Fictional: unloading 1.5 min, check 2 min, label 1 min, put-away 4 min = 8.5 min per pallet.</li>
+<li><b>Resource rates:</b> labour at fully loaded rate, equipment at its own hourly rate – a high-rack forklift (depreciation, battery, maintenance) costs more than a pallet truck.</li>
+<li><b>Multiply:</b> 8.5 min × (labour rate + equipment rate) ÷ 60.</li>
+<li><b>Add overhead:</b> supervision, office, IT, space, allocated proportionally.</li>
+</ol>
+<p>The result is a unit cost you can compare with the contract price. If it is close to or above the price, the activity loses money and has priority.</p>
+<h3>Why level 1 is cheaper</h3>
+<table>
+<tr><th></th><th>Level 1 with pallet truck</th><th>Level 2+ with high-rack forklift</th></tr>
+<tr><td>Lifting / lowering</td><td>almost zero</td><td>tens of seconds depending on height</td></tr>
+<tr><td>Equipment hourly rate</td><td>low</td><td>high</td></tr>
+<tr><td>Qualified staff</td><td>most employees</td><td>only licensed drivers</td></tr>
+<tr><td>Safety risk</td><td>lower</td><td>higher</td></tr>
+</table>
+<p>Every fast mover moved down to level 1 saves money on every access – the link between slotting and cost.</p>
+<h3>Tenders and pricing: management's view</h3>
+<p>In <t de="Angebotskalkulation">tender costing</t> for a new customer the key questions are:</p>
+<ul>
+<li><b>Order profile:</b> orders per day, lines per order, pallet or carton – the biggest cost driver.</li>
+<li><b>Seasonality:</b> how big is the peak? (temporary staff cost more)</li>
+<li><b>Data:</b> does the customer send ASN/EDI or is everything manual?</li>
+<li><b>Special services:</b> labels, quality checks, repacking.</li>
+</ul>
+<p>Someone who can build this profile from historical data of a similar customer and estimate hours is very valuable to sales and costing – a growth path for the logistics-planner role.</p>
+<h3>Finance terms to know</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><t de="Deckungsbeitrag">Contribution margin</t></td><td>revenue minus variable cost; shows how much a customer covers fixed costs.</td></tr>
+<tr><td><t de="Fixkosten / variable Kosten">Fixed / variable cost</t></td><td>rent is fixed; picking hours are variable.</td></tr>
+<tr><td><t de="Produktivität">Productivity</t></td><td>output ÷ input (e.g. pallets per hour).</td></tr>
+<tr><td><t de="Budget / Forecast">Budget / forecast</t></td><td>annual plan vs. current forecast; the gap is examined by <t de="Abweichungsanalyse">variance analysis</t>.</td></tr>
+</table>
+<p class="note">Cultural note: in German companies a proposal with “X hours saved per month” and a simple, cautious calculation is taken far more seriously than one with big words. Always write down assumptions and calculate conservatively.</p>`};
+
+ARTL.en['sto-2'] = {
+lead: 'Correct slotting is the cheapest improvement in a warehouse: no machines, no buildings – just data and a good rule. This article explains slotting and re-slotting from theory to implementation.',
+html: `
+<h3>Two storage philosophies</h3>
+<table>
+<tr><th></th><th><t de="Festplatzlagerung">Dedicated storage</t></th><th><t de="chaotische Lagerung">Random storage</t></th></tr>
+<tr><td>Idea</td><td>each item has a fixed location</td><td>each pallet goes to the first suitable free location</td></tr>
+<tr><td>Benefit</td><td>staff know the locations, works without a system</td><td>better space use, because no slot is held for absent stock</td></tr>
+<tr><td>Drawback</td><td>empty slots are wasted</td><td>doesn't work without WMS and scanning</td></tr>
+</table>
+<p>In practice most warehouses use <t de="klassenbasierte Lagerung">class-based storage</t>: zones (A near, C far), random within a zone. The idea comes from the classic paper by Hausman et al. (1976) and still underpins most WMS.</p>
+<h3>ABC and XYZ</h3>
+<div class="grid3">
+<div class="box"><b>ABC</b> = how often is it picked?<br><small>A: ~20 % of items, ~80 % of picks (Pareto)</small></div>
+<div class="box"><b>XYZ</b> = how steady is demand?<br><small>X: steady · Y: fluctuating · Z: irregular</small></div>
+<div class="box"><b>Combined</b><br><small>AX = best slot, near outbound, level 1<br>CZ = far away, upper levels</small></div>
+</div>
+<p class="note">Important: build ABC on <b>pick frequency</b>, not value or quantity. An item picked as a carton 100 times a day matters more than one shipped as a full pallet once a week.</p>
+<h3><t de="Slotting">Slotting</t>: five practical rules</h3>
+<ol>
+<li><b>Fast movers near the exit and at “golden” height</b> (waist to shoulder for manual picking, level 1 for pallets). For us: level 1 means pallet truck instead of high-rack forklift – faster and cheaper.</li>
+<li><b>What is ordered together is stored together</b> (<t de="Affinität">order affinity</t>). Kalkha et al. (2024) report up to 61–69 % more efficient routes in simulation by grouping items by demand pattern.</li>
+<li><b>Heavy low, light high:</b> safety and correct build sequence on the pallet.</li>
+<li><b>Slot size matches pallet size:</b> a low pallet in a high slot stores air (link to pallet height classes).</li>
+<li><b>Pick-slot capacity = a few days of demand:</b> too small → lots of replenishment, too large → long routes.</li>
+</ol>
+<h3><t de="Re-Slotting / Umlagerung">Re-slotting</t>: when and how much?</h3>
+<p>Demand changes: seasons, new customers, new products. What is optimal today isn't in three months. But relocation costs forklifts, people and error risk. Görbe et al. (2025) study exactly this trade-off and propose that a system suggests <b>only the relocations with the biggest effect</b>.</p>
+<div class="formula">Value of a relocation = (time saved per pick × picks in period) − cost of the relocation itself</div>
+<p><b>Practice:</b> instead of one big move, do the 10–20 most valuable relocations every week in quiet hours (<t de="kontinuierliches Re-Slotting">continuous re-slotting</t>). Use natural opportunities: when a good slot empties, put the next fast-mover pallet there.</p>
+<h3>Link to practice</h3>
+<p>In many warehouses you see that the warehouse office sometimes chooses pick locations manually to empty partial slots – a kind of “manual re-slotting”. A simple system rule (partial first, smallest quantity first) does this automatically and continuously.</p>
+<h3>Data needed</h3>
+<ul>
+<li>pick history per item (min. 3, better 12 months)</li>
+<li>dimensions and weight of item and pallet (master data)</li>
+<li>location list with distance to exit and level</li>
+<li>current stock per location</li>
+</ul>
+<h3>Traps</h3>
+<ul class="warn">
+<li>Build ABC once and forget it.</li>
+<li>All A items in one aisle → <t de="Gangblockade">congestion</t>. Spread A items across aisles.</li>
+<li>Relocating during peak time.</li>
+<li>Wrong master data (height, weight) → pallet doesn't fit.</li>
+</ul>
+<h3>Exercise</h3>
+<ol>
+<li>List the 20 most frequent items in the hall and note their level.</li>
+<li>How many are on level 2 or above? Each means high-rack forklift instead of pallet truck.</li>
+<li>Estimate the relocation value for 3 of them with the formula above.</li>
+</ol>
+<h3>Going deeper: a slotting project from zero to implementation</h3>
+<p><b>Step 1 – collect data:</b> per item picks in the last 12 weeks, pallets in stock, height and weight, current location (aisle, bay, level).</p>
+<p><b>Step 2 – classify:</b> sort by picks, compute cumulative share. Usual limits: A up to 80 %, B up to 95 %, C the rest – adjust to your data; 80/20 is only an approximation. Classic work (Rosenblatt & Eynan, 1989) shows class number and boundaries can be optimised and more than 3–4 classes usually add little.</p>
+<p><b>Step 3 – location zones:</b> rank locations by “access cost”: distance to exit + lift time (level). Best locations for A.</p>
+<p><b>Step 4 – as-is vs. target:</b> what share of A items sits in the A zone? Below 60–70 % there is a lot of potential.</p>
+<p><b>Step 5 – relocation plan:</b> sort the list by value, execute a few each day in quiet hours.</p>
+<p><b>Step 6 – a rule for the future:</b> more important than a one-off move: put new pallets in the right place from the start – the WMS put-away rule must know the item class.</p>
+<h3>Simple impact calculation</h3>
+<div class="formula">Weekly saving ≈ picks of relocated items × (access time before − after)</div>
+<p><b>Fictional example:</b> 15 A items on level 3 have 600 picks per week. If moving to level 1 saves 40 seconds per pick: 600 × 40 = 24,000 s ≈ 6.7 hours per week. If each relocation takes 6 minutes (15 × 6 = 90 min), it pays back in less than a day.</p>
+<h3>Pallet warehouse vs. carton picking</h3>
+<p>In a pallet warehouse (like ours) the forklift travels and lifting matters a lot – <b>level</b> counts more than horizontal distance. In manual carton picking, the picker's travel is the largest share (often around half of picking time in the literature; de Koster et al., 2007) – there <b>distance and route sequence</b> matter more. The rule must fit the picking type.</p>
+<h3>WMS rules</h3>
+<p>Most WMS have rules for <t de="Einlagerstrategie">put-away strategy</t> and <t de="Auslagerstrategie">removal strategy</t>:</p>
+<ul>
+<li><b>Put-away:</b> nearest free slot, matching slot size, class zone, next to the same item</li>
+<li><b>Removal:</b> FIFO, FEFO, <t de="Anbruch zuerst">partial first</t>, smallest quantity first</li>
+</ul>
+<p>“Partial first” or “smallest quantity first” does exactly what a warehouse office otherwise does manually. Before changing it, check the effect on FIFO and the customer contract; some customers require strict FIFO.</p>
+<h3>Checklist</h3>
+<ul>
+<li>ABC by pick frequency, updated monthly?</li>
+<li>Item class stored in WMS and used by the put-away rule?</li>
+<li>A items spread across several aisles?</li>
+<li>Pallet height and slot height match?</li>
+<li>Relocations with plan, owner and date?</li>
+</ul>`};
+
+ARTL.en['dig-2'] = {
+lead: 'No dashboard, AI or 3D model is better than its data. This article shows what data quality means in a warehouse, where errors come from and how to clean them step by step.',
+html: `
+<h3>Two kinds of data</h3>
+<div class="grid3">
+<div class="box"><b><t de="Stammdaten">Master data</t></b><br><small>changes rarely: items, dimensions, weight, pack units, locations, customers</small></div>
+<div class="box"><b><t de="Bewegungsdaten">Transaction data</t></b><br><small>created constantly: receipt, put-away, pick, count, issue</small></div>
+<div class="box"><b><t de="Bestandsdaten">Inventory data</t></b><br><small>result of both: what, where, how much, which status</small></div>
+</div>
+<p>Most “the system is lying” problems come from wrong master data or unposted moves – not from the software.</p>
+<h3>Six dimensions of data quality</h3>
+<table>
+<tr><th>Dimension</th><th>Question</th><th>Warehouse example</th></tr>
+<tr><td><t de="Vollständigkeit">Completeness</t></td><td>Are all fields filled?</td><td>item without height</td></tr>
+<tr><td><t de="Korrektheit">Accuracy</t></td><td>Does it match reality?</td><td>carton recorded at 5 kg, actually 12 kg</td></tr>
+<tr><td><t de="Konsistenz">Consistency</t></td><td>Same in all systems?</td><td>cartons per pallet in WMS ≠ label</td></tr>
+<tr><td><t de="Aktualität">Timeliness</t></td><td>Is it right now?</td><td>put away, but scanned an hour later</td></tr>
+<tr><td><t de="Eindeutigkeit">Uniqueness</t></td><td>No duplicates?</td><td>one item with two numbers</td></tr>
+<tr><td><t de="Gültigkeit">Validity</t></td><td>Within allowed range?</td><td>pallet height 450 cm</td></tr>
+</table>
+<h3>Where do errors come from?</h3>
+<ul>
+<li><b>Manual entry:</b> typos, wrong unit (cm vs. mm)</li>
+<li><b>Shortcuts in practice:</b> pallet moved but not scanned</li>
+<li><b>Incomplete EDI from the customer:</b> ASN without batch or best-before date</li>
+<li><b>Outdated data:</b> packaging changed, master data didn't</li>
+<li><b>Forgotten statuses:</b> blocked stock never released</li>
+</ul>
+<h3>Cleaning in 5 steps</h3>
+<ol>
+<li><b>Measure:</b> per table, share of empty fields, impossible values and duplicates (<t de="Data Profiling">data profiling</t>).</li>
+<li><b>Prioritise:</b> first the data causing the most damage, e.g. height and weight for slotting.</li>
+<li><b>Write rules:</b> “pallet height between 10 and 220 cm”, “every item needs a weight” (<t de="Plausibilitätsregeln">validation rules</t>).</li>
+<li><b>Fix the cause, not just the value:</b> if errors come from manual entry, make the field mandatory or replace it with a scan.</li>
+<li><b>Monitor:</b> a small weekly report: how many new errors, how many fixed?</li>
+</ol>
+<h3><t de="permanente Inventur">Cycle counting</t></h3>
+<p>Instead of one big annual stocktake, count a few locations every day: A items more often, C less. Benefit: errors are found early while the cause is still known. In Germany a perpetual inventory can, under conditions (§ 241 HGB), replace the year-end count – check with finance.</p>
+<h3>Data protection and confidentiality</h3>
+<ul class="warn">
+<li>Customer and employee data (e.g. individual picker performance) are sensitive. In Germany, individual performance evaluation usually needs the agreement of the <t de="Betriebsrat">works council</t>.</li>
+<li>Work with real data only on company systems; externally use fictional or anonymised data.</li>
+</ul>
+<h3>Exercise</h3>
+<ol>
+<li>Take (if you have access) 50 items from master data and check the six dimensions. What is the error rate?</li>
+<li>Write three validation rules that would have prevented most errors.</li>
+</ol>
+<h3>Going deeper: master data that makes or breaks the warehouse</h3>
+<table>
+<tr><th>Field</th><th>Consequence if wrong</th></tr>
+<tr><td>Carton dimensions and weight</td><td>wrong pallet build, rack overload, safety risk</td></tr>
+<tr><td>Cartons per layer and per pallet (<t de="Packschema">pallet pattern</t>)</td><td>wrong count at receipt, incomplete orders</td></tr>
+<tr><td>Full pallet height</td><td>wrong slot, pallet doesn't fit the rack</td></tr>
+<tr><td>Pack units (each, carton, pallet)</td><td>10 cartons picked instead of 10 pieces</td></tr>
+<tr><td>Batch / best-before required</td><td>FEFO fails, expired goods ship</td></tr>
+<tr><td><t de="Gefahrgut">Dangerous goods</t></td><td>stored in a non-permitted area, legal risk</td></tr>
+</table>
+<h3>A data-profiling session, made simple</h3>
+<p>With a master-data export (e.g. CSV) answer these 8 questions in Excel or Python:</p>
+<ol>
+<li>How many rows? How many duplicate item numbers?</li>
+<li>What percentage of each column is empty?</li>
+<li>Min and max of each numeric column? (weight 0? height 9999?)</li>
+<li>Consistent units? (some mm, some cm?)</li>
+<li>Pallet weight ≈ carton weight × number of cartons? (consistency)</li>
+<li>Pallet height ≈ carton height × layers + pallet itself (about 14.4 cm for an EPAL pallet)?</li>
+<li>When was each item last changed?</li>
+<li>Which items had movements but incomplete master data? (priority 1)</li>
+</ol>
+<p>The output is a simple table: “12 % of active items have no weight, 4 % an impossible height …” – enough to start the conversation with management and IT.</p>
+<h3>Who owns the data?</h3>
+<p>The main master-data problem is rarely technical but organisational: nobody is responsible. Three common roles:</p>
+<ul>
+<li><t de="Data Owner">Data owner</t>: decides what the data should be (e.g. warehouse manager or account manager).</li>
+<li><t de="Data Steward">Data steward</t>: monitors and corrects quality – a natural fit for a logistics planner.</li>
+<li>User: enters or uses data and reports errors.</li>
+</ul>
+<h3>Data quality and AI</h3>
+<p>Every forecasting or optimisation model (slotting, staff planning, volume forecast) is only as good as its data (<t de="Garbage in, garbage out">garbage in, garbage out</t>). That's why serious projects spend a large share of time preparing and cleaning data. If you make the data clean and reliable in the first months of the new role, every later project (dashboard, 3D model with real data, slotting) moves faster and is more trustworthy.</p>
+<h3>Suggested 4-week plan</h3>
+<table>
+<tr><th>Week</th><th>Task</th><th>Output</th></tr>
+<tr><td>1</td><td>profile item and location master data</td><td>error table</td></tr>
+<tr><td>2</td><td>prioritise with management, define validation rules</td><td>5–10 rules</td></tr>
+<tr><td>3</td><td>correct A items (with real re-measurement of samples)</td><td>clean master data for fast movers</td></tr>
+<tr><td>4</td><td>weekly data-quality report</td><td>before/after figure</td></tr>
+</table>`};
+
+/* KPI deep-dive articles k01, k02 – fixed template: definition · implementation · level · result */
+window.ART = window.ART || {};
+window.ARTL = window.ARTL || {de:{},en:{}};
+
+/* ================= k01 · Inventory accuracy ================= */
+ART['k01'] = {
+min: 13,
+lead: 'دقت موجودی جواب یک سؤال ساده است: «آیا آنچه سیستم می‌گوید، واقعاً همان‌جاست؟» اگر جواب «نه» باشد، هر برنامه‌ریزی، هر داشبورد و هر وعده به مشتری روی هوا ساخته شده است.',
+html: `
+<h3>۱. تعریف</h3>
+<p><t de="Bestandsgenauigkeit" en="Inventory accuracy">دقت موجودی</t> نشان می‌دهد چند درصد از موجودی ثبت‌شده در سیستم با موجودی فیزیکی یکی است. فرمول پایه:</p>
+<div class="box"><b>دقت موجودی (٪) = تعداد ردیف‌های بدون اختلاف ÷ کل ردیف‌های شمارش‌شده × ۱۰۰</b></div>
+<p>«ردیف» می‌تواند یک کالا باشد یا یک جا. نکته‌ی مهم این است که <b>ردیف را می‌شماریم، نه تعداد کارتن را.</b> اگر در ۱۰۰ جا شمارش کنیم و در ۳ جا اختلاف باشد، دقت ۹۷٪ است، حتی اگر اختلاف فقط یک کارتن باشد.</p>
+<p>بیشتر شرکت‌ها یک <t de="Toleranz" en="Tolerance">آستانه‌ی مجاز</t> هم تعریف می‌کنند. مثلاً برای پیچ‌های ریز که وزنی شمرده می‌شوند ±۲٪ اختلاف قابل قبول است، ولی برای پالت کامل یا کالای گران آستانه صفر است. این آستانه باید <b>قبل از</b> شروع اندازه‌گیری نوشته شود، نه بعد از دیدن نتیجه.</p>
+
+<h3>سه سطح اندازه‌گیری</h3>
+<table>
+<tr><th>سطح</th><th>سؤال</th><th>چه کسی لازمش دارد</th></tr>
+<tr><td><b>سطح جا</b> (<t de="Lagerplatzgenauigkeit" en="Location accuracy">دقت جا</t>)</td><td>در جای ۱۲-۰۴-۳ همان کالا با همان مقدار هست؟</td><td>سالن، کمیسیون، لیفتراک</td></tr>
+<tr><td><b>سطح کالا</b></td><td>کل موجودی کالای X درست است؟</td><td>برنامه‌ریزی، خرید، مشتری</td></tr>
+<tr><td><b>سطح ارزش</b></td><td>ارزش ریالی/یورویی اختلاف چقدر است؟</td><td>مالی، حسابرسی</td></tr>
+</table>
+<p>عدد سطح کالا همیشه قشنگ‌تر از سطح جاست. دلیلش این است که خطاها همدیگر را خنثی می‌کنند: ۱۰ کارتن کم در یک جا و ۱۰ کارتن اضافه در جای دیگر یعنی «۱۰۰٪» در سطح کالا. ولی کمیسیونر در جای اول دست خالی می‌ماند. <b>برای کار روزانه‌ی انبار، سطح جا مهم‌تر است.</b></p>
+
+<h3>۲. پیاده‌سازی: از کجا شروع کنیم</h3>
+<p><b>قدم ۱: تعریف را بنویس.</b> یک <t de="KPI-Steckbrief" en="KPI definition sheet">شناسنامه‌ی شاخص</t> یک‌صفحه‌ای: نام، فرمول، سطح (جا یا کالا)، آستانه‌ی مجاز، منبع داده، تناوب، مسئول و هدف. بدون این صفحه، دو نفر دو عدد متفاوت گزارش می‌کنند و هر دو هم فکر می‌کنند درست می‌گویند.</p>
+<p><b>قدم ۲: روش شمارش را انتخاب کن.</b></p>
+<ul>
+<li><t de="Stichtagsinventur" en="Annual wall-to-wall count">شمارش سالانه</t>: یک بار در سال همه چیز. عدد قانونی می‌دهد، ولی برای مدیریت روزانه دیر است.</li>
+<li><t de="Permanente Inventur / Cycle Counting" en="Cycle counting">شمارش چرخه‌ای</t>: هر روز تعداد کمی جا. کالاهای A مثلاً ماهی یک بار، B هر فصل، C سالی یک‌دو بار.</li>
+<li><t de="Nullkontrolle" en="Zero-stock check">کنترل جای خالی</t>: وقتی سیستم می‌گوید جا خالی شد، کارگر همان لحظه تأیید می‌کند. تقریباً هزینه‌ای ندارد و خیلی از خطاها را زود پیدا می‌کند.</li>
+<li><t de="Anlassbezogene Zählung" en="Exception count">شمارش موردی</t>: هر وقت کمیسیونر کمبود گزارش داد، همان جا شمرده می‌شود.</li>
+</ul>
+<p><b>قدم ۳: شمارش کور.</b> کسی که می‌شمارد نباید عدد سیستم را ببیند. اگر ببیند، ناخودآگاه همان را تأیید می‌کند و شاخص قشنگ ولی بی‌ارزش می‌شود.</p>
+<p><b>قدم ۴: علت هر اختلاف را ثبت کن،</b> نه فقط اصلاحش را. یک دسته‌بندی ساده کافی است:</p>
+<table>
+<tr><th>علت</th><th>مثال</th></tr>
+<tr><td>جاگذاری اشتباه</td><td>پالت در جای کناری گذاشته شده</td></tr>
+<tr><td>ثبت نشدن</td><td>برداشت انجام شده ولی اسکن نشده</td></tr>
+<tr><td>خطای ورود</td><td>تعداد Avis بدون شمارش تأیید شده</td></tr>
+<tr><td>واحد اشتباه</td><td>کارتن به‌جای عدد ثبت شده</td></tr>
+<tr><td>آسیب و ضایعات</td><td>کالای خراب کنار گذاشته شده ولی از موجودی کم نشده</td></tr>
+</table>
+<p>بعد از یک ماه، معمولاً ۲ یا ۳ علت بیشتر از ۷۰٪ اختلاف‌ها را می‌سازند (<t de="Pareto-Analyse" en="Pareto analysis">تحلیل پارتو</t>). بهبود واقعی از اینجا شروع می‌شود.</p>
+
+<h3>۳. در چه سطحی: عدد خوب چند است؟</h3>
+<table>
+<tr><th>وضعیت</th><th>دقت در سطح جا</th></tr>
+<tr><td>ضعیف</td><td>کمتر از ۹۵٪</td></tr>
+<tr><td>معمول</td><td>۹۵ تا ۹۸٪</td></tr>
+<tr><td>خوب</td><td>۹۸ تا ۹۹٫۵٪</td></tr>
+<tr><td>تراز اول (<t de="Best-in-Class" en="Best in class">بهترین در صنعت</t>)</td><td>بالای ۹۹٫۵٪</td></tr>
+</table>
+<p>این عددها راهنما هستند، نه قانون. انبار پالتی با کالای یکنواخت راحت‌تر به ۹۹٪ می‌رسد تا انبار قطعات ریز. مهم‌تر از عدد، <b>روند</b> است: اگر هر ماه بهتر می‌شود، کار درست پیش می‌رود.</p>
+<p>از نظر سطح مدیریتی، دقت موجودی در سه لایه دیده می‌شود: در سطح <b>عملیاتی</b> هر روز تعداد اختلاف‌های پیداشده، در سطح <b>تاکتیکی</b> درصد ماهانه و علت‌ها، و در سطح <b>استراتژیک</b> ارزش اختلاف‌ها و اینکه آیا قرارداد با مشتری (SLA) رعایت شده است.</p>
+
+<h3>۴. نتیجه: چه چیزی بهتر می‌شود</h3>
+<ul>
+<li><b>کمیسیون سریع‌تر:</b> هر بار که کمیسیونر به جای خالی می‌رسد، چند دقیقه گشتن، تماس و برداشت جایگزین هزینه دارد.</li>
+<li><b>موجودی اطمینان کمتر:</b> وقتی به عدد سیستم اعتماد نیست، همه «برای احتیاط» بیشتر سفارش می‌دهند.</li>
+<li><b>شمارش سالانه کوتاه‌تر:</b> با شمارش چرخه‌ای مستمر، حسابرس ممکن است شمارش سالانه‌ی کامل را لازم نداند.</li>
+<li><b>اعتماد مشتری:</b> در لجستیک قراردادی، موجودی مال مشتری است. اختلاف یعنی جریمه یا بحث.</li>
+<li><b>پایه‌ی هر سیستم دیگر:</b> داشبورد، مدل سه‌بعدی، هوش مصنوعی، ERP… همه روی همین عدد ساخته می‌شوند.</li>
+</ul>
+
+<h3>مثال (عددهای فرضی)</h3>
+<p>یک انبار با ۸٬۰۰۰ جا، شمارش چرخه‌ای ۲۰۰ جا در هفته را شروع می‌کند. هفته‌ی اول در ۱۲ جا اختلاف پیدا می‌شود (دقت ۹۴٪). ثبت علت‌ها نشان می‌دهد ۷ مورد از ۱۲ مورد «برداشت اسکن‌نشده» است. با یک قانون ساده («بدون اسکن، برداشت نیست») و کنترل جای خالی، بعد از ۸ هفته دقت به ۹۸٫۵٪ می‌رسد و تماس‌های «کالا نیست» از کمیسیون نصف می‌شود.</p>
+
+<h3>تله‌های رایج</h3>
+<ul>
+<li>گزارش سطح کالا به‌جای سطح جا، چون عددش قشنگ‌تر است.</li>
+<li>اصلاح اختلاف بدون ثبت علت؛ خطا ماه بعد دوباره برمی‌گردد.</li>
+<li>شمارش فقط جاهای «آسان»؛ عدد قشنگ می‌شود ولی نماینده‌ی کل انبار نیست.</li>
+<li>عوض کردن تعریف وسط کار؛ عدد ماه قبل و این ماه دیگر قابل مقایسه نیست.</li>
+</ul>
+
+<h3>تمرین</h3>
+<ol>
+<li>از ۲۰ جای تصادفی در سالن، با شمارش کور، دقت سطح جا را حساب کن.</li>
+<li>برای هر اختلاف یکی از پنج علت بالا را بنویس.</li>
+<li>یک شناسنامه‌ی شاخص یک‌صفحه‌ای برای دقت موجودی بنویس.</li>
+</ol>
+`,
+terms: [['Bestandsgenauigkeit','Inventory accuracy','دقت موجودی'],['Lagerplatzgenauigkeit','Location accuracy','دقت جا'],['Toleranz','Tolerance','آستانه‌ی مجاز'],['Stichtagsinventur','Annual wall-to-wall count','شمارش سالانه'],['Permanente Inventur / Cycle Counting','Cycle counting','شمارش چرخه‌ای'],['Nullkontrolle','Zero-stock check','کنترل جای خالی'],['Blindzählung','Blind count','شمارش کور'],['Inventurdifferenz','Inventory discrepancy','اختلاف موجودی'],['Pareto-Analyse','Pareto analysis','تحلیل پارتو'],['KPI-Steckbrief','KPI definition sheet','شناسنامه‌ی شاخص']],
+src: ['Frazelle, E.: World-Class Warehousing and Material Handling, 2nd ed., McGraw-Hill 2016 – فصل Warehouse Performance Measurement','WERC: DC Measures – Annual Benchmarking Report (Warehousing Education and Research Council) – بخش Inventory Count Accuracy by Location','Brooks, R. & Wilson, L.: Inventory Record Accuracy – Unleashing the Power of Cycle Counting, 2nd ed., Wiley 2007','ten Hompel, M. & Schmidt, T.: Warehouse Management, Springer – فصل Inventur']
+};
+
+ARTL.de['k01'] = {
+lead: 'Bestandsgenauigkeit beantwortet eine einfache Frage: „Ist das, was das System sagt, wirklich dort?“ Wenn die Antwort „nein“ lautet, steht jede Planung, jedes Dashboard und jede Zusage an den Kunden auf Sand.',
+html: `
+<h3>1. Definition</h3>
+<p>Die <t en="Inventory accuracy">Bestandsgenauigkeit</t> zeigt, wie viel Prozent des im System gebuchten Bestands mit dem physischen Bestand übereinstimmt. Grundformel:</p>
+<div class="box"><b>Bestandsgenauigkeit (%) = fehlerfreie Positionen ÷ gezählte Positionen × 100</b></div>
+<p>Eine „Position“ kann ein Artikel oder ein Lagerplatz sein. Wichtig: <b>Gezählt werden Positionen, nicht Kartons.</b> Werden 100 Plätze gezählt und bei 3 gibt es eine Abweichung, liegt die Genauigkeit bei 97 % – auch wenn die Abweichung nur einen Karton beträgt.</p>
+<p>Die meisten Unternehmen legen zusätzlich eine <t en="Tolerance">Toleranz</t> fest. Bei Kleinteilen, die gewogen werden, sind z. B. ±2 % akzeptabel; bei Vollpaletten oder hochwertiger Ware ist die Toleranz null. Diese Grenze muss <b>vor</b> der ersten Messung schriftlich feststehen, nicht nach dem Ergebnis.</p>
+
+<h3>Drei Messebenen</h3>
+<table>
+<tr><th>Ebene</th><th>Frage</th><th>Wer braucht sie?</th></tr>
+<tr><td><b>Platzebene</b> (<t en="Location accuracy">Lagerplatzgenauigkeit</t>)</td><td>Liegt auf Platz 12-04-3 genau dieser Artikel in dieser Menge?</td><td>Halle, Kommissionierung, Stapler</td></tr>
+<tr><td><b>Artikelebene</b></td><td>Stimmt der Gesamtbestand von Artikel X?</td><td>Disposition, Einkauf, Kunde</td></tr>
+<tr><td><b>Wertebene</b></td><td>Wie hoch ist der Wert der Differenzen in Euro?</td><td>Finanzen, Wirtschaftsprüfung</td></tr>
+</table>
+<p>Die Artikelebene sieht immer besser aus als die Platzebene, weil sich Fehler gegenseitig aufheben: 10 Kartons zu wenig auf einem Platz und 10 zu viel auf einem anderen ergeben „100 %“ auf Artikelebene. Der Kommissionierer steht am ersten Platz trotzdem mit leeren Händen da. <b>Für den Lageralltag zählt die Platzebene.</b></p>
+
+<h3>2. Umsetzung: Wo fange ich an?</h3>
+<p><b>Schritt 1: Definition aufschreiben.</b> Ein einseitiger <t en="KPI definition sheet">KPI-Steckbrief</t>: Name, Formel, Ebene (Platz oder Artikel), Toleranz, Datenquelle, Frequenz, Verantwortlicher, Ziel. Ohne dieses Blatt melden zwei Personen zwei verschiedene Zahlen – und beide halten ihre für richtig.</p>
+<p><b>Schritt 2: Zählverfahren wählen.</b></p>
+<ul>
+<li><t en="Annual wall-to-wall count">Stichtagsinventur</t>: einmal im Jahr alles. Liefert die gesetzlich nötige Zahl, kommt für die Tagessteuerung aber zu spät.</li>
+<li><t en="Cycle counting">Permanente Inventur / Cycle Counting</t>: jeden Tag wenige Plätze. A-Artikel z. B. monatlich, B quartalsweise, C ein- bis zweimal im Jahr.</li>
+<li><t en="Zero-stock check">Nullkontrolle</t>: Meldet das System einen Platz als leer, bestätigt der Mitarbeiter das sofort. Kostet fast nichts und findet viele Fehler früh.</li>
+<li><t en="Exception count">Anlassbezogene Zählung</t>: Meldet ein Kommissionierer eine Fehlmenge, wird genau dieser Platz gezählt.</li>
+</ul>
+<p><b>Schritt 3: Blind zählen.</b> Wer zählt, darf die Systemmenge nicht sehen. Sonst bestätigt er sie unbewusst – die Kennzahl sieht gut aus, ist aber wertlos.</p>
+<p><b>Schritt 4: Für jede Differenz die Ursache erfassen,</b> nicht nur die Korrektur. Eine einfache Einteilung genügt:</p>
+<table>
+<tr><th>Ursache</th><th>Beispiel</th></tr>
+<tr><td>Fehleinlagerung</td><td>Palette auf dem Nachbarplatz abgestellt</td></tr>
+<tr><td>Fehlende Buchung</td><td>Entnahme erfolgt, aber nicht gescannt</td></tr>
+<tr><td>WE-Fehler</td><td>Avis-Menge ohne Zählung bestätigt</td></tr>
+<tr><td>Falsche Einheit</td><td>Karton statt Stück gebucht</td></tr>
+<tr><td>Schaden & Ausschuss</td><td>Beschädigte Ware aussortiert, aber nicht ausgebucht</td></tr>
+</table>
+<p>Nach einem Monat verursachen meist 2–3 Ursachen über 70 % der Differenzen (<t en="Pareto analysis">Pareto-Analyse</t>). Dort beginnt die echte Verbesserung.</p>
+
+<h3>3. Auf welchem Niveau? Was ist ein guter Wert?</h3>
+<table>
+<tr><th>Bewertung</th><th>Genauigkeit auf Platzebene</th></tr>
+<tr><td>Schwach</td><td>unter 95 %</td></tr>
+<tr><td>Üblich</td><td>95–98 %</td></tr>
+<tr><td>Gut</td><td>98–99,5 %</td></tr>
+<tr><td><t en="Best in class">Best-in-Class</t></td><td>über 99,5 %</td></tr>
+</table>
+<p>Diese Werte sind Orientierung, kein Gesetz. Ein Palettenlager mit einheitlicher Ware erreicht 99 % leichter als ein Kleinteilelager. Wichtiger als der Wert ist der <b>Trend</b>: Wird es jeden Monat besser, läuft die Arbeit in die richtige Richtung.</p>
+<p>Auf Managementebene wird die Kennzahl dreifach betrachtet: <b>operativ</b> täglich die gefundenen Differenzen, <b>taktisch</b> der Monatswert mit Ursachen, <b>strategisch</b> der Wert der Differenzen und die Einhaltung des SLA mit dem Kunden.</p>
+
+<h3>4. Ergebnis: Was wird besser?</h3>
+<ul>
+<li><b>Schnellere Kommissionierung:</b> Jeder leere Platz kostet Minuten für Suchen, Rückfragen und Ersatzentnahme.</li>
+<li><b>Weniger Sicherheitsbestand:</b> Wer der Systemzahl nicht traut, bestellt „vorsichtshalber“ mehr.</li>
+<li><b>Kürzere Jahresinventur:</b> Bei sauberer permanenter Inventur kann die vollständige Stichtagszählung entfallen.</li>
+<li><b>Kundenvertrauen:</b> In der Kontraktlogistik gehört der Bestand dem Kunden. Differenz heißt Diskussion oder Vertragsstrafe.</li>
+<li><b>Basis für alles andere:</b> Dashboard, 3D-Modell, KI, ERP – alles baut auf dieser Zahl auf.</li>
+</ul>
+
+<h3>Beispiel (fiktive Zahlen)</h3>
+<p>Ein Lager mit 8.000 Plätzen startet ein Cycle Counting mit 200 Plätzen pro Woche. In Woche 1 gibt es 12 Differenzen (Genauigkeit 94 %). Die Ursachenerfassung zeigt: 7 von 12 sind „Entnahme nicht gescannt“. Mit einer einfachen Regel („ohne Scan keine Entnahme“) und der Nullkontrolle steigt die Genauigkeit nach 8 Wochen auf 98,5 %, und die „Ware fehlt“-Anrufe aus der Kommissionierung halbieren sich.</p>
+
+<h3>Typische Fallen</h3>
+<ul>
+<li>Artikelebene statt Platzebene melden, weil die Zahl schöner ist.</li>
+<li>Differenzen korrigieren, ohne die Ursache zu erfassen – der Fehler kommt nächsten Monat wieder.</li>
+<li>Nur „einfache“ Plätze zählen – der Wert ist schön, aber nicht repräsentativ.</li>
+<li>Die Definition mittendrin ändern – Vormonat und aktueller Monat sind nicht mehr vergleichbar.</li>
+</ul>
+
+<h3>Übung</h3>
+<ol>
+<li>Zähle blind 20 zufällige Plätze in der Halle und berechne die Platzgenauigkeit.</li>
+<li>Ordne jeder Differenz eine der fünf Ursachen zu.</li>
+<li>Schreibe einen einseitigen KPI-Steckbrief für die Bestandsgenauigkeit.</li>
+</ol>`};
+
+ARTL.en['k01'] = {
+lead: 'Inventory accuracy answers one simple question: "Is what the system says really there?" If the answer is "no", every plan, every dashboard and every promise to the customer is built on sand.',
+html: `
+<h3>1. Definition</h3>
+<p><t de="Bestandsgenauigkeit">Inventory accuracy</t> shows what percentage of the stock booked in the system matches the physical stock. Basic formula:</p>
+<div class="box"><b>Inventory accuracy (%) = lines without discrepancy ÷ lines counted × 100</b></div>
+<p>A "line" can be an item or a location. The key point: <b>you count lines, not cartons.</b> If you count 100 locations and 3 show a discrepancy, accuracy is 97 % – even if each discrepancy is only one carton.</p>
+<p>Most companies also define a <t de="Toleranz">tolerance</t>. For small parts that are weighed, ±2 % may be acceptable; for full pallets or high-value goods the tolerance is zero. This limit must be written down <b>before</b> the first measurement, not after you see the result.</p>
+
+<h3>Three levels of measurement</h3>
+<table>
+<tr><th>Level</th><th>Question</th><th>Who needs it?</th></tr>
+<tr><td><b>Location level</b> (<t de="Lagerplatzgenauigkeit">location accuracy</t>)</td><td>Is exactly this item in this quantity on location 12-04-3?</td><td>Floor, picking, forklifts</td></tr>
+<tr><td><b>Item level</b></td><td>Is the total stock of item X correct?</td><td>Planning, purchasing, customer</td></tr>
+<tr><td><b>Value level</b></td><td>What is the euro value of the discrepancies?</td><td>Finance, auditors</td></tr>
+</table>
+<p>Item level always looks better than location level, because errors cancel each other out: 10 cartons missing on one location and 10 extra on another give "100 %" at item level. The picker at the first location still comes back empty-handed. <b>For daily warehouse work, location level is what counts.</b></p>
+
+<h3>2. Implementation: where to start</h3>
+<p><b>Step 1: Write the definition down.</b> A one-page <t de="KPI-Steckbrief">KPI definition sheet</t>: name, formula, level (location or item), tolerance, data source, frequency, owner, target. Without it, two people report two different numbers – and both believe theirs is right.</p>
+<p><b>Step 2: Choose the counting method.</b></p>
+<ul>
+<li><t de="Stichtagsinventur">Annual wall-to-wall count</t>: everything once a year. Gives the legally required number, but comes too late for daily control.</li>
+<li><t de="Permanente Inventur">Cycle counting</t>: a few locations every day. A-items e.g. monthly, B quarterly, C once or twice a year.</li>
+<li><t de="Nullkontrolle">Zero-stock check</t>: when the system reports a location as empty, the operator confirms it on the spot. Costs almost nothing and catches many errors early.</li>
+<li><t de="Anlassbezogene Zählung">Exception count</t>: when a picker reports a shortage, that exact location is counted.</li>
+</ul>
+<p><b>Step 3: Count blind.</b> The person counting must not see the system quantity. Otherwise they unconsciously confirm it – the KPI looks good but is worthless.</p>
+<p><b>Step 4: Record the cause of every discrepancy,</b> not just the correction. A simple classification is enough:</p>
+<table>
+<tr><th>Cause</th><th>Example</th></tr>
+<tr><td>Wrong put-away</td><td>Pallet placed on the neighbouring location</td></tr>
+<tr><td>Missing booking</td><td>Pick done but not scanned</td></tr>
+<tr><td>Receiving error</td><td>ASN quantity confirmed without counting</td></tr>
+<tr><td>Wrong unit</td><td>Carton booked instead of piece</td></tr>
+<tr><td>Damage & scrap</td><td>Damaged goods set aside but not booked out</td></tr>
+</table>
+<p>After one month, 2–3 causes usually explain more than 70 % of discrepancies (<t de="Pareto-Analyse">Pareto analysis</t>). That is where real improvement starts.</p>
+
+<h3>3. What level is good?</h3>
+<table>
+<tr><th>Rating</th><th>Location-level accuracy</th></tr>
+<tr><td>Weak</td><td>below 95 %</td></tr>
+<tr><td>Typical</td><td>95–98 %</td></tr>
+<tr><td>Good</td><td>98–99.5 %</td></tr>
+<tr><td><t de="Best-in-Class">Best in class</t></td><td>above 99.5 %</td></tr>
+</table>
+<p>These values are guidance, not law. A pallet warehouse with uniform goods reaches 99 % more easily than a small-parts warehouse. More important than the value is the <b>trend</b>: if it improves every month, the work is going in the right direction.</p>
+<p>At management level the KPI is viewed three ways: <b>operational</b> – discrepancies found each day; <b>tactical</b> – the monthly value and its causes; <b>strategic</b> – the value of discrepancies and SLA compliance with the customer.</p>
+
+<h3>4. Result: what improves?</h3>
+<ul>
+<li><b>Faster picking:</b> every empty location costs minutes of searching, calls and substitute picks.</li>
+<li><b>Less safety stock:</b> when nobody trusts the system number, everyone orders more "just in case".</li>
+<li><b>Shorter annual count:</b> with clean cycle counting, a full wall-to-wall count may no longer be required.</li>
+<li><b>Customer trust:</b> in contract logistics the stock belongs to the customer. A discrepancy means a dispute or a penalty.</li>
+<li><b>Foundation for everything else:</b> dashboards, 3D models, AI, ERP – all are built on this number.</li>
+</ul>
+
+<h3>Example (fictitious figures)</h3>
+<p>A warehouse with 8,000 locations starts cycle counting 200 locations per week. In week 1 there are 12 discrepancies (94 % accuracy). Cause tracking shows 7 of 12 are "pick not scanned". With one simple rule ("no scan, no pick") and zero-stock checks, accuracy reaches 98.5 % after 8 weeks, and "item missing" calls from picking are cut in half.</p>
+
+<h3>Common traps</h3>
+<ul>
+<li>Reporting item level instead of location level because the number looks nicer.</li>
+<li>Correcting discrepancies without recording the cause – the error returns next month.</li>
+<li>Counting only "easy" locations – a nice number that does not represent the warehouse.</li>
+<li>Changing the definition midway – last month and this month are no longer comparable.</li>
+</ul>
+
+<h3>Exercise</h3>
+<ol>
+<li>Blind-count 20 random locations in the hall and calculate location accuracy.</li>
+<li>Assign one of the five causes to each discrepancy.</li>
+<li>Write a one-page KPI definition sheet for inventory accuracy.</li>
+</ol>`};
+
+/* ================= k02 · Picking accuracy ================= */
+ART['k02'] = {
+min: 12,
+lead: 'مشتری سرعت انبار را نمی‌بیند، ولی هر خطای برداشت را می‌بیند. یک کارتن اشتباه یعنی برگشت، حمل دوباره، تماس و اعتمادی که کم شده است.',
+html: `
+<h3>۱. تعریف</h3>
+<p><t de="Pickgenauigkeit" en="Picking accuracy">دقت برداشت</t> نشان می‌دهد چند درصد از ردیف‌های سفارش درست برداشت شده‌اند: کالای درست، مقدار درست، و در بعضی انبارها <t de="Charge / MHD" en="Batch / best-before date">بچ و تاریخ انقضای</t> درست. روی دیگر همین سکه <t de="Pickfehlerquote" en="Picking error rate">نرخ خطای برداشت</t> است:</p>
+<div class="box"><b>نرخ خطا = ردیف‌های اشتباه ÷ کل ردیف‌های برداشت‌شده</b><br><b>دقت برداشت (٪) = ۱۰۰ − نرخ خطا (٪)</b></div>
+<p>چون عددها خیلی به ۱۰۰٪ نزدیک‌اند، حرفه‌ای‌ها نرخ خطا را معمولاً در <t de="ppm (Fehler pro Million)" en="ppm (errors per million)">ppm</t> می‌گویند: ۹۹٫۹٪ دقت یعنی ۱٬۰۰۰ ppm، یعنی از هر هزار ردیف یکی اشتباه. «۹۹٫۹٪» خیلی خوب به نظر می‌رسد، ولی برای انباری با ۲۰٬۰۰۰ ردیف در روز یعنی ۲۰ مشتری ناراضی در روز.</p>
+
+<h3>انواع خطا</h3>
+<table>
+<tr><th>نوع</th><th>مثال</th><th>علت معمول</th></tr>
+<tr><td>کالای اشتباه</td><td>کالای کناری برداشته شده</td><td>جاهای شبیه، برچسب ناخوانا، اسکن نشدن</td></tr>
+<tr><td>مقدار اشتباه</td><td>۱۲ به‌جای ۱۰</td><td>واحد گیج‌کننده (کارتن/بسته/عدد)</td></tr>
+<tr><td>کالای جاافتاده</td><td>ردیف اصلاً برداشته نشده</td><td>کمبود در جا، تأیید بدون برداشت</td></tr>
+<tr><td>بچ یا تاریخ اشتباه</td><td>بچ جدید به‌جای قدیمی</td><td>FEFO رعایت نشده</td></tr>
+<tr><td>آسیب و بسته‌بندی</td><td>کارتن له‌شده، پالت ناپایدار</td><td>عجله، چیدمان بد پالت</td></tr>
+</table>
+
+<h3>۲. پیاده‌سازی: خطا را کجا پیدا کنیم</h3>
+<p>مشکل اصلی این شاخص این است که <b>خیلی از خطاها هیچ‌وقت دیده نمی‌شوند.</b> مشتری همیشه گزارش نمی‌دهد، به‌خصوص وقتی مقدار بیشتر فرستاده شده است. پس باید از چند منبع داده جمع کرد:</p>
+<ul>
+<li><b>ادعای مشتری</b> (<t de="Reklamation" en="Customer complaint">شکایت</t>): مطمئن‌ترین منبع، ولی دیر و ناقص.</li>
+<li><b>کنترل خروج</b> (<t de="Warenausgangskontrolle" en="Outbound check">کنترل در بارانداز</t>): نمونه‌ای از سفارش‌ها قبل از بارگیری دوباره کنترل می‌شود.</li>
+<li><b>کنترل سیستمی:</b> اسکن جا و کالا هنگام برداشت، وزن‌کشی پالت یا کارتن و مقایسه با وزن مورد انتظار.</li>
+<li><b>شمارش موردی:</b> وقتی بعداً در جا اختلاف پیدا می‌شود، ممکن است خطای برداشت قبلی باشد.</li>
+</ul>
+<p>یک نکته‌ی مهم: عددی که فقط از شکایت مشتری می‌آید همیشه بهتر از واقعیت است. برای همین در شناسنامه‌ی شاخص بنویس عدد از کدام منبع می‌آید و این منبع را عوض نکن.</p>
+
+<h3>چطور خطا را کم کنیم</h3>
+<ol>
+<li><b>اسکن اجباری:</b> اسکن جا و کالا قبل از تأیید برداشت. بیشترین اثر را با کمترین هزینه دارد.</li>
+<li><b>جدا کردن کالاهای شبیه:</b> دو کالای هم‌شکل با کد نزدیک را کنار هم نگذار (مقاله‌ی جاگذاری).</li>
+<li><b>واحد روشن:</b> در صفحه‌ی اسکنر یا برگه به‌جای «۱۲» بنویس «۱۲ عدد = ۱ کارتن».</li>
+<li><b>بازخورد سریع و بدون سرزنش:</b> خطا هفته‌ی بعد به کمیسیونر گفته شود، با علت، نه با تنبیه. وقتی ترس باشد، خطاها پنهان می‌شوند.</li>
+<li><b>آموزش نیروی جدید:</b> نیروهای تازه و موقت معمولاً چند برابر بقیه خطا دارند. یک همراه در روزهای اول خیلی کمک می‌کند.</li>
+</ol>
+
+<h3>۳. در چه سطحی: عدد خوب چند است؟</h3>
+<table>
+<tr><th>وضعیت</th><th>دقت برداشت (سطح ردیف)</th><th>ppm</th></tr>
+<tr><td>ضعیف</td><td>کمتر از ۹۹٪</td><td>بالای ۱۰٬۰۰۰</td></tr>
+<tr><td>معمول</td><td>۹۹ تا ۹۹٫۶٪</td><td>۴٬۰۰۰ تا ۱۰٬۰۰۰</td></tr>
+<tr><td>خوب</td><td>۹۹٫۶ تا ۹۹٫۹٪</td><td>۱٬۰۰۰ تا ۴٬۰۰۰</td></tr>
+<tr><td>تراز اول</td><td>بالای ۹۹٫۹٪</td><td>کمتر از ۱٬۰۰۰</td></tr>
+</table>
+<p>مثل دقت موجودی، این‌ها عدد راهنما هستند. برداشت پالت کامل خیلی راحت‌تر از برداشت تکی قطعات ریز است. در سطح <b>عملیاتی</b> خطاهای هر شیفت دیده می‌شود، در سطح <b>تاکتیکی</b> نرخ ماهانه به تفکیک نوع خطا و منطقه، و در سطح <b>استراتژیک</b> هزینه‌ی خطا و رعایت SLA مشتری.</p>
+<p><b>همیشه کنار شاخص سرعت.</b> اگر فقط <t de="Pickleistung" en="Picks per hour">برداشت در ساعت</t> را تشویق کنی، خطا بالا می‌رود. این دو شاخص باید همیشه کنار هم گزارش شوند.</p>
+
+<h3>۴. نتیجه: چرا این عدد پول است</h3>
+<p>هزینه‌ی یک خطا خیلی بیشتر از قیمت کالاست. در منابع مختلف، هزینه‌ی هر خطای برداشت که به مشتری برسد معمولاً چند ده یورو برآورد می‌شود: حمل برگشت، ارسال دوباره، کار اداری، تماس با مشتری و گاهی جریمه‌ی قراردادی. این عدد را برای انبار خودت با یک حساب ساده دربیاور.</p>
+<p><b>مثال (عددهای فرضی):</b> انباری با ۵٬۰۰۰ ردیف در روز و ۲۲۰ روز کاری، دقت ۹۹٫۵٪ دارد؛ یعنی ۲۵ خطا در روز و ۵٬۵۰۰ خطا در سال. اگر هر خطا ۴۰ یورو هزینه داشته باشد، می‌شود ۲۲۰٬۰۰۰ یورو در سال. رساندن دقت به ۹۹٫۸٪ خطاها را به ۲٬۲۰۰ می‌رساند و حدود ۱۳۰٬۰۰۰ یورو صرفه‌جویی دارد. معمولاً همین حساب کافی است تا خرید اسکنر یا ترازو تأیید شود.</p>
+<ul>
+<li>مشتری راضی‌تر و شکایت کمتر</li>
+<li>دقت موجودی بالاتر، چون هر خطای برداشت یک اختلاف موجودی هم می‌سازد</li>
+<li>کار اداری و استرس کمتر برای همه</li>
+</ul>
+
+<h3>تله‌های رایج</h3>
+<ul>
+<li>حساب کردن فقط شکایت‌ها و گفتن «دقت ما ۹۹٫۹۸٪ است».</li>
+<li>شمردن سفارش به‌جای ردیف؛ عدد را خراب یا قشنگ می‌کند و با بقیه قابل مقایسه نیست.</li>
+<li>تنبیه فردی؛ خطاها پنهان می‌شوند و عدد بی‌ارزش می‌شود.</li>
+<li>جدا کردن سرعت و کیفیت در گزارش‌ها.</li>
+</ul>
+
+<h3>تمرین</h3>
+<ol>
+<li>در یک شیفت، ۵۰ ردیف برداشت‌شده را در بارانداز دوباره کنترل کن و نرخ خطا را در ppm حساب کن.</li>
+<li>هر خطا را در یکی از پنج نوع بالا بگذار.</li>
+<li>با یک هزینه‌ی فرضی برای هر خطا، هزینه‌ی سالانه را حساب کن.</li>
+</ol>
+`,
+terms: [['Pickgenauigkeit','Picking accuracy','دقت برداشت'],['Pickfehlerquote','Picking error rate','نرخ خطای برداشت'],['ppm (Fehler pro Million)','ppm (errors per million)','خطا در میلیون'],['Auftragsposition','Order line','ردیف سفارش'],['Fehlgriff','Wrong item picked','برداشت کالای اشتباه'],['Fehlmenge','Short pick','کمبود مقدار'],['Charge / MHD','Batch / best-before date','بچ / تاریخ انقضا'],['FEFO','First expired, first out','اول منقضی، اول خارج'],['Reklamation','Customer complaint','شکایت مشتری'],['Warenausgangskontrolle','Outbound check','کنترل خروج'],['Pickleistung','Picks per hour','برداشت در ساعت']],
+src: ['Frazelle, E.: World-Class Warehousing and Material Handling, 2nd ed., McGraw-Hill 2016 – فصل Warehouse Performance Measurement','WERC: DC Measures – Annual Benchmarking Report – بخش Order Picking Accuracy (percent by order line)','de Koster, R., Le-Duc, T. & Roodbergen, K. J. (2007): Design and control of warehouse order picking: A literature review. European Journal of Operational Research 182(2). doi:10.1016/j.ejor.2006.07.009','ten Hompel, M., Sadowsky, V. & Beck, M.: Kommissionierung, Springer 2011']
+};
+
+ARTL.de['k02'] = {
+lead: 'Der Kunde sieht nicht, wie schnell das Lager ist – aber er sieht jeden Pickfehler. Ein falscher Karton bedeutet Retoure, Nachlieferung, Anrufe und weniger Vertrauen.',
+html: `
+<h3>1. Definition</h3>
+<p>Die <t en="Picking accuracy">Pickgenauigkeit</t> zeigt, wie viel Prozent der Auftragspositionen richtig kommissioniert wurden: richtiger Artikel, richtige Menge und in manchen Lagern auch richtige <t en="Batch / best-before date">Charge und MHD</t>. Die Kehrseite ist die <t en="Picking error rate">Pickfehlerquote</t>:</p>
+<div class="box"><b>Fehlerquote = fehlerhafte Positionen ÷ kommissionierte Positionen</b><br><b>Pickgenauigkeit (%) = 100 − Fehlerquote (%)</b></div>
+<p>Weil die Werte sehr nah an 100 % liegen, nennen Profis die Fehlerquote meist in <t en="errors per million">ppm</t>: 99,9 % Genauigkeit sind 1.000 ppm, also ein Fehler pro tausend Positionen. „99,9 %“ klingt sehr gut – bei 20.000 Positionen am Tag sind das aber 20 unzufriedene Kunden täglich.</p>
+
+<h3>Fehlerarten</h3>
+<table>
+<tr><th>Art</th><th>Beispiel</th><th>Typische Ursache</th></tr>
+<tr><td>Falscher Artikel</td><td>Nachbarartikel gegriffen</td><td>ähnliche Plätze, unleserliches Etikett, kein Scan</td></tr>
+<tr><td>Falsche Menge</td><td>12 statt 10</td><td>verwirrende Einheit (Karton/Pack/Stück)</td></tr>
+<tr><td>Fehlende Position</td><td>Position gar nicht gepickt</td><td>Fehlmenge am Platz, Quittierung ohne Entnahme</td></tr>
+<tr><td>Falsche Charge / MHD</td><td>neue statt alte Charge</td><td>FEFO nicht eingehalten</td></tr>
+<tr><td>Schaden & Verpackung</td><td>zerdrückter Karton, instabile Palette</td><td>Hektik, schlechter Palettenaufbau</td></tr>
+</table>
+
+<h3>2. Umsetzung: Wo finde ich die Fehler?</h3>
+<p>Das Hauptproblem dieser Kennzahl: <b>Viele Fehler werden nie sichtbar.</b> Kunden melden nicht immer, vor allem nicht bei Mehrmengen. Daher braucht man mehrere Datenquellen:</p>
+<ul>
+<li><b><t en="Customer complaint">Reklamationen</t>:</b> die sicherste Quelle, aber spät und unvollständig.</li>
+<li><b><t en="Outbound check">Warenausgangskontrolle</t>:</b> eine Stichprobe von Aufträgen wird vor der Verladung nachkontrolliert.</li>
+<li><b>Systemkontrolle:</b> Scan von Platz und Artikel bei der Entnahme, Wiegen von Palette oder Karton und Abgleich mit dem Sollgewicht.</li>
+<li><b>Anlasszählung:</b> Eine später gefundene Platzdifferenz kann ein früherer Pickfehler sein.</li>
+</ul>
+<p>Wichtig: Eine Zahl, die nur aus Reklamationen kommt, ist immer besser als die Wirklichkeit. Halte im KPI-Steckbrief fest, aus welcher Quelle die Zahl stammt, und ändere die Quelle nicht.</p>
+
+<h3>Wie senke ich die Fehler?</h3>
+<ol>
+<li><b>Pflicht-Scan:</b> Platz und Artikel scannen, bevor die Entnahme quittiert wird. Größte Wirkung bei kleinsten Kosten.</li>
+<li><b>Ähnliche Artikel trennen:</b> Zwei gleich aussehende Artikel mit ähnlicher Nummer nicht nebeneinander lagern (siehe Slotting).</li>
+<li><b>Klare Einheit:</b> Auf dem Scanner oder der Pickliste statt „12“ lieber „12 Stück = 1 Karton“.</li>
+<li><b>Schnelles Feedback ohne Schuldzuweisung:</b> Fehler in der Folgewoche mit Ursache an den Kommissionierer zurückmelden, nicht mit Strafe. Wo Angst herrscht, werden Fehler versteckt.</li>
+<li><b>Einarbeitung neuer Kräfte:</b> Neue und Zeitarbeitskräfte machen oft ein Vielfaches an Fehlern. Ein Pate in den ersten Tagen hilft sehr.</li>
+</ol>
+
+<h3>3. Auf welchem Niveau? Was ist ein guter Wert?</h3>
+<table>
+<tr><th>Bewertung</th><th>Pickgenauigkeit (Positionsebene)</th><th>ppm</th></tr>
+<tr><td>Schwach</td><td>unter 99 %</td><td>über 10.000</td></tr>
+<tr><td>Üblich</td><td>99–99,6 %</td><td>4.000–10.000</td></tr>
+<tr><td>Gut</td><td>99,6–99,9 %</td><td>1.000–4.000</td></tr>
+<tr><td>Best-in-Class</td><td>über 99,9 %</td><td>unter 1.000</td></tr>
+</table>
+<p>Wie bei der Bestandsgenauigkeit sind das Richtwerte. Vollpaletten-Picks sind viel einfacher als Einzelstück-Picks von Kleinteilen. <b>Operativ</b> werden die Fehler je Schicht betrachtet, <b>taktisch</b> die Monatsquote nach Fehlerart und Zone, <b>strategisch</b> die Fehlerkosten und die SLA-Einhaltung.</p>
+<p><b>Immer neben der Tempo-Kennzahl.</b> Wer nur die <t en="Picks per hour">Pickleistung</t> belohnt, bekommt mehr Fehler. Beide Kennzahlen gehören immer zusammen in den Bericht.</p>
+
+<h3>4. Ergebnis: Warum diese Zahl Geld ist</h3>
+<p>Ein Fehler kostet weit mehr als den Warenwert. In verschiedenen Quellen werden die Kosten eines Pickfehlers, der beim Kunden ankommt, meist auf mehrere Dutzend Euro geschätzt: Rücktransport, Nachlieferung, Verwaltung, Kundenkontakt und manchmal Vertragsstrafen. Berechne diese Zahl mit einer einfachen Rechnung für dein eigenes Lager.</p>
+<p><b>Beispiel (fiktive Zahlen):</b> Ein Lager mit 5.000 Positionen pro Tag und 220 Arbeitstagen hat 99,5 % Pickgenauigkeit – also 25 Fehler am Tag und 5.500 im Jahr. Kostet jeder Fehler 40 €, sind das 220.000 € im Jahr. Bei 99,8 % sinken die Fehler auf 2.200, die Einsparung liegt bei rund 130.000 €. Meist reicht genau diese Rechnung, um Scanner oder Waage genehmigt zu bekommen.</p>
+<ul>
+<li>Zufriedenere Kunden, weniger Reklamationen</li>
+<li>Höhere Bestandsgenauigkeit, denn jeder Pickfehler erzeugt auch eine Bestandsdifferenz</li>
+<li>Weniger Verwaltung und weniger Stress für alle</li>
+</ul>
+
+<h3>Typische Fallen</h3>
+<ul>
+<li>Nur Reklamationen zählen und „99,98 % Genauigkeit“ melden.</li>
+<li>Aufträge statt Positionen zählen – die Zahl wird verzerrt und ist nicht vergleichbar.</li>
+<li>Individuelle Bestrafung – Fehler werden versteckt, die Kennzahl wird wertlos.</li>
+<li>Tempo und Qualität in getrennten Berichten.</li>
+</ul>
+
+<h3>Übung</h3>
+<ol>
+<li>Kontrolliere in einer Schicht 50 kommissionierte Positionen am Warenausgang nach und berechne die Fehlerquote in ppm.</li>
+<li>Ordne jeden Fehler einer der fünf Fehlerarten zu.</li>
+<li>Berechne mit angenommenen Kosten pro Fehler die jährlichen Fehlerkosten.</li>
+</ol>`};
+
+ARTL.en['k02'] = {
+lead: 'The customer never sees how fast the warehouse is – but they see every picking error. One wrong carton means a return, a re-delivery, phone calls and lost trust.',
+html: `
+<h3>1. Definition</h3>
+<p><t de="Pickgenauigkeit">Picking accuracy</t> shows what percentage of order lines were picked correctly: right item, right quantity and, in some warehouses, the right <t de="Charge / MHD">batch and best-before date</t>. The other side of the coin is the <t de="Pickfehlerquote">picking error rate</t>:</p>
+<div class="box"><b>Error rate = wrong lines ÷ lines picked</b><br><b>Picking accuracy (%) = 100 − error rate (%)</b></div>
+<p>Because the values are so close to 100 %, professionals usually state the error rate in <t de="Fehler pro Million">ppm</t>: 99.9 % accuracy is 1,000 ppm – one error per thousand lines. "99.9 %" sounds great, but with 20,000 lines a day that is 20 unhappy customers every day.</p>
+
+<h3>Types of error</h3>
+<table>
+<tr><th>Type</th><th>Example</th><th>Typical cause</th></tr>
+<tr><td>Wrong item</td><td>Neighbouring item picked</td><td>similar locations, unreadable label, no scan</td></tr>
+<tr><td>Wrong quantity</td><td>12 instead of 10</td><td>confusing unit (carton/pack/piece)</td></tr>
+<tr><td>Missing line</td><td>Line not picked at all</td><td>shortage at location, confirmed without picking</td></tr>
+<tr><td>Wrong batch / date</td><td>new batch instead of old</td><td>FEFO not followed</td></tr>
+<tr><td>Damage & packing</td><td>crushed carton, unstable pallet</td><td>rushing, poor pallet build</td></tr>
+</table>
+
+<h3>2. Implementation: where do you find errors?</h3>
+<p>The main problem with this KPI: <b>many errors are never seen.</b> Customers don't always report them, especially when they receive too much. So you need several data sources:</p>
+<ul>
+<li><b><t de="Reklamation">Customer complaints</t>:</b> the most reliable source, but late and incomplete.</li>
+<li><b><t de="Warenausgangskontrolle">Outbound checks</t>:</b> a sample of orders is re-checked before loading.</li>
+<li><b>System checks:</b> scanning location and item at pick, weighing pallets or cartons and comparing with expected weight.</li>
+<li><b>Exception counts:</b> a location discrepancy found later may be an earlier picking error.</li>
+</ul>
+<p>Important: a number based only on complaints is always better than reality. Record in the KPI definition sheet which source the number comes from – and don't change the source.</p>
+
+<h3>How to reduce errors</h3>
+<ol>
+<li><b>Mandatory scan:</b> scan location and item before confirming the pick. Biggest effect for the lowest cost.</li>
+<li><b>Separate look-alike items:</b> don't store two similar-looking items with similar numbers next to each other (see slotting).</li>
+<li><b>Clear units:</b> on the scanner or pick list, show "12 pieces = 1 carton" instead of just "12".</li>
+<li><b>Fast feedback without blame:</b> report errors back to the picker the following week with the cause, not with punishment. Where there is fear, errors get hidden.</li>
+<li><b>Onboarding new staff:</b> new and temporary workers often make several times more errors. A buddy in the first days helps a lot.</li>
+</ol>
+
+<h3>3. What level is good?</h3>
+<table>
+<tr><th>Rating</th><th>Picking accuracy (line level)</th><th>ppm</th></tr>
+<tr><td>Weak</td><td>below 99 %</td><td>above 10,000</td></tr>
+<tr><td>Typical</td><td>99–99.6 %</td><td>4,000–10,000</td></tr>
+<tr><td>Good</td><td>99.6–99.9 %</td><td>1,000–4,000</td></tr>
+<tr><td>Best in class</td><td>above 99.9 %</td><td>below 1,000</td></tr>
+</table>
+<p>As with inventory accuracy, these are guide values. Full-pallet picks are far easier than single-piece picks of small parts. <b>Operationally</b> you look at errors per shift, <b>tactically</b> at the monthly rate by error type and zone, <b>strategically</b> at the cost of errors and SLA compliance.</p>
+<p><b>Always next to the speed KPI.</b> If you only reward <t de="Pickleistung">picks per hour</t>, errors go up. Both KPIs always belong in the same report.</p>
+
+<h3>4. Result: why this number is money</h3>
+<p>An error costs far more than the value of the goods. Various sources estimate the cost of a picking error that reaches the customer at several tens of euros: return freight, re-delivery, admin, customer contact and sometimes contractual penalties. Work out this number for your own warehouse with a simple calculation.</p>
+<p><b>Example (fictitious figures):</b> a warehouse with 5,000 lines a day and 220 working days has 99.5 % accuracy – 25 errors a day and 5,500 a year. At €40 per error that is €220,000 a year. At 99.8 %, errors drop to 2,200 and the saving is around €130,000. This calculation alone is often enough to get scanners or scales approved.</p>
+<ul>
+<li>Happier customers, fewer complaints</li>
+<li>Higher inventory accuracy, because every picking error also creates a stock discrepancy</li>
+<li>Less admin and less stress for everyone</li>
+</ul>
+
+<h3>Common traps</h3>
+<ul>
+<li>Counting only complaints and reporting "99.98 % accuracy".</li>
+<li>Counting orders instead of lines – the number is distorted and not comparable.</li>
+<li>Individual punishment – errors get hidden and the KPI becomes worthless.</li>
+<li>Reporting speed and quality separately.</li>
+</ul>
+
+<h3>Exercise</h3>
+<ol>
+<li>In one shift, re-check 50 picked lines at outbound and calculate the error rate in ppm.</li>
+<li>Assign each error to one of the five types.</li>
+<li>Using an assumed cost per error, calculate the annual cost of errors.</li>
+</ol>`};
+</script>
+<script>
+const CUR=[
+{id:'kpi',fa:'۱. شاخص‌ها، هزینه و قرارداد',de:'Kennzahlen, Kosten & Kontraktlogistik',en:'KPIs, cost & contract logistics',a:[
+ ['kpi-1','۱۲ شاخص اصلی انبار و طراحی آن‌ها','Die 12 wichtigsten Lagerkennzahlen','The 12 key warehouse KPIs'],
+ ['kpi-2','هزینه‌ی هر پالت و هر برداشت؛ قیمت‌گذاری در لجستیک قراردادی','Kosten je Palette & Pick – Preismodelle der Kontraktlogistik','Cost per pallet & pick – contract logistics pricing'],
+ ['kpi-3','ثبت فرایند و نقشه‌ی جریان ارزش در انبار','Prozessaufnahme & Wertstromanalyse im Lager','Process mapping & value stream analysis'],
+ ['kpi-4','قرارداد سطح خدمت و گزارش‌دهی به مشتری','SLA & Kundenreporting','SLAs & customer reporting']]},
+{id:'kd',fa:'۱ب. شاخص‌ها به تفصیل (هر شاخص یک مقاله)',de:'Kennzahlen im Detail',en:'KPIs in depth',a:[
+ ['k01','دقت موجودی','Bestandsgenauigkeit','Inventory accuracy'],
+ ['k02','دقت برداشت و نرخ خطا','Pickgenauigkeit & Fehlerquote','Picking accuracy & error rate'],
+ ['k03','زمان از تخلیه تا آزاد شدن','Dock-to-Stock-Zeit','Dock-to-stock time'],
+ ['k04','زمان چرخه‌ی سفارش','Auftragsdurchlaufzeit','Order cycle time'],
+ ['k05','تحویل کامل و به‌موقع (OTIF)','OTIF / Termintreue','On time in full (OTIF)'],
+ ['k06','برداشت در ساعت و بهره‌وری','Pickleistung & Produktivität','Picks per hour & productivity'],
+ ['k07','درجه‌ی اشغال انبار','Belegungsgrad','Storage utilisation'],
+ ['k08','گردش موجودی','Umschlagshäufigkeit','Inventory turnover'],
+ ['k09','پوشش موجودی','Reichweite','Days of supply'],
+ ['k10','نرخ آسیب','Schadensquote','Damage rate'],
+ ['k11','زمان توقف کامیون','Standzeit LKW','Truck dwell time'],
+ ['k12','هزینه‌ی هر پالت و هر برداشت','Kosten je Palette & Pick','Cost per pallet & pick']]},
+{id:'we',fa:'۲. ورود کالا',de:'Wareneingang',en:'Inbound',a:[
+ ['we-1','Avis، EDI و مدیریت زمان درها','Avisierung, EDI & Zeitfenstermanagement','ASN, EDI & dock scheduling'],
+ ['we-2','کنترل ورود، نمونه‌گیری و موجودی مسدود','WE-Prüfung, Stichprobe & Sperrbestand','Receiving checks, sampling & blocked stock'],
+ ['we-3','کوتاه کردن زمان تخلیه تا آزاد شدن','Dock-to-Stock verkürzen','Shortening dock-to-stock'],
+ ['we-4','کراس‌داک: کی و چطور','Cross-Docking in der Praxis','Cross-docking in practice']]},
+{id:'sto',fa:'۳. انبارش و جاگذاری',de:'Lagerung & Platzvergabe',en:'Storage & slotting',a:[
+ ['sto-1','انواع قفسه و انبار: پالتی، راهروی باریک، بلوکی','Lagertechnik: Palettenregal, Schmalgang, Blocklager','Storage technology: pallet racks, VNA, block storage'],
+ ['sto-2','جاگذاری بهینه و جاگذاری مجدد','Slotting & Re-Slotting','Slotting & re-slotting'],
+ ['sto-3','برنامه‌ریزی ظرفیت و کلاس‌های ارتفاع پالت','Kapazitätsplanung & Palettenhöhenklassen','Capacity planning & pallet height classes'],
+ ['sto-4','شمارش موجودی: سالانه، دائمی، دوره‌ای','Inventurverfahren','Inventory counting methods']]},
+{id:'pick',fa:'۴. کمیسیون',de:'Kommissionierung',en:'Order picking',a:[
+ ['pick-1','روش‌های کمیسیون: انسان به کالا، کالا به انسان','Kommissioniersysteme im Überblick','Picking systems overview'],
+ ['pick-2','دسته‌بندی، موج و منطقه','Batch-, Wellen- & Zonenkommissionierung','Batch, wave & zone picking'],
+ ['pick-3','مسیرها و کاهش راه رفتن','Wegstrategien','Routing strategies'],
+ ['pick-4','اندازه‌گیری عملکرد و کاهش خطا','Leistung & Fehlerquote','Performance & error rate']]},
+{id:'wa',fa:'۵. خروج کالا و حمل',de:'Warenausgang & Transport',en:'Outbound & transport',a:[
+ ['wa-1','آماده‌سازی، کنترل خروج و بارگیری','Bereitstellung, WA-Kontrolle & Verladung','Staging, outbound check & loading'],
+ ['wa-2','ایمنی بار طبق VDI 2700','Ladungssicherung nach VDI 2700','Load securing (VDI 2700)'],
+ ['wa-3','پارسل، Stückgut، بار کامل','KEP, Stückgut, Teil- & Komplettladung','Parcel, groupage, part & full loads'],
+ ['wa-4','پالت‌های استاندارد و تبادل پالت','Ladungsträger & Palettentausch','Load carriers & pallet exchange']]},
+{id:'plan',fa:'۶. برنامه‌ریزی، چیدمان و انتقال',de:'Planung, Layout & Umzug',en:'Planning, layout & relocation',a:[
+ ['plan-1','طراحی چیدمان و جریان مواد','Layoutplanung & Materialfluss','Layout planning & material flow'],
+ ['plan-2','برنامه‌ریزی نیرو و شیفت','Personalbedarfs- & Schichtplanung','Staff & shift planning'],
+ ['plan-3','انتقال به سالن جدید بدون توقف','Umzug in eine neue Halle','Moving into a new hall'],
+ ['plan-4','سناریو و شبیه‌سازی قبل از تصمیم','Szenarien & Simulation','Scenarios & simulation']]},
+{id:'dig',fa:'۷. دیجیتال و داده',de:'Digitalisierung & Daten',en:'Digital & data',a:[
+ ['dig-1','WMS: چه کاری می‌کند و چه نمی‌کند','WMS-Funktionen','What a WMS does'],
+ ['dig-2','کیفیت داده و پاک‌سازی آن','Datenqualität & Datenbereinigung','Data quality & data cleansing'],
+ ['dig-3','طراحی داشبورد که واقعاً استفاده شود','Dashboard-Design','Dashboard design'],
+ ['dig-4','دوقلوی دیجیتال و مدل سه‌بعدی','Digitaler Zwilling & 3D','Digital twin & 3D'],
+ ['dig-5','هوش مصنوعی در انبار: پیش‌بینی، جاگذاری، بینایی ماشین','KI im Lager','AI in the warehouse']]},
+{id:'auto',fa:'۸. اتوماسیون',de:'Automatisierung',en:'Automation',a:[
+ ['auto-1','AGV و AMR','Fahrerlose Transportsysteme','AGVs & AMRs'],
+ ['auto-2','انبار خودکار کارتن و شاتل','AKL & Shuttle-Systeme','Mini-load & shuttle systems'],
+ ['auto-3','محاسبه‌ی توجیه اقتصادی اتوماسیون','Business Case & ROI','Business case & ROI']]},
+{id:'lean',fa:'۹. لین، ایمنی و تغییر',de:'Lean, Sicherheit & Change',en:'Lean, safety & change',a:[
+ ['lean-1','انبار لین: 5S، اتلاف‌ها، کایزن','Lean Warehouse','Lean warehouse'],
+ ['lean-2','ایمنی کار با لیفتراک و قفسه','Arbeitssicherheit: Stapler & Regale','Safety: forklifts & racking'],
+ ['lean-3','مدیریت تغییر: چطور همکاران را همراه کنیم','Change Management im Lager','Change management in the warehouse']]}
+];
+const ALL=CUR.flatMap(c=>c.a.map(a=>({ch:c,id:a[0],fa:a[1],de:a[2],en:a[3]})));
+const U={
+fa:{t:'کتابخانه‌ی آموزشی لجستیک',s:'Lernbibliothek Logistik · Learning library',of:(d,n,a)=>`${d} از ${n} مقاله‌ی آماده خوانده شده · ${a} مقاله در برنامه`,home:'🏠 صفحه‌ی اصلی و واژه‌نامه',soon:'به‌زودی',m:'د',guide:'راهنما',ht:'کتابخانه‌ی آموزشی لجستیک انبار',hl:n=>`۹ فصل و ${n} مقاله، از شاخص‌ها و هزینه تا اتوماسیون و هوش مصنوعی. هر مقاله ۱۰ تا ۱۵ دقیقه است، با اصطلاحات آلمانی و انگلیسی، مثال عملی، دام‌های رایج و یک تمرین برای انبار تو. بعد از خواندن تیک بزن.`,
+ c1:'<b>ترتیب پیشنهادی برای شروع:</b> شاخص‌ها ← هزینه ← کیفیت داده ← جاگذاری. این چهار تا پایه‌ی نقش جدید تو هستند.',c2:'<b>چطور بخوانی:</b> اول «خلاصه» بالای مقاله، بعد جدول‌ها، بعد تمرین. اصطلاحات رنگی را با معادل آلمانی‌شان یاد بگیر؛ در جلسه‌ها همین‌ها را می‌شنوی.',gl:n=>`واژه‌نامه (${n} اصطلاح)`,q:'جست‌وجو …',min:'دقیقه',terms:'واژه‌های این مقاله',src:'منابع برای مطالعه‌ی بیشتر',mark:'✓ این مقاله را خواندم',unmark:'✓ خوانده شد (برگرداندن)',next:'بعدی:'},
+de:{t:'Lernbibliothek Logistik',s:'کتابخانه‌ی آموزشی · Learning library',of:(d,n,a)=>`${d} von ${n} verfügbaren Artikeln gelesen · ${a} Artikel geplant`,home:'🏠 Start & Glossar',soon:'bald',m:'Min.',guide:'Leitfaden',ht:'Lernbibliothek Lagerlogistik',hl:n=>`9 Kapitel und ${n} Artikel – von Kennzahlen und Kosten bis Automatisierung und KI. Jeder Artikel braucht 10–15 Minuten, mit Fachbegriffen auf Deutsch und Englisch, Praxisbeispiel, typischen Fallen und einer Übung für dein Lager. Nach dem Lesen abhaken.`,
+ c1:'<b>Empfohlene Reihenfolge:</b> Kennzahlen → Kosten → Datenqualität → Slotting. Diese vier sind die Basis der neuen Rolle.',c2:'<b>So liest du:</b> zuerst die Zusammenfassung oben, dann die Tabellen, dann die Übung. Die farbigen Begriffe mit der englischen Entsprechung lernen.',gl:n=>`Glossar (${n} Begriffe)`,q:'Suche …',min:'Min.',terms:'Begriffe dieses Artikels',src:'Quellen zum Weiterlesen',mark:'✓ Artikel gelesen',unmark:'✓ Gelesen (zurücksetzen)',next:'Weiter:'},
+en:{t:'Logistics learning library',s:'Lernbibliothek Logistik · کتابخانه‌ی آموزشی',of:(d,n,a)=>`${d} of ${n} available articles read · ${a} articles planned`,home:'🏠 Home & glossary',soon:'soon',m:'min',guide:'Guide',ht:'Warehouse logistics learning library',hl:n=>`9 chapters and ${n} articles – from KPIs and cost to automation and AI. Each article takes 10–15 minutes, with German and English terms, practical example, common traps and an exercise for your warehouse. Tick it off after reading.`,
+ c1:'<b>Suggested order:</b> KPIs → cost → data quality → slotting. These four are the foundation of the new role.',c2:'<b>How to read:</b> summary at the top first, then the tables, then the exercise. Learn the coloured terms with their German equivalents – you will hear them in meetings.',gl:n=>`Glossary (${n} terms)`,q:'Search …',min:'min',terms:'Terms in this article',src:'Further reading',mark:'✓ I have read this article',unmark:'✓ Read (undo)',next:'Next:'}};
+let L='fa';try{L=localStorage.getItem('lib_lang')||'de'}catch(e){}
+let read={};try{read=JSON.parse(localStorage.getItem('lib_read')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('lib_read',JSON.stringify(read))}catch(e){}};
+let cur='home';
+const ttl=a=>a[L]||a.fa;
+const body=id=>L==='fa'?ART[id]:(ARTL[L]&&ARTL[L][id])||ART[id];
+const cols=()=>L==='fa'?['Deutsch','English','فارسی']:L==='de'?['Deutsch','English','فارسی']:['English','Deutsch','فارسی'];
+const row=t=>L==='en'?[t[1],t[0],t[2]]:t;
+function setLang(l){L=l;try{localStorage.setItem('lib_lang',l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';document.body.className='L-'+l;cur==='home'?home():show(cur)}
+function nav(){
+  const u=U[L],avail=ALL.filter(a=>ART[a.id]),done=avail.filter(a=>read[a.id]).length;
+  let h=`<h1>${u.t}</h1><div class="sub">${u.s}</div><div class="lsw">${['fa','de','en'].map(l=>`<button data-lang="${l}" class="${l===L?'on':''}">${l==='fa'?'فارسی':l.toUpperCase()}</button>`).join('')}</div>
+  <div class="prog"><i style="width:${avail.length?done/avail.length*100:0}%"></i></div><div class="sub">${u.of(done,avail.length,ALL.length)}</div>
+  <div class="it ${cur==='home'?'on':''}" data-go="home">${u.home}</div>`;
+  CUR.forEach(c=>{const ca=c.a.filter(a=>ART[a[0]]),cd=ca.filter(a=>read[a[0]]).length;
+    h+=`<div class="ch"><h2><span>${c[L]||c.fa}</span><small>${cd}/${ca.length}</small></h2>${L!=='de'?`<div class="de" style="font-size:11.5px;margin-top:-4px">${c.de}</div>`:''}`;
+    c.a.forEach(a=>{const ok=!!ART[a[0]],t={fa:a[1],de:a[2],en:a[3]};h+=`<div class="it ${ok?'':'soon'} ${cur===a[0]?'on':''}" ${ok?`data-go="${a[0]}"`:''}><span class="c ${read[a[0]]?'d':''}">${read[a[0]]?'✓':''}</span><span>${t[L]||t.fa}</span><span class="m">${ok?ART[a[0]].min+' '+u.m:u.soon}</span></div>`});
+    h+=`</div>`});
+  document.getElementById('nav').innerHTML=h;
+}
+function home(){
+  cur='home';const u=U[L];
+  const terms=[];ALL.forEach(a=>{const A=ART[a.id];if(A)A.terms.forEach(t=>terms.push(t))});
+  const seen=new Set(),T=terms.filter(t=>!seen.has(t[0])&&seen.add(t[0])).sort((a,b)=>row(a)[0].localeCompare(row(b)[0],L==='en'?'en':'de'));
+  document.getElementById('main').innerHTML=`<div class="home"><span class="tag">${u.guide}</span><h1>${u.ht}</h1>
+  <div class="lead">${u.hl(ALL.length)}</div><div class="card">${u.c1}</div><div class="card">${u.c2}</div>
+  <h3>${u.gl(T.length)}</h3><input class="q" id="gq" placeholder="${u.q}"><div id="gl"></div></div>`;
+  const draw=q=>{q=(q||'').toLowerCase();document.getElementById('gl').innerHTML=`<table class="gl"><tr>${cols().map(c=>`<th>${c}</th>`).join('')}</tr>${T.filter(t=>t.join(' ').toLowerCase().includes(q)).map(t=>{const r=row(t);return `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`}).join('')}</table>`};
+  draw('');document.getElementById('gq').oninput=e=>draw(e.target.value);
+  nav();scrollTo(0,0);
+}
+function show(id){
+  const A=ART[id],a=ALL.find(x=>x.id===id);if(!A)return;cur=id;const u=U[L],B=body(id);
+  const i=ALL.indexOf(a),next=ALL.slice(i+1).find(x=>ART[x.id]);
+  const sub=L==='fa'?a.de:L==='de'?a.en:a.de;
+  document.getElementById('main').innerHTML=`<span class="tag">${a.ch[L]||a.ch.fa}</span> <span class="tag">⏱ ${A.min} ${u.min}</span>
+  <h1>${ttl(a)}</h1><div class="de">${sub}</div><div class="lead">${B.lead}</div>${B.html}
+  <h3>${u.terms}</h3><table class="gl"><tr>${cols().map(c=>`<th>${c}</th>`).join('')}</tr>${A.terms.map(t=>{const r=row(t);return `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`}).join('')}</table>
+  <h3>${u.src}</h3><ul class="src">${A.src.map(s=>`<li>${s}</li>`).join('')}</ul>
+  <div class="done"><button class="btn ${read[id]?'g':''}" id="mark">${read[id]?u.unmark:u.mark}</button>${next?`<span class="nx">${u.next} <a href="#" data-go="${next.id}">${ttl(next)}</a></span>`:''}</div>`;
+  document.getElementById('mark').onclick=()=>{read[id]=!read[id];if(!read[id])delete read[id];save();show(id)};
+  nav();scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const lb=e.target.closest('[data-lang]');if(lb){setLang(lb.dataset.lang);return}
+  const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();g.dataset.go==='home'?home():show(g.dataset.go)});
+setLang(L);
+</script>
+</body>
+</html>
