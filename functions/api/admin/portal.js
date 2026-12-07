@@ -1,5 +1,5 @@
 // Admin: Protokoll der Projektseite lesen (gleiche Anmeldung wie /admin).
-import { PORTAL_SCHEMA } from "../portal.js";
+import { ensurePortal } from "../portal.js";
 
 const COOKIE = "keyone_admin";
 const enc = new TextEncoder();
@@ -26,7 +26,7 @@ async function isAuthed(request, env) {
 export async function onRequestGet({ request, env }) {
   if (!env.ADMIN_PASSWORD || !(await isAuthed(request, env))) return json({ error: "unauthorized" }, 401);
   if (!env.DB) return json({ configured: false, rows: [] });
-  await env.DB.exec(PORTAL_SCHEMA.replace(/\n\s*/g, " "));
-  const r = await env.DB.prepare("SELECT ts,page,event,item,own,dev FROM portal_events ORDER BY id DESC LIMIT 3000").all();
+  await ensurePortal(env);
+  const r = await env.DB.prepare("SELECT ts,page,event,item,own,dev,who FROM portal_events ORDER BY id DESC LIMIT 3000").all();
   return json({ configured: true, rows: r.results });
 }
