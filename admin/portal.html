@@ -37,10 +37,14 @@ label{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:13.5px}
  <div class="card" id="msg">در حال بارگذاری …</div>
  <div id="out" hidden>
   <div class="card row"><span id="ownst"></span><button id="mark"></button><label><input type="checkbox" id="hideown" checked> بازدیدهای خودم را نشان نده</label></div>
+  <div class="card" id="links"><b>🔐 ورود با ایمیل (Cloudflare Access)</b> <span class="sub">(یورگن، اگزون و هر ایمیل مجاز: یک بار کد، بعد تا یک ماه بدون رمز)</span>
+   <div id="keyBox" hidden style="margin-top:10px"><p class="sub">برای اینکه پورتال بعد از ورود با ایمیل خودکار باز شود (بدون رمز پورتال)، یک بار رمز فعلی پورتال را وارد کن. رمز همین‌جا در مرورگرت به کلید تبدیل می‌شود و فقط کلید ذخیره می‌شود.</p>
+    <div class="row"><input id="ppw" type="password" autocomplete="off" placeholder="رمز پورتال" style="flex:1;min-width:180px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><button class="p" id="setKey">فعال کن</button><span id="keyMsg" class="sub"></span></div></div>
+   <div id="keyOk" hidden class="sub" style="margin-top:8px">✓ فعال است: بعد از ورود با ایمیل، پورتال خودکار باز می‌شود. ایمیل‌های مجاز را در Cloudflare Zero Trust ← Access ← Policies («Projektportal – erlaubte E-Mails») اضافه یا حذف کن.</div></div>
   <div class="k" id="kpi"></div>
   <div class="card"><b>۳۰ روز اخیر</b> <span class="sub">(سبز = دیگران، زرد = خودم)</span><div class="bars" id="bars"></div></div>
   <div class="card"><b>بازدیدها</b> <span class="sub">(هر بازدید = کارهای پشت سر هم با فاصله‌ی کمتر از ۳۰ دقیقه)</span><div style="overflow-x:auto"><table id="tab"></table></div></div>
-  <div class="sub">فقط زمان، نوع کار، اسم فایل و نوع دستگاه ذخیره می‌شود؛ بدون IP و بدون کوکی.</div>
+  <div class="sub">فقط زمان، نوع کار، اسم فایل، نوع دستگاه و اسم لینک شخصی ذخیره می‌شود؛ بدون IP و بدون کوکی.</div>
  </div>
 </div>
 <script>
@@ -48,26 +52,36 @@ const $=id=>document.getElementById(id);
 const isOwn=()=>{try{return localStorage.getItem('portal_owner')==='1'}catch(e){return false}};
 function ownUI(){$('ownst').textContent=isOwn()?'✓ این مرورگر «مال من» علامت خورده است؛ بازدیدهایش جدا شمرده می‌شود.':'این مرورگر هنوز «مال من» علامت نخورده است.';$('mark').textContent=isOwn()?'برداشتن علامت':'این مرورگر را مال من علامت بزن';$('mark').className=isOwn()?'':'p'}
 $('mark').onclick=()=>{try{isOwn()?localStorage.removeItem('portal_owner'):localStorage.setItem('portal_owner','1')}catch(e){}ownUI()};
-const LBL={view:'صفحه باز شد',unlock:'رمز درست',open:'مدل باز شد',play:'ویدیو پخش شد',dl:'دانلود'};
+const LBL={view:'صفحه باز شد',unlock:'ورود',open:'مدل باز شد',play:'ویدیو پخش شد',dl:'دانلود'};
 const fmt=t=>new Date(t).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'});
 let rows=[];
 function sessions(list){const s=[];[...list].reverse().forEach(r=>{const t=new Date(r.ts).getTime(),last=s[s.length-1];
-  if(last&&last.own===r.own&&t-last.end<30*60e3){last.end=t;last.ev.push(r)}else s.push({start:t,end:t,own:r.own,dev:r.dev,ev:[r]})});return s.reverse()}
+  if(last&&last.own===r.own&&(last.who||'')===(r.who||'')&&t-last.end<30*60e3){last.end=t;last.ev.push(r)}else s.push({start:t,end:t,own:r.own,dev:r.dev,who:r.who||'',ev:[r]})});return s.reverse()}
 function draw(){
   const hide=$('hideown').checked,oth=rows.filter(r=>!r.own),S=sessions(hide?oth:rows),O=sessions(oth);
   const unl=O.filter(s=>s.ev.some(e=>e.event==='unlock')).length,last=O[0];
-  $('kpi').innerHTML=`<div><b>${O.length.toLocaleString('fa-IR')}</b><span>بازدید دیگران</span></div><div><b>${unl.toLocaleString('fa-IR')}</b><span>با رمز درست</span></div><div><b>${oth.filter(r=>r.event==='open').length.toLocaleString('fa-IR')}</b><span>باز شدن مدل سه‌بعدی</span></div><div><b style="font-size:15px">${last?fmt(last.start):'–'}</b><span>آخرین بازدید دیگران</span></div>`;
+  $('kpi').innerHTML=`<div><b>${O.length.toLocaleString('fa-IR')}</b><span>بازدید دیگران</span></div><div><b>${unl.toLocaleString('fa-IR')}</b><span>ورود موفق</span></div><div><b>${oth.filter(r=>r.event==='open').length.toLocaleString('fa-IR')}</b><span>باز شدن مدل سه‌بعدی</span></div><div><b style="font-size:15px">${last?fmt(last.start):'–'}</b><span>آخرین بازدید دیگران</span></div>`;
   const days=[...Array(30)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-29+i);return d.getTime()});
   const per=own=>days.map(d=>sessions(rows.filter(r=>!!r.own===own)).filter(s=>{const x=new Date(s.start);x.setHours(0,0,0,0);return x.getTime()===d}).length);
   const a=per(false),o=per(true),mx=Math.max(1,...a.map((v,i)=>v+(hide?0:o[i])));
   $('bars').innerHTML=days.map((d,i)=>`<div title="${new Date(d).toLocaleDateString('fa-IR')}: ${a[i]}${hide?'':' + '+o[i]}">${hide?'':`<i class="o" style="height:${o[i]/mx*100}%"></i>`}<i style="height:${a[i]/mx*100}%"></i></div>`).join('');
-  $('tab').innerHTML='<tr><th>شروع</th><th>چه کسی</th><th>دستگاه</th><th>کارها</th></tr>'+(S.map(s=>`<tr class="${s.own?'own':''}"><td>${fmt(s.start)}</td><td>${s.own?'خودم':'دیگران'}</td><td>${s.dev==='mobile'?'موبایل':'کامپیوتر'}</td><td>${s.ev.map(e=>LBL[e.event]+(e.item?' <span class="ltr sub">('+e.item.replace(/[<>&]/g,'')+')</span>':'')).join(' ← ')}</td></tr>`).join('')||'<tr><td colspan="4">هنوز بازدیدی ثبت نشده است.</td></tr>');
+  $('tab').innerHTML='<tr><th>شروع</th><th>چه کسی</th><th>دستگاه</th><th>کارها</th></tr>'+(S.map(s=>`<tr class="${s.own?'own':''}"><td>${fmt(s.start)}</td><td>${s.own?'خودم':(s.who?'<b>'+s.who.replace(/[<>&]/g,'')+'</b> ':'دیگران')}</td><td>${s.dev==='mobile'?'موبایل':'کامپیوتر'}</td><td>${s.ev.map(e=>LBL[e.event]+(e.item?' <span class="ltr sub">('+e.item.replace(/[<>&]/g,'')+')</span>':'')).join(' ← ')}</td></tr>`).join('')||'<tr><td colspan="4">هنوز بازدیدی ثبت نشده است.</td></tr>');
 }
 $('hideown').onchange=draw;
+const SALT="GgCp6nBuleqKvX3/cDprPw==",CHK="Hr6ShibHRtFabm4RByIYGpiDQNvCOu0bNfAUUx2b";
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function lapi(body){const r=await fetch('/api/admin/portal-links',{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined});return r.json()}
+const linkOf=t=>location.origin+'/p/xwzhgeyiox/?k='+t;
+async function loadLinks(){const j=await lapi();if(!j.configured)return;$('keyBox').hidden=j.keySet;$('keyOk').hidden=!j.keySet;}
+$('setKey').onclick=async()=>{$('keyMsg').textContent='…';try{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode($('ppw').value),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:ub(SALT),iterations:250000,hash:'SHA-256'},k0,256);
+ const key=await crypto.subtle.importKey('raw',bits,{name:'AES-GCM'},false,['decrypt']);const c=ub(CHK);await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},key,c.slice(12));
+ const j=await lapi({action:'setkey',key:btoa(String.fromCharCode(...new Uint8Array(bits)))});$('ppw').value='';$('keyMsg').textContent=j.ok?'✓':'خطا';loadLinks()}catch(x){$('keyMsg').textContent='رمز اشتباه است'}};
+
 (async()=>{try{const r=await fetch('/api/admin/portal',{cache:'no-store',credentials:'same-origin'});
   if(r.status===401){$('msg').innerHTML='اول در <a href="/admin/">پنل مدیریت</a> وارد شو، بعد این صفحه را دوباره باز کن.';return}
   const j=await r.json();if(!j.configured){$('msg').textContent='پایگاه داده‌ی آمار (D1) وصل نیست.';return}
-  rows=j.rows.map(x=>({...x,own:!!x.own}));$('msg').hidden=true;$('out').hidden=false;ownUI();draw()}
+  rows=j.rows.map(x=>({...x,own:!!x.own}));$('msg').hidden=true;$('out').hidden=false;ownUI();draw();loadLinks()}
  catch(e){$('msg').textContent='خطا: '+e.message}})();
 </script>
 </body>
