@@ -38,6 +38,7 @@ header.top nav button{background:none;border:0;color:#b9d6d2;padding:8px 14px;bo
 header.top nav button[aria-selected=true]{background:#ffffff1f;color:#fff}
 header.top .right{display:flex;gap:10px;align-items:center}
 header.top .right a,header.top .right button{color:#cfe5e1;background:none;border:0;font-size:13px;text-decoration:none}
+header.top .right a.portalBtn{background:#f6c400;color:#123c3c;font-weight:700;padding:7px 12px;border-radius:8px}
 main{max-width:1240px;margin:0 auto;padding:24px 20px 80px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
 .card h2{font-size:16px;margin:0 0 14px}
@@ -123,7 +124,7 @@ td.l{direction:ltr;text-align:right;word-break:break-all}
       <button role="tab" data-tab="files" aria-selected="false">فایل‌ها (پیشرفته)</button>
       <button role="tab" data-tab="history" aria-selected="false">تاریخچه</button>
     </nav>
-    <div class="right"><a href="/" target="_blank" rel="noopener">مشاهده سایت ↗</a><button id="logout">خروج</button></div>
+    <div class="right"><a class="portalBtn" href="/admin/portal.html">👁 بازدیدهای پورتال</a><a href="/" target="_blank" rel="noopener">مشاهده سایت ↗</a><button id="logout">خروج</button></div>
   </header>
 
   <main>
