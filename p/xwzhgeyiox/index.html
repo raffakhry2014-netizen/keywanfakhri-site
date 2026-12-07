@@ -29,6 +29,7 @@ video{width:100%;margin-top:12px;border-radius:8px;display:none}
 [dir=rtl] .it,[dir=rtl] .t{text-align:right}[dir=rtl] .gp{text-align:right}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}.pp{position:static;max-width:280px;margin:0 auto}#back{left:12px;top:auto;bottom:12px}}
 .onreq{font-size:12px;color:#9fb3cf;white-space:nowrap;align-self:center}
+.hi{font-weight:700;color:#f6c400;margin-bottom:8px}
 </style></head><body>
 <div class="lb"><button data-l="de" class="on">DE</button><button data-l="en">EN</button><button data-l="fa">FA</button></div>
 <div class="c" id="box">
@@ -69,6 +70,8 @@ $('f').onsubmit=async ev=>{ev.preventDefault();const e=$('e');e.textContent='…
   K=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(SALT),iterations:IT,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
   await dec(d(CHK).buffer);show()}catch(x){K=null;e.textContent=UI[LG].wrong}};
 function show(){$('box').style.maxWidth='1000px';$('f').style.display='none';$('files').style.display='block';renderList()}
+if(window.__PK){(async()=>{try{K=await crypto.subtle.importKey('raw',d(window.__PK),{name:'AES-GCM'},false,['decrypt']);await dec(d(CHK).buffer);show();
+ if(window.__PN){const h=document.createElement('div');h.className='hi';h.textContent={de:'Willkommen, ',en:'Welcome, ',fa:'خوش آمدید، '}[LG]+window.__PN;$('files').prepend(h)}}catch(x){K=null}})()}
 function renderList(){const L=$('list');L.innerHTML='';const u=UI[LG];
  ITEMS.forEach(it=>{const r=document.createElement('div');r.className='it';
   r.innerHTML=`<div class="i">${ICON[it.kind]}</div><div class="t"><b>${it.label[LG]}</b><p class="dsc">${it.desc[LG]}</p><span>${it.name} · ${it.size}</span></div>`;
