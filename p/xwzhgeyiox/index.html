@@ -28,6 +28,7 @@ video{width:100%;margin-top:12px;border-radius:8px;display:none}
 #back{position:fixed;left:255px;top:11px;z-index:51;width:auto;margin:0;padding:7px 14px;border-radius:18px;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 [dir=rtl] .it,[dir=rtl] .t{text-align:right}[dir=rtl] .gp{text-align:right}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}.pp{position:static;max-width:280px;margin:0 auto}#back{left:12px;top:auto;bottom:12px}}
+.onreq{font-size:12px;color:#9fb3cf;white-space:nowrap;align-self:center}
 </style></head><body>
 <div class="lb"><button data-l="de" class="on">DE</button><button data-l="en">EN</button><button data-l="fa">FA</button></div>
 <div class="c" id="box">
@@ -41,9 +42,9 @@ video{width:100%;margin-top:12px;border-radius:8px;display:none}
 <script>
 (()=>{const SALT="GgCp6nBuleqKvX3/cDprPw==",CHK="Hr6ShibHRtFabm4RByIYGpiDQNvCOu0bNfAUUx2b",IT=250000;let K=null,LG='de';
 const $=id=>document.getElementById(id);
-const UI={de:{lockT:'Geschützter Bereich',lockP:'3D-Modell neue Halle · Bitte Passwort eingeben',open:'Öffnen',wrong:'Falsches Passwort',role:'3D-Modell & Planung neue Halle',ask:'💬 Frag Keywan',filesT:'3D-Modell neue Halle',filesP:'Fünf Dateien rund um das 3D-Modell der neuen Halle. Unter jedem Eintrag steht, wofür er gedacht ist.',conf:'vertraulich',play:'Abspielen',dl:'Download',back:'← Übersicht & Downloads',ph:'Frage stellen …',err:'Fehler beim Laden'},
- en:{lockT:'Protected area',lockP:'3D model new hall · Please enter password',open:'Open',wrong:'Wrong password',role:'3D model & planning new hall',ask:'💬 Ask Keywan',filesT:'3D model new hall',filesP:'Five files around the 3D model of the new hall. Each entry says what it is for.',conf:'confidential',play:'Play',dl:'Download',back:'← Overview & downloads',ph:'Ask a question …',err:'Loading error'},
- fa:{lockT:'بخش محافظت‌شده',lockP:'مدل سه‌بعدی سالن جدید · لطفاً رمز را وارد کنید',open:'باز کردن',wrong:'رمز اشتباه است',role:'مدل سه‌بعدی و برنامه‌ریزی سالن جدید',ask:'💬 از کیوان بپرس',filesT:'مدل سه‌بعدی سالن جدید',filesP:'پنج فایل درباره‌ی مدل سه‌بعدی سالن جدید. زیر هر مورد نوشته شده برای چیست.',conf:'محرمانه',play:'پخش',dl:'دانلود',back:'← فهرست و دانلودها',ph:'سؤالت را بپرس …',err:'خطا در بارگذاری'}};
+const UI={de:{req:'auf Anfrage',lockT:'Geschützter Bereich',lockP:'3D-Modell neue Halle · Bitte Passwort eingeben',open:'Öffnen',wrong:'Falsches Passwort',role:'3D-Modell & Planung neue Halle',ask:'💬 Frag Keywan',filesT:'3D-Modell neue Halle',filesP:'Fünf Dateien rund um das 3D-Modell der neuen Halle. Unter jedem Eintrag steht, wofür er gedacht ist.',conf:'vertraulich',play:'Abspielen',dl:'Download',back:'← Übersicht & Downloads',ph:'Frage stellen …',err:'Fehler beim Laden'},
+ en:{req:'on request',lockT:'Protected area',lockP:'3D model new hall · Please enter password',open:'Open',wrong:'Wrong password',role:'3D model & planning new hall',ask:'💬 Ask Keywan',filesT:'3D model new hall',filesP:'Five files around the 3D model of the new hall. Each entry says what it is for.',conf:'confidential',play:'Play',dl:'Download',back:'← Overview & downloads',ph:'Ask a question …',err:'Loading error'},
+ fa:{req:'در صورت درخواست',lockT:'بخش محافظت‌شده',lockP:'مدل سه‌بعدی سالن جدید · لطفاً رمز را وارد کنید',open:'باز کردن',wrong:'رمز اشتباه است',role:'مدل سه‌بعدی و برنامه‌ریزی سالن جدید',ask:'💬 از کیوان بپرس',filesT:'مدل سه‌بعدی سالن جدید',filesP:'پنج فایل درباره‌ی مدل سه‌بعدی سالن جدید. زیر هر مورد نوشته شده برای چیست.',conf:'محرمانه',play:'پخش',dl:'دانلود',back:'← فهرست و دانلودها',ph:'سؤالت را بپرس …',err:'خطا در بارگذاری'}};
 const ITEMS=[
  {bin:'z.bin',parts:5,name:'Digitaler_Zwilling_Steisslingen.html',size:'14 MB',kind:'model',label:{de:'Digitaler Zwilling: Standort, neue Halle, Kennzahlen',en:'Digital twin: site, new hall, KPIs',fa:'دوقلوی دیجیتال: سایت، سالن جدید، شاخص‌ها'},
   desc:{de:'Neu: Kartenflug Deutschland → Steißlingen, 3D-Standort mit Lkw und Staplern, <em>Hallenanalyse</em> (freie Plätze, lange gelagerte Paletten, Kunden), <em>Kommissionierung</em> sortenrein und gemischt, <em>Kennzahlen</em> für Niederlassung, Halle und Schicht, Prozessmodell und „Frag Keywan“. 13 Sprachen. Grün = echt, Blau = Annahme, Orange = Beispieldaten.',en:'New: map flight Germany → Steißlingen, 3D site with trucks and forklifts, <em>hall analysis</em> (free locations, long-stored pallets, customers), <em>picking</em> single and mixed, <em>KPIs</em> for branch, hall and shift, process model and “Ask Keywan”. 13 languages. Green = real, blue = assumption, orange = sample data.',fa:'جدید: پرواز روی نقشه از آلمان تا اشتایسلینگن، سایت سه‌بعدی با کامیون و لیفتراک، <em>تحلیل سالن</em> (جاهای خالی، پالت‌های با ماندگاری طولانی، مشتری‌ها)، <em>کمیسیون</em> تک‌نوع و ترکیبی، <em>شاخص‌ها</em> برای شعبه، سالن و شیفت، مدل فرایند و «از کیوان بپرس». ۱۳ زبان. سبز = واقعی، آبی = فرض، نارنجی = داده‌ی نمونه.'}},
@@ -72,8 +73,9 @@ function renderList(){const L=$('list');L.innerHTML='';const u=UI[LG];
  ITEMS.forEach(it=>{const r=document.createElement('div');r.className='it';
   r.innerHTML=`<div class="i">${ICON[it.kind]}</div><div class="t"><b>${it.label[LG]}</b><p class="dsc">${it.desc[LG]}</p><span>${it.name} · ${it.size}</span></div>`;
   if(it.kind==='model'){const b=document.createElement('button');b.textContent=u.open;b.className='s';b.onclick=()=>run(it,b,'open');r.appendChild(b)}
-  else{if(it.kind==='video'){const p=document.createElement('button');p.textContent=u.play;p.className='s';p.onclick=()=>run(it,p,'play');r.appendChild(p)}
-   const b=document.createElement('button');b.textContent=u.dl;b.onclick=()=>run(it,b,'dl');r.appendChild(b)}
+  else if(it.kind==='video'){const p=document.createElement('button');p.textContent=u.play;p.className='s';p.onclick=()=>run(it,p,'play');r.appendChild(p)}
+  else if(it.kind==='pdf'){const b=document.createElement('button');b.textContent=u.open;b.className='s';b.onclick=()=>run(it,b,'open');r.appendChild(b)}
+  else{const n=document.createElement('span');n.className='onreq';n.textContent=u.req;r.appendChild(n)}
   L.appendChild(r)})}
 const cache={};
 $('back').onclick=()=>{$('ov').style.display='none';document.body.style.overflow=''};
@@ -83,12 +85,12 @@ async function get(it){if(cache[it.bin])return cache[it.bin];
  const r=await fetch(it.bin,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return cache[it.bin]=await dec(await r.arrayBuffer())}
 async function run(it,btn,mode){const t=btn.textContent;btn.textContent='…';$('e2').textContent='';
  try{const buf=await get(it);
-  if(mode==='open'){window._mu=window._mu||{};const mu=window._mu[it.bin]||(window._mu[it.bin]=URL.createObjectURL(new Blob([buf],{type:'text/html'})));const f=$('ovf');if(f.src!==mu){f.onload=()=>setTimeout(()=>{try{f.contentWindow.postMessage({cockpitLangOuter:LG},'*')}catch(e){}},300);f.src=mu}
+  if(mode==='open'){window._mu=window._mu||{};const mu=window._mu[it.bin]||(window._mu[it.bin]=URL.createObjectURL(new Blob([buf],{type:it.kind==='pdf'?'application/pdf':'text/html'})));const f=$('ovf');if(f.src!==mu){f.onload=()=>setTimeout(()=>{try{f.contentWindow.postMessage({cockpitLangOuter:LG},'*')}catch(e){}},300);f.src=mu}
    $('ov').style.display='block';document.body.style.overflow='hidden';btn.textContent=t;try{f.contentWindow.postMessage({cockpitLangOuter:LG},'*')}catch(e){}return}
   const type={video:'video/mp4',pdf:'application/pdf',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}[it.kind];
   const url=URL.createObjectURL(new Blob([buf],{type}));
   if(mode==='play'){const v=$('vid');v.src=url;v.style.display='block';v.play()}
-  else{const a=document.createElement('a');a.href=url;a.download=it.name;document.body.appendChild(a);a.click();a.remove()}
+  
  }catch(x){$('e2').textContent=UI[LG].err+' ('+x.message+')'}btn.textContent=t}
 // ---------- guide ----------
 const GK={
