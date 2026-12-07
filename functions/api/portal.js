@@ -1,4 +1,4 @@
-// Protokoll der Projektseite /p/xwzhgeyiox/ in D1 (Binding "DB") + persönliche Links.
+// Protokoll der Projektseite /p/xwzhgeyiox/ in D1 (Binding "DB"); Name = E-Mail aus Cloudflare Access.
 // Gespeichert wird nur: Zeit, Aktion, Datei, eigener Browser ja/nein, Gerätetyp, Name des persönlichen Links. Keine IP, keine Cookies.
 import { detectAI } from "./track.js";
 
@@ -38,8 +38,9 @@ export async function onRequestPost({ request, env }) {
   try { d = JSON.parse(await request.text() || "{}"); } catch { return ok; }
   if (!EVENTS.has(d.e)) return ok;
   const L = d.k ? await linkByToken(env, String(d.k)) : null;
+  const W = /^[^@\s]{1,64}@[^@\s]{1,120}$/.test(String(d.w || "")) ? String(d.w).toLowerCase() : "";
   const row = [new Date().toISOString(), clean(d.page, 40), d.e, clean(d.item, 80), d.own ? 1 : 0,
-    /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop", L ? clean(L.name, 60) : ""];
+    /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop", L ? clean(L.name, 60) : clean(W, 120)];
   const sql = "INSERT INTO portal_events (ts,page,event,item,own,dev,who) VALUES (?,?,?,?,?,?,?)";
   try { await env.DB.prepare(sql).bind(...row).run(); }
   catch (e) { try { await ensurePortal(env); await env.DB.prepare(sql).bind(...row).run(); } catch {} }
