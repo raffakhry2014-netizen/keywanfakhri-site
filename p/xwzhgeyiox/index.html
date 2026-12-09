@@ -52,6 +52,11 @@ button.inf{width:22px;height:22px;margin:0;padding:0;background:transparent;bord
 .gp{position:fixed;right:18px;bottom:74px;width:350px;max-width:calc(100vw - 36px);z-index:41;border:1px solid #2E5C9A;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 [dir=rtl] .gq,[dir=rtl] .gp{right:auto;left:18px}[dir=rtl] .tb{padding-right:0;padding-left:110px}
 @media(max-width:600px){.tb{padding-right:0;margin-top:34px}}
+.recw{background:#0A2142;border:1px solid #2E5C9A;border-radius:12px;padding:12px 14px;margin:4px 0 18px}.rech{font-weight:700;color:#F2C14E;margin-bottom:8px;font-size:14px}
+.recl{display:flex;flex-direction:column;gap:4px}.reci{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:transparent;border:0;border-radius:8px;padding:5px 8px;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.reci:hover,.reci:focus-visible{background:#0F3460;outline:none}.reci .rn{flex:none;width:22px;height:22px;border-radius:50%;background:#F2C14E;color:#0B2545;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.reci .ri{flex:none}.reci .rt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.reci .rm{flex:none;font-size:12px;color:#9FB3CF}
+@media(max-width:560px){.reci{flex-wrap:wrap}.reci .rm{width:100%;padding-inline-start:54px}}
 </style></head><body>
 <div class="lb"><select id="lsel" aria-label="Sprache"></select></div>
 <div class="c" id="box">
@@ -174,19 +179,20 @@ const ITEMS=[
   desc:{de:'Arbeitsdatei: hier werden alle fehlenden Daten für das Modell gesammelt (Tore, Stapler, Palettenklassen, Kunden …) – grün = bekannt, gelb = offen.',en:'Working file: collects all data still missing for the model (doors, forklifts, pallet classes, customers …) – green = known, yellow = open.',fa:'فایل کاری: همه‌ی داده‌های لازم برای مدل اینجا جمع می‌شود (درها، لیفتراک، کلاس پالت، مشتری‌ها …) – سبز = معلوم، زرد = باز.',ar:'ملف عمل: تُجمع هنا كل البيانات الناقصة للنموذج (الأبواب، الرافعات، فئات المنصات، العملاء …) – أخضر = معروف، أصفر = مفتوح.',tr:'Çalışma dosyası: model için eksik tüm veriler burada toplanır (kapılar, forkliftler, palet sınıfları, müşteriler …) – yeşil = biliniyor, sarı = açık.',it:'File di lavoro: raccoglie tutti i dati mancanti per il modello (porte, carrelli, classi pallet, clienti …) – verde = noto, giallo = aperto.',fr:'Fichier de travail : rassemble toutes les données manquantes pour le modèle (quais, chariots, classes de palettes, clients …) – vert = connu, jaune = ouvert.',es:'Archivo de trabajo: reúne todos los datos que faltan para el modelo (muelles, carretillas, clases de palé, clientes …) – verde = conocido, amarillo = pendiente.',sq:'Skedar pune: këtu mblidhen të gjitha të dhënat që mungojnë për modelin (dyert, pirunët, klasat e paletave, klientët …) – e gjelbër = e njohur, e verdhë = e hapur.',bs:'Radna datoteka: ovdje se skupljaju svi podaci koji nedostaju za model (rampe, viljuškari, klase paleta, kupci …) – zeleno = poznato, žuto = otvoreno.',ko:'작업 파일: 모델에 아직 필요한 모든 데이터를 모읍니다(도크, 지게차, 팔레트 등급, 고객 …) – 녹색 = 확인됨, 노란색 = 미정.',zh:'工作文件：收集模型仍缺少的所有数据（月台、叉车、托盘等级、客户……）——绿色 = 已知，黄色 = 待填。',ja:'作業ファイル：モデルにまだ不足しているデータをすべて集めます（ドック、フォークリフト、パレット区分、顧客…）– 緑 = 判明、黄 = 未定。'}}];
 
 const U2={
-de:{rev:'Zur Prüfung – bitte kommentieren',hall:'Neue Halle',data:'Daten und Wissen',ver:'Version',st:'Stand',cm:'Kommentare',view:'Ansehen',det:'Details'},
-en:{rev:'For review – please comment',hall:'New hall',data:'Data and knowledge',ver:'Version',st:'Updated',cm:'comments',view:'View',det:'Details'},
-fa:{rev:'برای بررسی – لطفاً نظر بدهید',hall:'سالن جدید',data:'داده و دانش',ver:'نسخه',st:'به‌روزرسانی',cm:'نظر',view:'مشاهده',det:'جزئیات'},
-ar:{rev:'للمراجعة – يرجى التعليق',hall:'الصالة الجديدة',data:'البيانات والمعرفة',ver:'الإصدار',st:'آخر تحديث',cm:'تعليقات',view:'عرض',det:'تفاصيل'},
-tr:{rev:'İnceleme için – lütfen yorum yapın',hall:'Yeni hol',data:'Veri ve bilgi',ver:'Sürüm',st:'Güncelleme',cm:'yorum',view:'Görüntüle',det:'Ayrıntılar'},
-it:{rev:'Da verificare – commentate',hall:'Nuovo capannone',data:'Dati e conoscenza',ver:'Versione',st:'Aggiornato',cm:'commenti',view:'Visualizza',det:'Dettagli'},
-fr:{rev:'À valider – merci de commenter',hall:'Nouveau hall',data:'Données et savoir',ver:'Version',st:'Mis à jour',cm:'commentaires',view:'Afficher',det:'Détails'},
-es:{rev:'Para revisión – comentad',hall:'Nueva nave',data:'Datos y conocimiento',ver:'Versión',st:'Actualizado',cm:'comentarios',view:'Ver',det:'Detalles'},
-sq:{rev:'Për shqyrtim – ju lutem komentoni',hall:'Halla e re',data:'Të dhëna dhe njohuri',ver:'Versioni',st:'Përditësuar',cm:'komente',view:'Shiko',det:'Detaje'},
-bs:{rev:'Za provjeru – molimo komentarišite',hall:'Nova hala',data:'Podaci i znanje',ver:'Verzija',st:'Ažurirano',cm:'komentara',view:'Pogledaj',det:'Detalji'},
-ko:{rev:'검토용 – 의견을 남겨 주세요',hall:'신규 홀',data:'데이터와 지식',ver:'버전',st:'업데이트',cm:'댓글',view:'보기',det:'상세'},
-zh:{rev:'待审核 – 请评论',hall:'新仓库',data:'数据与知识',ver:'版本',st:'更新于',cm:'条评论',view:'查看',det:'详情'},
-ja:{rev:'レビュー用 – コメントをお願いします',hall:'新倉庫',data:'データとナレッジ',ver:'バージョン',st:'更新',cm:'件のコメント',view:'表示',det:'詳細'}};
+de:{rec:'Letzte Projekte – zuletzt hochgeladen',rev:'Zur Prüfung – bitte kommentieren',hall:'Neue Halle',data:'Daten und Wissen',ver:'Version',st:'Stand',cm:'Kommentare',view:'Ansehen',det:'Details'},
+en:{rec:'Latest projects – recently uploaded',rev:'For review – please comment',hall:'New hall',data:'Data and knowledge',ver:'Version',st:'Updated',cm:'comments',view:'View',det:'Details'},
+fa:{rec:'آخرین پروژه‌ها – تازه‌ترین بارگذاری‌ها',rev:'برای بررسی – لطفاً نظر بدهید',hall:'سالن جدید',data:'داده و دانش',ver:'نسخه',st:'به‌روزرسانی',cm:'نظر',view:'مشاهده',det:'جزئیات'},
+ar:{rec:'أحدث المشاريع – آخر ما تم رفعه',rev:'للمراجعة – يرجى التعليق',hall:'الصالة الجديدة',data:'البيانات والمعرفة',ver:'الإصدار',st:'آخر تحديث',cm:'تعليقات',view:'عرض',det:'تفاصيل'},
+tr:{rec:'Son projeler – en son yüklenenler',rev:'İnceleme için – lütfen yorum yapın',hall:'Yeni hol',data:'Veri ve bilgi',ver:'Sürüm',st:'Güncelleme',cm:'yorum',view:'Görüntüle',det:'Ayrıntılar'},
+it:{rec:'Ultimi progetti – caricati di recente',rev:'Da verificare – commentate',hall:'Nuovo capannone',data:'Dati e conoscenza',ver:'Versione',st:'Aggiornato',cm:'commenti',view:'Visualizza',det:'Dettagli'},
+fr:{rec:'Derniers projets – ajoutés récemment',rev:'À valider – merci de commenter',hall:'Nouveau hall',data:'Données et savoir',ver:'Version',st:'Mis à jour',cm:'commentaires',view:'Afficher',det:'Détails'},
+es:{rec:'Últimos proyectos – subidos recientemente',rev:'Para revisión – comentad',hall:'Nueva nave',data:'Datos y conocimiento',ver:'Versión',st:'Actualizado',cm:'comentarios',view:'Ver',det:'Detalles'},
+sq:{rec:'Projektet e fundit – ngarkuar së fundi',rev:'Për shqyrtim – ju lutem komentoni',hall:'Halla e re',data:'Të dhëna dhe njohuri',ver:'Versioni',st:'Përditësuar',cm:'komente',view:'Shiko',det:'Detaje'},
+bs:{rec:'Najnoviji projekti – nedavno postavljeno',rev:'Za provjeru – molimo komentarišite',hall:'Nova hala',data:'Podaci i znanje',ver:'Verzija',st:'Ažurirano',cm:'komentara',view:'Pogledaj',det:'Detalji'},
+ko:{rec:'최신 프로젝트 – 최근 업로드',rev:'검토용 – 의견을 남겨 주세요',hall:'신규 홀',data:'데이터와 지식',ver:'버전',st:'업데이트',cm:'댓글',view:'보기',det:'상세'},
+zh:{rec:'最新项目 – 最近上传',rev:'待审核 – 请评论',hall:'新仓库',data:'数据与知识',ver:'版本',st:'更新于',cm:'条评论',view:'查看',det:'详情'},
+ja:{rec:'最新プロジェクト – 最近アップロード',rev:'レビュー用 – コメントをお願いします',hall:'新倉庫',data:'データとナレッジ',ver:'バージョン',st:'更新',cm:'件のコメント',view:'表示',det:'詳細'}};
+const esc2=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON={lib:'📚',model:'🧊',video:'🎬',pdf:'📄',xlsx:'📊'};
 const d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},K,u.slice(12))}
@@ -206,6 +212,16 @@ const CC={};
 function fmtD(d){try{return new Intl.DateTimeFormat(LG+'-u-ca-gregory',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(d+'T12:00:00'))}catch(e){return d}}
 function btn(t,cls,fn){const b=document.createElement('button');b.textContent=t;b.className='mini '+cls;b.onclick=()=>fn(b);return b}
 function renderList(){const L=$('list');L.innerHTML='';const u=UI[LG],v=U2[LG]||U2.en;
+ {const rc=ITEMS.map((it,i)=>({it,i})).sort((a,b)=>b.it.upd.localeCompare(a.it.upd)||a.i-b.i).slice(0,5);
+  const w=document.createElement('div');w.className='recw';w.innerHTML=`<div class="rech">🕘 ${esc2(v.rec)}</div>`;const ul=document.createElement('div');ul.className='recl';
+  rc.forEach(({it},n)=>{let lb=it.label[LG]||it.label.en;if(it.draft&&lb.indexOf(':')>0)lb=lb.slice(lb.indexOf(':')+1).trim();
+   const b=document.createElement('button');b.type='button';b.className='reci';
+   b.innerHTML=`<span class="rn">${n+1}</span><span class="ri">${it.draft?'📝':ICON[it.kind]}</span><span class="rt"></span><span class="rm">${v.ver} ${it.ver} · ${fmtD(it.upd)}</span>`;
+   b.querySelector('.rt').textContent=lb;b.title=lb;
+   b.onclick=()=>{const m=b.querySelector('.rm'),t0=m.textContent;const done=()=>{m.textContent=t0};
+    const fake={get textContent(){return m.textContent},set textContent(x){m.textContent=x==='…'?'…':t0}};
+    if(it.kind==='video')run(it,fake,'play');else if(it.kind==='xlsx')it.view?run({bin:it.view,kind:'model'},fake,'open'):run(it,fake,'dl');else run(it,fake,'open')};
+   ul.appendChild(b)});w.appendChild(ul);L.appendChild(w)}
  ['rev','hall','data'].forEach(sec=>{const its=ITEMS.filter(i=>i.sec===sec);if(!its.length)return;
   const h=document.createElement('div');h.className='sec';h.textContent=v[sec];L.appendChild(h);
   const box=document.createElement('div');box.className=sec==='rev'?'':'grid';L.appendChild(box);
