@@ -52,11 +52,11 @@ button.inf{width:22px;height:22px;margin:0;padding:0;background:transparent;bord
 .gp{position:fixed;right:18px;bottom:74px;width:350px;max-width:calc(100vw - 36px);z-index:41;border:1px solid #2E5C9A;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 [dir=rtl] .gq,[dir=rtl] .gp{right:auto;left:18px}[dir=rtl] .tb{padding-right:0;padding-left:110px}
 @media(max-width:600px){.tb{padding-right:0;margin-top:34px}}
-.recw{background:#0A2142;border:1px solid #2E5C9A;border-radius:12px;padding:12px 14px;margin:4px 0 18px}.rech{font-weight:700;color:#F2C14E;margin-bottom:8px;font-size:14px}
-.recl{display:flex;flex-direction:column;gap:4px}.reci{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:transparent;border:0;border-radius:8px;padding:5px 8px;color:inherit;font:inherit;font-size:14px;cursor:pointer}
-.reci:hover,.reci:focus-visible{background:#0F3460;outline:none}.reci .rn{flex:none;width:22px;height:22px;border-radius:50%;background:#F2C14E;color:#0B2545;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
-.reci .ri{flex:none}.reci .rt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.reci .rm{flex:none;font-size:12px;color:#9FB3CF}
-@media(max-width:560px){.reci{flex-wrap:wrap}.reci .rm{width:100%;padding-inline-start:54px}}
+.recw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0A2142;border:1px solid #2E5C9A;border-radius:10px;padding:6px 10px;margin:2px 0 14px}.rech{font-weight:700;color:#F2C14E;font-size:12px;white-space:nowrap}
+.recl{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}.reci{display:inline-flex;align-items:center;gap:6px;max-width:240px;background:#0F3460;border:1px solid #2E5C9A;border-radius:999px;padding:3px 10px 3px 4px;color:inherit;font:inherit;font-size:12px;line-height:1.3;cursor:pointer}
+.reci:hover,.reci:focus-visible{border-color:#F2C14E;outline:none}.reci .rn{flex:none;width:17px;height:17px;border-radius:50%;background:#F2C14E;color:#0B2545;font-weight:800;font-size:10px;display:flex;align-items:center;justify-content:center}
+.reci .ri{display:none}.reci .rt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.reci .rm{display:none}
+.recl .reci{width:auto!important;margin:0!important;flex:0 0 auto;max-width:210px}
 </style></head><body>
 <div class="lb"><select id="lsel" aria-label="Sprache"></select></div>
 <div class="c" id="box">
@@ -213,11 +213,11 @@ function fmtD(d){try{return new Intl.DateTimeFormat(LG+'-u-ca-gregory',{day:'2-d
 function btn(t,cls,fn){const b=document.createElement('button');b.textContent=t;b.className='mini '+cls;b.onclick=()=>fn(b);return b}
 function renderList(){const L=$('list');L.innerHTML='';const u=UI[LG],v=U2[LG]||U2.en;
  {const rc=ITEMS.map((it,i)=>({it,i})).sort((a,b)=>b.it.upd.localeCompare(a.it.upd)||a.i-b.i).slice(0,5);
-  const w=document.createElement('div');w.className='recw';w.innerHTML=`<div class="rech">🕘 ${esc2(v.rec)}</div>`;const ul=document.createElement('div');ul.className='recl';
+  const w=document.createElement('div');w.className='recw';w.innerHTML=`<div class="rech">🕘 ${esc2(v.rec.split(' – ')[0])}</div>`;const ul=document.createElement('div');ul.className='recl';
   rc.forEach(({it},n)=>{let lb=it.label[LG]||it.label.en;if(it.draft&&lb.indexOf(':')>0)lb=lb.slice(lb.indexOf(':')+1).trim();
    const b=document.createElement('button');b.type='button';b.className='reci';
    b.innerHTML=`<span class="rn">${n+1}</span><span class="ri">${it.draft?'📝':ICON[it.kind]}</span><span class="rt"></span><span class="rm">${v.ver} ${it.ver} · ${fmtD(it.upd)}</span>`;
-   b.querySelector('.rt').textContent=lb;b.title=lb;
+   b.querySelector('.rt').textContent=lb;b.title=lb+' – '+v.ver+' '+it.ver+' · '+fmtD(it.upd);
    b.onclick=()=>{const m=b.querySelector('.rm'),t0=m.textContent;const done=()=>{m.textContent=t0};
     const fake={get textContent(){return m.textContent},set textContent(x){m.textContent=x==='…'?'…':t0}};
     if(it.kind==='video')run(it,fake,'play');else if(it.kind==='xlsx')it.view?run({bin:it.view,kind:'model'},fake,'open'):run(it,fake,'dl');else run(it,fake,'open')};
