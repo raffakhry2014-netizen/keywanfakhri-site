@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal- & Schichtplanung</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div class="bg"></div>
+
+<!-- Login -->
+<section id="login" class="login hidden">
+  <div class="login-card glass">
+    <div class="brand"><span class="logo">PS</span><div><b data-t="app"></b><small data-t="login_sub"></small></div></div>
+    <div class="lang-row" id="langLogin"></div>
+    <div class="tabs2"><button id="tabIn" class="on" data-t="sign_in"></button><button id="tabUp" data-t="sign_up"></button></div>
+    <form id="authForm">
+      <label><span data-t="email"></span><input type="email" id="email" required autocomplete="email"></label>
+      <label><span data-t="password"></span><input type="password" id="password" required minlength="8" autocomplete="current-password"></label>
+      <button class="btn primary wide" type="submit" id="authBtn" data-t="sign_in"></button>
+      <p class="msg" id="authMsg"></p>
+    </form>
+    <p class="fine" data-t="login_note"></p>
+  </div>
+</section>
+
+<!-- Warten auf Freigabe -->
+<section id="pending" class="login hidden">
+  <div class="login-card glass">
+    <div class="brand"><span class="logo">PS</span><div><b data-t="app"></b></div></div>
+    <h2 data-t="pending_t"></h2><p data-t="pending_p"></p>
+    <button class="btn" id="logout2" data-t="logout"></button>
+  </div>
+</section>
+
+<!-- App -->
+<div id="app" class="hidden">
+  <aside class="side">
+    <div class="brand"><span class="logo">PS</span><div><b data-t="app"></b><small id="who"></small></div></div>
+    <nav id="nav"></nav>
+    <div class="filters" id="filters"></div>
+    <div class="side-foot">
+      <div class="lang-row" id="langApp"></div>
+      <button class="btn ghost wide" id="logout" data-t="logout"></button>
+    </div>
+  </aside>
+  <main>
+    <header class="top glass-dark">
+      <div><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
+      <div class="top-actions" id="topActions"></div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-box glass" id="modalBox"></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="i18n.min.js?v=1"></script>
+<script src="engine.min.js?v=1"></script>
+<script src="app.min.js?v=1"></script>
+</body>
+</html>
